@@ -11,7 +11,7 @@ Per-label legacy Mistral metrics: hard-skill F1 0.730, soft-skill F1 0.587 (\tex
 
 \section{Stage-2 Primary Extraction Results}
 
-Table~\ref{tab:stage2-money} reports verified Stage-2 SkillSpan test metrics from artifact JSON files referenced in \texttt{reports/skillllm\_v2/money\_table.md}.
+Table~\ref{tab:stage2-money} reports verified Stage-2 SkillSpan test metrics from artifact JSON files referenced in \texttt{reports/skillgraphlm/money\_table.md}.
 
 \begin{table}[htbp]
   \centering
@@ -34,7 +34,7 @@ Raw Mistral at 80 epochs improves exact span F1 by 0.005 absolute over the three
 
 \section{Wrapper and Linking Results}
 
-The full CAG/graph safe wrapper candidate achieved exact span F1 0.671 with gate decision \texttt{accept} (\texttt{artifacts/skillllm\_v2/safe\_wrapper/full\_cag\_graph/metrics.json}).
+The full CAG/graph safe wrapper candidate achieved exact span F1 0.671 with gate decision \texttt{accept} (\texttt{artifacts/skillgraphlm/safe\_wrapper/full\_cag\_graph/metrics.json}).
 Taxonomy linking coverage for that variant is 0.890.
 The gate accepted the candidate because metrics remained above non-regression floors despite not meeting the configured improvement target for exact span F1 (gate reason string in metrics JSON).
 
@@ -42,13 +42,13 @@ Boundary-only and Mistral+GLiNER+taxonomy variants showed negligible or zero del
 
 \section{Smoke Ablation (Limited Sample)}
 
-Smoke ablation on approximately twenty examples (\texttt{reports/skillllm\_v2/extraction\_ablation.md}) shows lower absolute F1 values (for example, 0.057 for Mistral-only variant A).
+Smoke ablation on approximately twenty examples (\texttt{reports/skillgraphlm/extraction\_ablation.md}) shows lower absolute F1 values (for example, 0.057 for Mistral-only variant A).
 These numbers reflect the smoke sample and missing full model inference in some variants; they are \textbf{not} used for primary thesis conclusions.
 
 \section{Downstream Matching and Recommendation}
 
-\texttt{reports/skillllm\_v2/matching\_eval.csv} and \texttt{course\_recommendation\_eval.csv} record \texttt{NA} for nDCG@10 and P@5 because labeled evaluation sets were unavailable.
-Demo outputs in \texttt{reports/skillllm\_v2/demo/} illustrate job match scores and gap lists on synthetic inputs only.
+\texttt{reports/skillgraphlm/matching\_eval.csv} and \texttt{course\_recommendation\_eval.csv} record \texttt{NA} for nDCG@10 and P@5 because labeled evaluation sets were unavailable.
+Demo outputs in \texttt{reports/skillgraphlm/demo/} illustrate job match scores and gap lists on synthetic inputs only.
 
 \section{Efficiency Observations}
 

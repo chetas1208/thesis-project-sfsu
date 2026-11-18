@@ -3,7 +3,7 @@
 
 \section{Legacy Multi-LLM Benchmark (Model Selection Phase)}
 
-The \texttt{SkillLLM\_v2} benchmark trained and evaluated five open-weight models on SkillSpan with shared prompts, splits, and evaluation code (\texttt{configs/skillspan\_baselines.yaml}).
+The \texttt{SkillGraphLM} benchmark trained and evaluated five open-weight models on SkillSpan with shared prompts, splits, and evaluation code (\texttt{configs/skillspan\_baselines.yaml}).
 Table~\ref{tab:legacy-llm} lists completed test metrics from \texttt{results/skillspan\_baselines/summary\_report.json}.
 
 \begin{table}[htbp]
@@ -31,7 +31,7 @@ Gemma 4 26B failed with repeated load and memory errors documented in \texttt{er
 
 \subsection{BERT Token Classification}
 
-Stage-2 trains a BERT-base-uncased token classifier as a CPU-friendly baseline (\texttt{artifacts/skillllm\_v2/bert\_baseline/metrics.json}).
+Stage-2 trains a BERT-base-uncased token classifier as a CPU-friendly baseline (\texttt{artifacts/skillgraphlm/bert\_baseline/metrics.json}).
 Exact span F1 is 0.059 with soft-skill F1 0.019 on the SkillSpan test evaluation used for Stage-2 artifacts.
 
 \subsection{GLiNER}
@@ -44,7 +44,7 @@ Exact span F1 is 0.076.
 The Stage-2 Mistral LoRA model was trained for 80 epochs on 4{,}800 training examples with 2$\times$ GPU distributed data parallel training (\texttt{training\_summary.json}).
 Configuration specifies LoRA rank 16, alpha 32, learning rate $1.2 \times 10^{-4}$, batch size 1, gradient accumulation 32, and \texttt{max\_seq\_length} 512.
 
-Test metrics in \texttt{artifacts/skillllm\_v2/mistral\_lora/metrics.json}:
+Test metrics in \texttt{artifacts/skillgraphlm/mistral\_lora/metrics.json}:
 
 \begin{itemize}
   \item Exact span F1: 0.670

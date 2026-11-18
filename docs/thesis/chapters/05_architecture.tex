@@ -1,9 +1,9 @@
-\chapter{SkillLLM\_v2 Architecture}
+\chapter{SkillGraphLM Architecture}
 \label{ch:architecture}
 
 \section{Overview}
 
-SkillLLM\_v2 Stage-2 implements a modular pipeline under \texttt{src/skillllm\_v2/}.
+SkillGraphLM Stage-2 implements a modular pipeline under \texttt{src/skillgraphlm/}.
 Extraction, verification, normalization, graph reasoning, and matching are separate stages connected through a shared skill object schema with mandatory provenance fields.
 
 Figure~\ref{fig:architecture} summarizes the implemented data flow.
@@ -38,7 +38,7 @@ Figure~\ref{fig:architecture} summarizes the implemented data flow.
     \draw[arrow] (link) -- (graph);
     \draw[arrow] (graph) -- (match);
   \end{tikzpicture}
-  \caption{Implemented SkillLLM\_v2 Stage-2 pipeline. Downstream matching modules were demonstrated on demo inputs; labeled evaluation was unavailable.}
+  \caption{Implemented SkillGraphLM Stage-2 pipeline. Downstream matching modules were demonstrated on demo inputs; labeled evaluation was unavailable.}
   \label{fig:architecture}
 \end{figure}
 
@@ -50,7 +50,7 @@ Offsets are computed against the original input text; skills without traceable e
 \section{Mistral Extractor}
 
 \texttt{MistralExtractor} loads Mistral Small 3.1 24B with optional 4-bit quantization and a LoRA adapter path.
-It formats prompts with a fixed JSON schema, decodes model output, repairs malformed JSON when possible, and aligns spans to source text (\texttt{src/skillllm\_v2/extract/mistral\_extractor.py}).
+It formats prompts with a fixed JSON schema, decodes model output, repairs malformed JSON when possible, and aligns spans to source text (\texttt{src/skillgraphlm/extract/mistral\_extractor.py}).
 The class contains no branches for Qwen, Gemma, or Llama.
 
 \section{Auxiliary Candidate Sources}
@@ -72,7 +72,7 @@ The graph layer uses NetworkX with node types \texttt{User}, \texttt{Profile}, \
 
 \section{CAG, RAG, and Graph Retrieval}
 
-Stable context---user profile summaries, course catalogue snippets, taxonomy aliases---is cached in context packets (\texttt{artifacts/skillllm\_v2/context/}).
+Stable context---user profile summaries, course catalogue snippets, taxonomy aliases---is cached in context packets (\texttt{artifacts/skillgraphlm/context/}).
 Job postings are treated as retrieval targets suitable for RAG-style lookup.
 Graph retrieval exposes relational paths such as user skill $\rightarrow$ missing skill $\rightarrow$ course for explainable recommendations.
 

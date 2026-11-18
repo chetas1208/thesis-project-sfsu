@@ -1,9 +1,9 @@
-\chapter{SkillLLM\_v2 System Architecture}
+\chapter{SkillGraphLM System Architecture}
 \label{ch:architecture}
 
 \section{Architecture principle and implementation status}
 
-SkillLLM\_v2 is a modular Python system under \codepath{SkillLLM\_v2\_stage2/src/skillllm\_v2}. Its module layout separates extraction, verification, normalization, context, graph, matching, retrieval, training, evaluation, and pipeline concerns. This separation supports a central design principle: extraction evidence must remain inspectable even after a candidate is normalized or used by a downstream component. The project therefore makes provenance a data-model property rather than an after-the-fact report.
+SkillGraphLM is a modular Python system under \codepath{SkillGraphLM/src/skillgraphlm}. Its module layout separates extraction, verification, normalization, context, graph, matching, retrieval, training, evaluation, and pipeline concerns. This separation supports a central design principle: extraction evidence must remain inspectable even after a candidate is normalized or used by a downstream component. The project therefore makes provenance a data-model property rather than an after-the-fact report.
 
 The architecture diagram in \Cref{fig:overall} is intentionally status-aware. The green nodes correspond to source modules and persisted artifacts. Yellow nodes in later figures represent bounded experimental paths, such as wrapper variants with stored extraction metrics. Grey dashed nodes represent a future evaluation or production capability. This notation prevents an attractive diagram from turning a proposed GraphRAG-like deployment or an unevaluated ranking score into an implementation claim.
 

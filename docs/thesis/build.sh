@@ -4,7 +4,7 @@ set -euo pipefail
 THESIS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$THESIS_DIR"
 
-ENTRYPOINT="SkillLLM_v2_Thesis.tex"
+ENTRYPOINT="SkillGraphLM_Thesis.tex"
 PDF="${ENTRYPOINT%.tex}.pdf"
 
 if [[ -n "${TECTONIC_BIN:-}" ]]; then

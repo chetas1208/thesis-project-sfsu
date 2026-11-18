@@ -1,4 +1,4 @@
-# SkillLLM v2 — Evidence-Preserving Skill Intelligence
+# SkillGraphLM — Evidence-Preserving Skill Intelligence
 
 An end-to-end research repository for extracting skills from employment text, preserving source evidence, attaching canonical skill identities, and exposing explainable career-intelligence workflows.
 
@@ -8,7 +8,7 @@ The project is deliberately evidence-first. A downstream module may enrich a pre
 
 | Area | Location | Purpose |
 | --- | --- | --- |
-| Stage-2 system | [`SkillLLM_v2_stage2/`](SkillLLM_v2_stage2/) | Primary implementation: extraction, guarded composition, normalization, context, graph, matching, recommendation, pipeline gates, and tests |
+| Stage-2 system | [`SkillGraphLM/`](SkillGraphLM/) | Primary implementation: extraction, guarded composition, normalization, context, graph, matching, recommendation, pipeline gates, and tests |
 | Earlier Skill-LLM implementation | [`SkillLLM_v2/`](SkillLLM_v2/) | Upstream-style Skill-LLM code, legacy baselines, evaluation utilities, and the job-description extraction companion |
 | Benchmark lab | [`Experiments/`](Experiments/) | Dataset preparation and comparison workflows for BERT/JobBERT, NNOSE, GLiNER, Skill-LLM, Gemma, GPT, and ConTeXT experiments |
 | Thesis report | [`docs/thesis/`](docs/thesis/) | Reproducible LaTeX source, figures, tables, bibliography, QA record, and compiled PDF |
@@ -55,16 +55,16 @@ The safe-wrapper gate compares candidate variants with the cached Mistral anchor
 
 ## Repository map
 
-### `SkillLLM_v2_stage2/` — primary implementation
+### `SkillGraphLM/` — primary implementation
 
-- `src/skillllm_v2/extract/` — Mistral, GLiNER, dictionary extraction, and candidate merging.
-- `src/skillllm_v2/verify/` — boundary preservation, span validation, and confidence calibration.
-- `src/skillllm_v2/normalize/` — alias-backed canonical attachment and taxonomy interfaces.
-- `src/skillllm_v2/context/` — evidence-preserving profiles, context compaction, and deterministic cache packets.
-- `src/skillllm_v2/graph/` — in-memory NetworkX graph construction and path explanations.
-- `src/skillllm_v2/match/` — deterministic job matching, gap detection, and course recommendation.
-- `src/skillllm_v2/pipeline/` — stage registry, smoke gates, artifact tracking, GPU preflight, and orchestration.
-- `src/skillllm_v2/eval/` — extraction metrics, provenance checks, wrapper selection, error analysis, and report generation.
+- `src/skillgraphlm/extract/` — Mistral, GLiNER, dictionary extraction, and candidate merging.
+- `src/skillgraphlm/verify/` — boundary preservation, span validation, and confidence calibration.
+- `src/skillgraphlm/normalize/` — alias-backed canonical attachment and taxonomy interfaces.
+- `src/skillgraphlm/context/` — evidence-preserving profiles, context compaction, and deterministic cache packets.
+- `src/skillgraphlm/graph/` — in-memory NetworkX graph construction and path explanations.
+- `src/skillgraphlm/match/` — deterministic job matching, gap detection, and course recommendation.
+- `src/skillgraphlm/pipeline/` — stage registry, smoke gates, artifact tracking, GPU preflight, and orchestration.
+- `src/skillgraphlm/eval/` — extraction metrics, provenance checks, wrapper selection, error analysis, and report generation.
 - `configs/` — smoke, Stage-2, ablation, wrapper-guardrail, and 80-epoch two-GPU configurations.
 - `scripts/` — reproducible entry points for data preparation, evaluation, smoke tests, and training.
 - `tests/` — focused unit and integration tests.
@@ -80,37 +80,37 @@ This directory retains the upstream-style Skill-LLM implementation and legacy ev
 
 ### `docs/thesis/` — report source and PDF
 
-The current entry point is [`SkillLLM_v2_Thesis.tex`](docs/thesis/SkillLLM_v2_Thesis.tex). The compiled report is [`SkillLLM_v2_Thesis.pdf`](docs/thesis/SkillLLM_v2_Thesis.pdf). [`THESIS_QA.md`](docs/thesis/THESIS_QA.md) records compilation, citation, visual, and claim-boundary checks.
+The current entry point is [`SkillGraphLM_Thesis.tex`](docs/thesis/SkillGraphLM_Thesis.tex). The compiled report is [`SkillGraphLM_Thesis.pdf`](docs/thesis/SkillGraphLM_Thesis.pdf). [`THESIS_QA.md`](docs/thesis/THESIS_QA.md) records compilation, citation, visual, and claim-boundary checks.
 
 ## Quick start: Stage-2 smoke path
 
 The smoke path uses deterministic fallback behavior where configured and does not require downloading the large local Mistral model.
 
 ```bash
-cd SkillLLM_v2_stage2
+cd SkillGraphLM
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 
 PYTHONPATH=src python -m pytest -q \
-  tests/skillllm_v2 tests/test_skillllm_v2_stage2.py
+  tests/skillgraphlm tests/test_skillgraphlm.py
 
 # Run all registered smoke stages.
-PYTHONPATH=src python -m skillllm_v2.pipeline.pipeline_runner \
-  --config configs/skillllm_v2_smoke.yaml --mode smoke
+PYTHONPATH=src python -m skillgraphlm.pipeline.pipeline_runner \
+  --config configs/skillgraphlm_smoke.yaml --mode smoke
 
 # Or run the small end-to-end demo.
-bash scripts/run_skillllm_v2_end_to_end_demo.sh
+bash scripts/run_skillgraphlm_end_to_end_demo.sh
 ```
 
-Smoke reports are written under the checked-in `reports/skillllm_v2/` snapshot tree; the standalone demo JSON is runtime output and is ignored by Git.
+Smoke reports are written under the checked-in `reports/skillgraphlm/` snapshot tree; the standalone demo JSON is runtime output and is ignored by Git.
 
 ## Full Stage-2 evaluation
 
 Full evaluation requires the local model and adapter paths declared by the selected YAML file. A model-backed run must not silently fall back to keyword extraction.
 
 ```bash
-cd SkillLLM_v2_stage2
+cd SkillGraphLM
 source .venv/bin/activate
 export PYTHONPATH=src
 
@@ -121,13 +121,13 @@ bash scripts/build_mistral_sft_data.sh
 bash scripts/eval_raw_mistral_lora.sh
 
 # Apply the non-regression-gated wrapper to cached anchor predictions.
-bash scripts/run_skillllm_v2_safe_wrapper.sh
+bash scripts/run_skillgraphlm_safe_wrapper.sh
 
 # Generate the consolidated report table.
-bash scripts/generate_skillllm_v2_money_table.sh
+bash scripts/generate_skillgraphlm_money_table.sh
 ```
 
-For the durable 80-epoch, two-GPU workflow, use `scripts/run_skillllm_v2_80epoch_2gpu_pipeline.sh`. It performs GPU preflight, tests, smoke gates, training, evaluation, report generation, and failed-status-marker checks. It expects two visible GPUs and a compatible local PyTorch environment; do not start it casually on a CPU-only machine.
+For the durable 80-epoch, two-GPU workflow, use `scripts/run_skillgraphlm_80epoch_2gpu_pipeline.sh`. It performs GPU preflight, tests, smoke gates, training, evaluation, report generation, and failed-status-marker checks. It expects two visible GPUs and a compatible local PyTorch environment; do not start it casually on a CPU-only machine.
 
 ## Benchmark workflow
 
@@ -153,7 +153,7 @@ cd docs/thesis
 TECTONIC_BIN=/path/to/tectonic bash build.sh
 ```
 
-The script uses Tectonic when available, then falls back to `latexmk` or `pdflatex` plus BibTeX. It writes `SkillLLM_v2_Thesis.pdf` beside the entry-point `.tex` file. The title page intentionally retains administrative fields that must be confirmed with the department; do not invent an author, committee, or official template.
+The script uses Tectonic when available, then falls back to `latexmk` or `pdflatex` plus BibTeX. It writes `SkillGraphLM_Thesis.pdf` beside the entry-point `.tex` file. The title page intentionally retains administrative fields that must be confirmed with the department; do not invent an author, committee, or official template.
 
 ## Data, artifacts, and reproducibility
 

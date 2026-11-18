@@ -24,7 +24,7 @@
 \newcommand{\thesisuniversity}{San Francisco State University}
 \newcommand{\thesissubmissiondate}{[SUBMISSION SEMESTER AND YEAR]}
 
-\title{SkillLLM\_v2: Context-Aware Graph-Augmented Skill Extraction\\and Career Intelligence from Employment Text}
+\title{SkillGraphLM: Context-Aware Graph-Augmented Skill Extraction\\and Career Intelligence from Employment Text}
 \author{\thesisauthor}
 \date{\thesissubmissiondate}
 
@@ -37,7 +37,7 @@
   {\large \thesisuniversity\par}
   {\large Department of Computer Science\par}
   \vspace{2cm}
-  {\LARGE\bfseries SkillLLM\_v2: Context-Aware Graph-Augmented Skill Extraction and Career Intelligence from Employment Text\par}
+  {\LARGE\bfseries SkillGraphLM: Context-Aware Graph-Augmented Skill Extraction and Career Intelligence from Employment Text\par}
   \vspace{2cm}
   {\large A Thesis Submitted in Partial Fulfillment of the Requirements for the Degree\par}
   {\large \thesisdegree\par}
@@ -56,8 +56,8 @@
 \addcontentsline{toc}{chapter}{Abstract}
 
 Employment-related text encodes skills as unstructured spans rather than normalized database entries.
-This thesis presents SkillLLM\_v2, a locally executed skill intelligence system built on supervised generative extraction from open-weight language models.
-The work proceeds in two verified stages documented in the SkillLLM repository.
+This thesis presents SkillGraphLM, a locally executed skill intelligence system built on supervised generative extraction from open-weight language models.
+The work proceeds in two verified stages documented in the SkillGraphLM repository.
 
 First, a controlled SkillSpan benchmark compared five instruction-tuned models under identical splits, prompts, LoRA/4-bit training, and evaluation code.
 Mistral Small 3.1 24B achieved the strongest completed result among feasible models (exact span F1 0.665 on 3{,}569 test examples).
@@ -82,7 +82,7 @@ Downstream applications---job matching, labor-market analytics, and training rec
 Skill extraction from English job postings has been formalized as a span labeling task distinguishing hard and soft skills~\cite{zhang2022skillspan}.
 Recent work shows that repurposing general-purpose large language models through supervised adaptation can improve extraction quality relative to classical sequence taggers and extreme multi-label skill classifiers~\cite{herandi2024skillllm,nguyen2024rethinking,zhang2024nnose}.
 
-This thesis documents what was actually implemented, trained, and measured in the SkillLLM research repository.
+This thesis documents what was actually implemented, trained, and measured in the SkillGraphLM research repository.
 It does not describe planned components as completed work.
 
 \section{Research Questions}
@@ -104,7 +104,7 @@ Downstream recommendation performance (RQ4 extension) is not quantitatively answ
 \begin{enumerate}
   \item A reproducible multi-model SkillSpan benchmark pipeline comparing five open-weight LLMs with shared preprocessing, QLoRA training, JSON decoding, span alignment, and multi-metric evaluation.
   \item Empirical selection of Mistral Small 3.1 24B as the strongest completed benchmark model, with documented Gemma 4 26B failure on available hardware.
-  \item SkillLLM\_v2 Stage-2: a context-aware graph-augmented architecture with hybrid candidate extraction, non-regression gating, taxonomy linking, and NetworkX-based relational reasoning.
+  \item SkillGraphLM Stage-2: a context-aware graph-augmented architecture with hybrid candidate extraction, non-regression gating, taxonomy linking, and NetworkX-based relational reasoning.
   \item Verified comparative metrics on SkillSpan test data for BERT, GLiNER, raw Mistral LoRA, and wrapper variants.
 \end{enumerate}
 
@@ -149,7 +149,7 @@ Multilingual and large-scale skill mapping have moved rapidly at the frontier: S
 Classical sequence labeling with BiLSTM-CRF and CNN-CRF architectures established strong NER baselines~\cite{lample2016ner,ma2016bilstmcnncrf,huang2015bilstmcrf}.
 Contextual embeddings from Flair and pooled variants improved sequence taggers~\cite{akbik2018flair,akbik2019pooled}.
 Span-oriented pre-training and prediction (SpanBERT, SpanNER) treat entities as span selections rather than token tags~\cite{joshi2020spanbert,fu2021spanner}.
-GLiNER generalizes open-label NER with a compact bidirectional transformer~\cite{zaratiana2023gliner}; SkillLLM\_v2 uses it as an auxiliary candidate source.
+GLiNER generalizes open-label NER with a compact bidirectional transformer~\cite{zaratiana2023gliner}; SkillGraphLM uses it as an auxiliary candidate source.
 GPT-NER and related work frame NER through generative LLMs~\cite{wang2023gptner}, aligning with the generative JSON extraction approach used for Mistral in this thesis.
 DyGIE++ jointly models entities and relations via contextualized spans~\cite{wadden2019dygiepp}.
 Domain-adaptive pre-training remains important when transferring general language models to specialized corpora~\cite{gururangan2020dontstop,gnehm2022transfer}.
@@ -171,7 +171,7 @@ Unified tooling such as LlamaFactory supports reproducible fine-tuning workflows
 The Mistral and Mixtral model families provide open-weight backbones for instruction-tuned extraction~\cite{jiang2023mistral,jiang2024mixtral}.
 Retrieval-augmented generation, dense passage retrieval, and late-interaction retrievers (ColBERT) ground dynamic job and course context~\cite{lewis2020rag,karpukhin2020dpr,khattab2020colbert}.
 
-SkillLLM\_v2 situates itself after this literature chronologically: it selects a fine-tuned Mistral extractor on SkillSpan, adds guarded hybrid candidates and taxonomy linking inspired by ESCO normalization work, and implements graph-structured downstream matching consistent with recent HR matching research---while reporting only metrics verified in the repository.
+SkillGraphLM situates itself after this literature chronologically: it selects a fine-tuned Mistral extractor on SkillSpan, adds guarded hybrid candidates and taxonomy linking inspired by ESCO normalization work, and implements graph-structured downstream matching consistent with recent HR matching research---while reporting only metrics verified in the repository.
 
 % ============================================================
 \chapter{Methodology}
@@ -207,7 +207,7 @@ Reported metrics from repository evaluation scripts include:
 
 \textbf{Phase A (legacy benchmark):} five LLMs, three epochs each, metrics in \texttt{SkillLLM\_v2/results/skillspan\_baselines/}.
 
-\textbf{Phase B (Stage-2):} Mistral-focused 80-epoch training, encoder baselines, wrapper ablations, metrics in \texttt{SkillLLM\_v2\_stage2/artifacts/skillllm\_v2/}.
+\textbf{Phase B (Stage-2):} Mistral-focused 80-epoch training, encoder baselines, wrapper ablations, metrics in \texttt{SkillGraphLM/artifacts/skillgraphlm/}.
 
 Results from these phases are labeled explicitly when compared; they used different epoch counts and LoRA ranks.
 
@@ -252,10 +252,10 @@ Full ESCO/O*NET ingestion is an extension point; reported linking coverage (0.89
 Stage-2 demo inputs for job matching use \texttt{inputs/demo/jobs.jsonl} without gold relevance labels.
 
 % ============================================================
-\chapter{SkillLLM\_v2 Architecture}
+\chapter{SkillGraphLM Architecture}
 \label{ch:arch}
 
-Stage-2 implements a modular pipeline (\texttt{src/skillllm\_v2/}):
+Stage-2 implements a modular pipeline (\texttt{src/skillgraphlm/}):
 
 \begin{enumerate}
   \item \textbf{Mistral LoRA extractor} --- primary generative span extractor (\texttt{mistral\_extractor.py}), following the LLM extraction line~\cite{herandi2024skillllm,nguyen2024rethinking}.
@@ -294,7 +294,7 @@ Mistral legacy config: 3 epochs, LoRA rank 64, learning rate $1.2 \times 10^{-4}
 
 \section{Stage-2 Training (Phase B)}
 
-Mistral LoRA: 80 epochs, LoRA rank 16, alpha 32, batch size 1, gradient accumulation 32, max sequence length 512, 2-GPU DDP (\texttt{skillllm\_v2\_training\_80ep\_2gpu.yaml}).
+Mistral LoRA: 80 epochs, LoRA rank 16, alpha 32, batch size 1, gradient accumulation 32, max sequence length 512, 2-GPU DDP (\texttt{skillgraphlm\_training\_80ep\_2gpu.yaml}).
 Training runtime: 324{,}218 seconds ($\approx$90 hours); train loss 0.143; dev eval loss 0.397 at epoch 80 (\texttt{training\_summary.json}).
 
 Single-run evaluation; multi-seed variance was not recorded in artifacts.
@@ -410,10 +410,10 @@ from \texttt{SkillLLM\_v2/}.
 
 Stage-2:
 \begin{verbatim}
-bash scripts/run_skillllm_v2_smoke.sh
-PYTHONPATH=src pytest tests/skillllm_v2/ -q
+bash scripts/run_skillgraphlm_smoke.sh
+PYTHONPATH=src pytest tests/skillgraphlm/ -q
 \end{verbatim}
-from \texttt{SkillLLM\_v2\_stage2/}.
+from \texttt{SkillGraphLM/}.
 
 Master repo commit: \texttt{0627abf5170ccbe5fe01e5ab1238dc5ac340b880}.
 
@@ -425,7 +425,7 @@ Construct labeled job/course evaluation sets aligned with ConFit-style resume--j
 \chapter{Conclusion}
 \label{ch:concl}
 
-This thesis documented SkillLLM\_v2 from repository evidence: a SkillSpan benchmark selecting Mistral Small 3.1 24B among feasible open-weight models, followed by a context-aware graph-augmented Stage-2 system with verified extraction metrics, taxonomy linking, and guarded wrapper design.
+This thesis documented SkillGraphLM from repository evidence: a SkillSpan benchmark selecting Mistral Small 3.1 24B among feasible open-weight models, followed by a context-aware graph-augmented Stage-2 system with verified extraction metrics, taxonomy linking, and guarded wrapper design.
 Encoder baselines remained far behind generative Mistral extraction.
 Downstream recommendation requires labeled evaluation before quantitative claims can be made.
 Soft-skill extraction and span boundaries remain open problems for future work.

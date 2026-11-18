@@ -23,7 +23,7 @@ The prompt requests only explicit mentions and asks for JSON with a \inlinecode{
 
 \section{Training procedure}
 
-The full configuration is \codepath{configs/skillllm\_v2\_training\_80ep\_2gpu.yaml}. It specifies seed 42 and an 80-epoch full run. \inlinecode{mistral_lora_trainer.py} loads the model locally, selects bfloat16 when supported and float16 otherwise, configures 4-bit NF4 loading when enabled, prepares the model for k-bit training, enables gradient checkpointing, and injects LoRA adapters into the listed projection modules. The trainer uses a causal language-model objective over rendered chat text, a cosine scheduler, 5\% warmup by default, an 8-bit paged AdamW optimizer in the 4-bit path, and no external reporting backend.
+The full configuration is \codepath{configs/skillgraphlm\_training\_80ep\_2gpu.yaml}. It specifies seed 42 and an 80-epoch full run. \inlinecode{mistral_lora_trainer.py} loads the model locally, selects bfloat16 when supported and float16 otherwise, configures 4-bit NF4 loading when enabled, prepares the model for k-bit training, enables gradient checkpointing, and injects LoRA adapters into the listed projection modules. The trainer uses a causal language-model objective over rendered chat text, a cosine scheduler, 5\% warmup by default, an 8-bit paged AdamW optimizer in the 4-bit path, and no external reporting backend.
 
 \input{tables/training_config}
 

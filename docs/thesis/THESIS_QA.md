@@ -2,8 +2,8 @@
 
 ## Build result
 
-- [x] Entry point: `SkillLLM_v2_Thesis.tex`.
-- [x] PDF: `SkillLLM_v2_Thesis.pdf`.
+- [x] Entry point: `SkillGraphLM_Thesis.tex`.
+- [x] PDF: `SkillGraphLM_Thesis.pdf`.
 - [x] Build command: `TECTONIC_BIN=/path/to/tectonic bash build.sh`.
 - [x] Build completed successfully with Tectonic and BibTeX on 2026-09-02.
 - [x] PDF metadata and renderer inspection report 75 letter-size pages.

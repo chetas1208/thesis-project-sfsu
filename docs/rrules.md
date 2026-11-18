@@ -18,7 +18,7 @@ Every new document must include:
 
 Examples:
 
-- `skillllm_v2_research_refresh_2026-07-09.md`
+- `skillgraphlm_research_refresh_2026-07-09.md`
 - `skillspan_benchmark_summary_2026-07-09.md`
 - `stage2_training_status_2026-07-09.md`
 

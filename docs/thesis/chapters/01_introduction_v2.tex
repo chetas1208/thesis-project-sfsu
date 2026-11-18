@@ -9,12 +9,12 @@ Skill extraction is therefore a useful intermediate representation for computati
 
 Large language models make structured extraction attractive because one model can produce a variable number of typed spans in a JSON schema. However, a generative output is not automatically an auditable record. It can include paraphrases instead of substrings, fail to parse, produce ambiguous labels, or make a broadly reasonable but unsupported inference. Classical and neural sequence labellers have complementary properties: they are often tied to a fixed labelling interface and can be evaluated directly at token or span level, but they do not by themselves solve canonicalization, evidence preservation, or downstream context construction. The design challenge is thus not simply to add components around an LLM. It is to make every component safe with respect to the strongest available extraction evidence.
 
-This report documents SkillLLM\_v2, a codebase that implements a Mistral LoRA extraction path, auxiliary GLiNER and dictionary candidates, provenance-aware merging, rule-based verification and calibration interfaces, attach-only taxonomy linking, structured profile compaction, in-memory graph construction, deterministic matching, course recommendation, and artifact gates. The report treats these as distinct claims. Some are evaluated with persisted full-test extraction metrics; some are exercised by unit tests and demo artifacts; and some remain future evaluation work. This separation matters in an advisor-facing report because a runnable architectural path is valuable, but it is not equivalent to a validated product outcome.
+This report documents SkillGraphLM, a codebase that implements a Mistral LoRA extraction path, auxiliary GLiNER and dictionary candidates, provenance-aware merging, rule-based verification and calibration interfaces, attach-only taxonomy linking, structured profile compaction, in-memory graph construction, deterministic matching, course recommendation, and artifact gates. The report treats these as distinct claims. Some are evaluated with persisted full-test extraction metrics; some are exercised by unit tests and demo artifacts; and some remain future evaluation work. This separation matters in an advisor-facing report because a runnable architectural path is valuable, but it is not equivalent to a validated product outcome.
 
 \begin{figure}[H]
 \centering
 \input{figures/fig_overall}
-\caption{Overall SkillLLM\_v2 structure. The architecture distinguishes implemented local modules from unevaluated claims about recommendation effectiveness.}
+\caption{Overall SkillGraphLM structure. The architecture distinguishes implemented local modules from unevaluated claims about recommendation effectiveness.}
 \label{fig:overall}
 \end{figure}
 

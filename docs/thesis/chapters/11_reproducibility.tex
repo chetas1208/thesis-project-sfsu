@@ -5,7 +5,7 @@
 
 \begin{itemize}
   \item \texttt{SkillLLM\_v2/}: legacy multi-model benchmark, training scripts, SkillSpan data preparation
-  \item \texttt{SkillLLM\_v2\_stage2/}: Stage-2 CAG/graph system (\texttt{src/skillllm\_v2/})
+  \item \texttt{SkillGraphLM/}: Stage-2 CAG/graph system (\texttt{src/skillgraphlm/})
   \item \texttt{docs/thesis/}: this thesis source
 \end{itemize}
 
@@ -35,10 +35,10 @@ python scripts/run_skillspan_benchmark.py \
 Stage-2 scripts referenced in verified documentation:
 
 \begin{verbatim}
-bash scripts/setup_skillllm_v2_stage2.sh
-bash scripts/run_skillllm_v2_smoke.sh
-bash scripts/run_skillllm_v2_extraction_ablation.sh
-PYTHONPATH=src pytest tests/skillllm_v2/ -q
+bash scripts/setup_skillgraphlm.sh
+bash scripts/run_skillgraphlm_smoke.sh
+bash scripts/run_skillgraphlm_extraction_ablation.sh
+PYTHONPATH=src pytest tests/skillgraphlm/ -q
 \end{verbatim}
 
 \section{Artifact Paths}
@@ -47,8 +47,8 @@ Primary metric files:
 
 \begin{itemize}
   \item Legacy: \texttt{SkillLLM\_v2/results/skillspan\_baselines/summary\_report.json}
-  \item Stage-2 Mistral: \texttt{SkillLLM\_v2\_stage2/artifacts/skillllm\_v2/mistral\_lora/metrics.json}
-  \item Stage-2 wrapper: \texttt{SkillLLM\_v2\_stage2/artifacts/skillllm\_v2/safe\_wrapper/}
+  \item Stage-2 Mistral: \texttt{SkillGraphLM/artifacts/skillgraphlm/mistral\_lora/metrics.json}
+  \item Stage-2 wrapper: \texttt{SkillGraphLM/artifacts/skillgraphlm/safe\_wrapper/}
 \end{itemize}
 
 \section{Environment Notes}

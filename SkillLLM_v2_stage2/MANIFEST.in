@@ -1,5 +1,0 @@
-include LICENSE
-include README.md
-include MODEL_CARD.md
-recursive-include src/skillllm_v2/resources *.jsonl
-include src/skillllm_v2/py.typed

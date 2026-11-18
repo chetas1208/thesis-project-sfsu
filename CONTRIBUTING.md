@@ -10,11 +10,11 @@ Contributions should preserve the repository’s evidence-first research contrac
 
 ## Local checks
 
-From `SkillLLM_v2_stage2/`:
+From `SkillGraphLM/`:
 
 ```bash
 PYTHONPATH=src python -m pytest -q \
-  tests/skillllm_v2 tests/test_skillllm_v2_stage2.py
+  tests/skillgraphlm tests/test_skillgraphlm.py
 ```
 
 For shell or Python changes, also run `bash -n` on affected shell launchers and compile the affected Python files without writing bytecode. For thesis changes, run `bash docs/thesis/build.sh` with an available TeX engine and update the QA record when the document structure or evidence changes.

@@ -64,4 +64,4 @@ SkillLLM_v2/Extract_jobDesc/=[0-9]*
 .idea/
 
 # Public datasets downloaded for the evaluation program (licensed separately; never committed).
-SkillLLM_v2_stage2/data/external
+SkillGraphLM/data/external

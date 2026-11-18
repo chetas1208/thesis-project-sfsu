@@ -1,0 +1,10 @@
+extends: configs/skillgraphlm_training.yaml
+ablation:
+  systems:
+    - BERT baseline
+    - GLiNER
+    - Raw Mistral LoRA
+    - Mistral + Boundary Refiner
+    - Mistral + GLiNER + Taxonomy
+    - SkillGraphLM Full CAG/Graph
+  limit: null

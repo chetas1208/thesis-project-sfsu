@@ -3,7 +3,7 @@
 
 \section{Compute Environment}
 
-Verified hardware from Stage-2 run manifest (\texttt{reports/skillllm\_v2/research\_refresh/run\_manifest.json}):
+Verified hardware from Stage-2 run manifest (\texttt{reports/skillgraphlm/research\_refresh/run\_manifest.json}):
 
 \begin{itemize}
   \item 2$\times$ NVIDIA GeForce RTX 3090 (24\,GB)
@@ -48,7 +48,7 @@ Table~\ref{tab:legacy-hparams} summarizes verified Mistral legacy training hyper
 
 \section{Stage-2 Training Protocol}
 
-Stage-2 full training uses \texttt{configs/skillllm\_v2\_training\_80ep\_2gpu.yaml}:
+Stage-2 full training uses \texttt{configs/skillgraphlm\_training\_80ep\_2gpu.yaml}:
 
 \begin{itemize}
   \item Mistral LoRA: 80 epochs, LoRA rank 16, alpha 32, effective batch 32 via accumulation
@@ -59,8 +59,8 @@ Stage-2 full training uses \texttt{configs/skillllm\_v2\_training\_80ep\_2gpu.ya
 
 \section{Evaluation Protocol}
 
-Stage-2 extraction metrics are computed by \texttt{skillllm\_v2.eval.extraction\_eval} against SkillSpan test JSONL.
-Wrapper ablations on the full test set produce the money table (\texttt{reports/skillllm\_v2/money\_table.md}).
+Stage-2 extraction metrics are computed by \texttt{skillgraphlm.eval.extraction\_eval} against SkillSpan test JSONL.
+Wrapper ablations on the full test set produce the money table (\texttt{reports/skillgraphlm/money\_table.md}).
 A separate smoke ablation configuration (\texttt{smoke\_limit: 20}) produces lower F1 values documented only in smoke reports; it is not used for primary claims.
 
 \section{Reproducibility Snapshot}

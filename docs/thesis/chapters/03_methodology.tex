@@ -35,13 +35,13 @@ For wrapper variants, \textbf{taxonomy linking coverage} is reported as the frac
 Two experimental phases are distinguished:
 
 \begin{enumerate}
-  \item \textbf{Legacy multi-LLM benchmark} (\texttt{SkillLLM\_v2}, commit \texttt{0627abf}): five models, three training epochs each, metrics in \texttt{results/skillspan\_baselines/}.
-  \item \textbf{Stage-2 system evaluation} (\texttt{SkillLLM\_v2\_stage2}): Mistral-focused 80-epoch training, encoder baselines, and wrapper ablations, metrics in \texttt{artifacts/skillllm\_v2/}.
+  \item \textbf{Legacy multi-LLM benchmark} (\texttt{SkillGraphLM}, commit \texttt{0627abf}): five models, three training epochs each, metrics in \texttt{results/skillspan\_baselines/}.
+  \item \textbf{Stage-2 system evaluation} (\texttt{SkillGraphLM}): Mistral-focused 80-epoch training, encoder baselines, and wrapper ablations, metrics in \texttt{artifacts/skillgraphlm/}.
 \end{enumerate}
 
 Results from these phases are not merged into a single training run table without explicit labeling because epoch counts and LoRA ranks differ between phases.
 
 \section{Non-Regression Wrapper Methodology}
 
-Stage-2 wrapper variants must not degrade the Mistral LoRA anchor beyond configured floors on exact span F1 and soft-skill F1 (\texttt{configs/skillllm\_v2\_wrapper\_guardrails.yaml}).
+Stage-2 wrapper variants must not degrade the Mistral LoRA anchor beyond configured floors on exact span F1 and soft-skill F1 (\texttt{configs/skillgraphlm\_wrapper\_guardrails.yaml}).
 If a candidate variant fails guardrails, the gate falls back to anchor predictions for extraction metrics while still recording linking outputs where applicable.
