@@ -885,3 +885,9 @@ A decision that reverses an earlier one says so and names the id it supersedes.
 ### D-C23 — Fix PYTHONHASHSEED=0 in the research runner (R1 finding)
 - Date / owner: 2026-11-18, coordinator
 - Decision: `scripts/evals/run_research_evals.sh` launch() now exports PYTHONHASHSEED=0. R1's golden check showed the L09 Full-noPrereq ablation rows move by about 1e-3 with a random hash seed (set-ordering inside the recommender); seeds 0 and 1 reproduce the stored values exactly (385/385). The L09 layer is rerun with the fixed seed before the final refresh.
+
+### D-C24 — Improvement sprint pre-registered (claims C1-C6) before any experiment
+- Date / owner: 2026-11-19, coordinator (owner-supplied research-improvement master prompt)
+- Decision: branch improve/robust-sprint (worktree /usr/data/models/skillgraphlm_improve, cut from rename/skillgraphlm 4145979). Claims C1-C6, acceptance rules, data/test discipline, posting-level clustering for extraction, Holm family and ablation matrices are fixed in docs/thesis/evaluation/preregistration_improvement_sprint.md. Test access is logged in reports/skillgraphlm/improvements/test_access_log.jsonl.
+- Why: the earlier evaluation showed an improvement that is real but modest and several unsupported claims; thresholds chosen after seeing results would be easy to attack.
+- Scope: executed in waves to stay inside the shared usage limit (two rate-limit cutoffs so far). Wave 1: A+B+audit (T1), C+D robust Mistral training (T2), E+F boundary corrector and ESCO linker (T3), G+H calibration/conformal and profile memory (T4). Wave 2 (after wave 1 yields): real SFSU graph, graph-necessary scenarios, recommender, human-evaluation package, final significance and report.
