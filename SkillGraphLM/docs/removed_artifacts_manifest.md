@@ -1,6 +1,6 @@
 # Removed Or Excluded Artifacts Manifest
 
-This manifest records files and directories removed from or excluded in the copied `SkillGraphLM` repo. The original `SkillGraphLM` repo remains untouched.
+This manifest records files and directories removed from or excluded in the copied Stage-2 repo (then `SkillLLM_v2_stage2`, now `SkillGraphLM`). The original Stage-1 `SkillLLM_v2` repo remains untouched.
 
 | Path In Original Repo | Stage-2 Action | Reason |
 | --- | --- | --- |

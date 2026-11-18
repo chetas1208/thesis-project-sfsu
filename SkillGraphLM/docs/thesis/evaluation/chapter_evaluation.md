@@ -10,10 +10,11 @@
 > (interpretation) was drafted after the final refresh: its verdict list is an auto block, and its prose is qualitative
 > (it holds no numbers of its own) and is for the author to review.
 >
-> Internal name: `SkillGraphLM`. Proposed research name: *SkillGraphLM*. The naming audit
+> Name: the project was called `SkillLLM_v2` (Stage 1) and `SkillLLM_v2_stage2` (Stage 2) when these evaluations were run;
+> since 2026-11-18 Stage 2 is **SkillGraphLM** (`docs/NAMING.md`). The naming audit
 > (`reports/skillgraphlm/evals/naming_audit/REPORT.md`) recommends *adopt with caveat*: the exact name is unused, but the stem
-> "SkillGraph" is crowded, so the full descriptive title and a disambiguation sentence are needed. Nothing has been
-> renamed, and the decision is the author's.
+> "SkillGraph" is crowded, so the full descriptive title and a disambiguation sentence are needed; a trademark search is
+> still open. Result tables below keep the system labels exactly as the layer records wrote them.
 
 ## 1. Research questions and hypotheses
 
@@ -351,28 +352,33 @@ protocol: `human_eval_protocol.md`. Every human metric is `pending_human` until 
 ### 9.1 Status of the layers
 
 <!-- BEGIN AUTO:layer_status -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | layer | title | owner | status | records | measured | pending_gpu | pending_human | not_available | generated_utc |
 |---|---|---|---|---|---|---|---|---|---|
-| L01_extraction | Span extraction (SkillSpan test) | A1 | measured | 1370 | 1370 | 0 | 0 | 0 | 2026-11-18T06:54:54+00:00 |
-| L02_generalization | Unseen-skill generalization | A1 | measured | 747 | 747 | 0 | 0 | 0 | 2026-11-18T06:58:38+00:00 |
-| L03_robustness | Robustness to perturbations | A3 | measured + not_available | 329 | 324 | 0 | 0 | 5 | 2026-11-18T07:35:14+00:00 |
-| L04_calibration | Calibration and selective prediction | A2 | measured | 1409 | 1409 | 0 | 0 | 0 | 2026-11-18T07:08:45+00:00 |
-| L05_wrapper | Safe-wrapper contribution | A2 | measured | 826 | 826 | 0 | 0 | 0 | 2026-11-17T21:26:54+00:00 |
-| L06_linking | Taxonomy linking / normalization | A4 | measured + pending_human | 828 | 827 | 0 | 1 | 0 | 2026-11-18T08:23:32+00:00 |
-| L07_compaction | Profile compaction | A4 | measured | 560 | 560 | 0 | 0 | 0 | 2026-11-17T21:16:49+00:00 |
-| L08_graph_retrieval | Graph-augmented retrieval | A5 | measured + not_available | 174 | 169 | 0 | 0 | 5 | 2026-11-18T07:08:07+00:00 |
-| L09_course_rec | Course recommendation | A5 | measured | 385 | 385 | 0 | 0 | 0 | 2026-11-18T07:14:29+00:00 |
-| L10_significance | Central significance testing | A2 | measured | 1056 | 1056 | 0 | 0 | 0 | 2026-11-18T08:53:17+00:00 |
-| L11_human_eval | Human evaluation | A6 | measured + pending_human | 57 | 8 | 0 | 49 | 0 | 2026-11-18T08:25:23+00:00 |
-| L12_systems | Systems: latency, memory | A3 | measured + not_available | 48 | 45 | 0 | 0 | 3 | 2026-11-18T07:42:00+00:00 |
+| L01_extraction | Span extraction (SkillSpan test) | A1 | measured + not_available | 1553 | 1550 | 0 | 0 | 3 | 2026-11-18T09:16:18+00:00 |
+| L02_generalization | Unseen-skill generalization | A1 | measured + not_available | 846 | 818 | 0 | 0 | 28 | 2026-11-18T09:16:29+00:00 |
+| L03_robustness | Robustness to perturbations | A3 | measured + not_available | 329 | 324 | 0 | 0 | 5 | 2026-11-18T09:16:56+00:00 |
+| L04_calibration | Calibration and selective prediction | A2 | measured | 1409 | 1409 | 0 | 0 | 0 | 2026-11-18T09:31:26+00:00 |
+| L05_wrapper | Safe-wrapper contribution | A2 | measured | 826 | 826 | 0 | 0 | 0 | 2026-11-18T09:35:27+00:00 |
+| L06_linking | Taxonomy linking / normalization | A4 | measured + pending_human | 828 | 827 | 0 | 1 | 0 | 2026-11-18T09:46:38+00:00 |
+| L07_compaction | Profile compaction | A4 | measured | 560 | 560 | 0 | 0 | 0 | 2026-11-18T09:47:50+00:00 |
+| L08_graph_retrieval | Graph-augmented retrieval | A5 | measured + not_available | 174 | 169 | 0 | 0 | 5 | 2026-11-18T09:52:55+00:00 |
+| L09_course_rec | Course recommendation | A5 | measured | 385 | 385 | 0 | 0 | 0 | 2026-11-18T09:57:05+00:00 |
+| L10_significance | Central significance testing | A2 | measured | 1080 | 1080 | 0 | 0 | 0 | 2026-11-18T10:00:26+00:00 |
+| L11_human_eval | Human evaluation | A6 | measured + pending_human | 57 | 8 | 0 | 49 | 0 | 2026-11-18T09:57:17+00:00 |
+| L12_systems | Systems: latency, memory | A3 | measured + not_available | 48 | 45 | 0 | 0 | 3 | 2026-11-18T09:57:15+00:00 |
+| L13_decision_fidelity | SGE: decision fidelity (extraction error -> recommendation change) | N1 | missing | 0 | 0 | 0 | 0 | 0 |  |
+| L14_counterfactual_learning | SGE: counterfactual learning outcome (label-free simulation) | N1 | missing | 0 | 0 | 0 | 0 | 0 |  |
+| L15_metamorphic | SGE: metamorphic consistency (label-free) | N2 | missing | 0 | 0 | 0 | 0 | 0 |  |
+| L16_contamination | SGE: contamination and memorisation audit (GPU) | N2 | missing | 0 | 0 | 0 | 0 | 0 |  |
+| L17_review_budget | SGE: human-review budget (exploratory) | N3 | measured + not_available | 338 | 337 | 0 | 0 | 1 | 2026-11-18T09:16:23+00:00 |
 <!-- END AUTO:layer_status -->
 
 ### 9.2 Headline metrics
 
 <!-- BEGIN AUTO:headline -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | layer | system | metric | value | ci | n | unit | split | provenance |
 |---|---|---|---|---|---|---|---|---|
@@ -403,16 +409,17 @@ _Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADE
 | L09_course_rec | SkillGraphLM Full | prereq_violation_rate | 0.0000 | [0.0000, 0.0000] | 24 | scenario | test | inputs/courses/course_catalog_large.jsonl@1b42b903e7 (+3) |
 | L12_systems | anchor | latency_p95 | 16.6614 | [15.1548, 18.3863] | 974 | document | test | artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl@b4c75aa87b (+1) |
 | L12_systems | anchor | peak_vram_gb | 18.4843 | - | 974 | document | test | artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl@b4c75aa87b (+1) |
+| L17_review_budget | confidence_review | error_capture@20 | 0.3443 | [0.3154, 0.3724] | 974 | document | test | artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl@b4c75aa87b (+2) |
 <!-- END AUTO:headline -->
 
 ### 9.3 Pre-registered hypotheses
 
 <!-- BEGIN AUTO:hypotheses -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | hypothesis | owner_layer | verdict | delta | ci | p_raw | p_holm | status | note |
 |---|---|---|---|---|---|---|---|---|
-| H1 | L01_extraction | NOT SUPPORTED | 0.0370 | [0.0165, 0.0573] | 0.0004 | 0.0004 | measured | H1_anchor_vs_baselines |
+| H1 | L01_extraction | NOT SUPPORTED | 0.0370 | [0.0165, 0.0573] | 0.0004 | 0.0008 | measured | H1_anchor_vs_baselines |
 | H2 | L05_wrapper | NOT SUPPORTED | 0.0000 | [0.0000, 0.0000] | 1.0000 | 1.0000 | measured | H2 Single training run of the anchor and one test split: CIs reflect document sampling only.; SOFT_SKILL = SkillSpan 'skill' component (tags_skill), HARD_SKILL = 'knowledge' (tags_knowledge).; 974-doc subset with >=1 gold s |
 | H3 | L02_generalization | SUPPORTED | 0.2063 | [0.1704, 0.2415] | 0.0002 | 0.0002 | measured | H3_seen_vs_unseen (single test; Holm = raw) Single SkillSpan test split and one training run per system: CIs reflect sentence sampling only, not seed/training variance.; Primary population = the 974 test sentences that contain gold spans; false positives on the 2, |
 | H4 | L04_calibration | SUPPORTED | 0.0587 | [0.0477, 0.0682] | 0.0002 | 0.0006 | measured | H4 Primary effect = selective precision@80% minus precision@100% under the dev-selected score. |
@@ -427,7 +434,7 @@ _Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADE
 ### 9.4 Extraction (L01)
 
 <!-- BEGIN AUTO:layer:L01_extraction -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -462,15 +469,18 @@ _Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADE
 | mistral_lora | word_token_f1 | 0.7809 | [0.7626, 0.7986] | 974 | sentence | test[974 sentences with >=1 gold span] |
 | mistral_lora | word_token_precision | 0.7684 | [0.7466, 0.7906] | 974 | sentence | test[974 sentences with >=1 gold span] |
 
-_1340 further measured records: see `reports/skillgraphlm/evals/L01_extraction/REPORT.md`._
+_1520 further measured records: see `reports/skillgraphlm/evals/L01_extraction/REPORT.md`._
 
-Source: `reports/skillgraphlm/evals/L01_extraction/results.json` (generated 2026-11-18T06:54:54+00:00, git 54aab906d548 dirty).
+Not measured: not_available 3. Reasons:
+- `not_available` x3: no predictions for the skill-free test sentences
+
+Source: `reports/skillgraphlm/evals/L01_extraction/results.json` (generated 2026-11-18T09:16:18+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L01_extraction -->
 
 ### 9.5 Generalization to unseen skills (L02)
 
 <!-- BEGIN AUTO:layer:L02_generalization -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -505,15 +515,22 @@ _Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADE
 | mistral_lora | S2_normalized_seen_exact_recall | 0.6930 | [0.6061, 0.7757] | 974 | sentence | test[974 sentences with >=1 gold span] |
 | mistral_lora | S2_normalized_seen_exact_precision | 0.7596 | [0.6729, 0.8421] | 974 | sentence | test[974 sentences with >=1 gold span] |
 
-_717 further measured records: see `reports/skillgraphlm/evals/L02_generalization/REPORT.md`._
+_788 further measured records: see `reports/skillgraphlm/evals/L02_generalization/REPORT.md`._
 
-Source: `reports/skillgraphlm/evals/L02_generalization/results.json` (generated 2026-11-18T06:58:38+00:00, git 54aab906d548 dirty).
+Not measured: not_available 28. Reasons:
+- `not_available` x8: undefined: 17 gold and 0 predicted mentions in this bucket
+- `not_available` x8: undefined: 1354 gold and 0 predicted mentions in this bucket
+- `not_available` x4: undefined: 780 gold and 0 predicted mentions in this bucket
+- `not_available` x4: undefined: 114 gold and 0 predicted mentions in this bucket
+- `not_available` x4: undefined: 894 gold and 0 predicted mentions in this bucket
+
+Source: `reports/skillgraphlm/evals/L02_generalization/results.json` (generated 2026-11-18T09:16:29+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L02_generalization -->
 
 ### 9.6 Robustness (L03)
 
 <!-- BEGIN AUTO:layer:L03_robustness -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -553,13 +570,13 @@ _294 further measured records: see `reports/skillgraphlm/evals/L03_robustness/RE
 Not measured: not_available 5. Reasons:
 - `not_available` x5: only one soft-skill span per sentence is annotated; other mentions are unlabelled, so precision/F1 are not measurable
 
-Source: `reports/skillgraphlm/evals/L03_robustness/results.json` (generated 2026-11-18T07:35:14+00:00, git 54aab906d548 dirty).
+Source: `reports/skillgraphlm/evals/L03_robustness/results.json` (generated 2026-11-18T09:16:56+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L03_robustness -->
 
 ### 9.7 Calibration and selective prediction (L04)
 
 <!-- BEGIN AUTO:layer:L04_calibration -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -596,13 +613,13 @@ _Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADE
 
 _1379 further measured records: see `reports/skillgraphlm/evals/L04_calibration/REPORT.md`._
 
-Source: `reports/skillgraphlm/evals/L04_calibration/results.json` (generated 2026-11-18T07:08:45+00:00, git 54aab906d548 dirty).
+Source: `reports/skillgraphlm/evals/L04_calibration/results.json` (generated 2026-11-18T09:31:26+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L04_calibration -->
 
 ### 9.8 Safe-wrapper contribution (L05)
 
 <!-- BEGIN AUTO:layer:L05_wrapper -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -639,13 +656,13 @@ _Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADE
 
 _796 further measured records: see `reports/skillgraphlm/evals/L05_wrapper/REPORT.md`._
 
-Source: `reports/skillgraphlm/evals/L05_wrapper/results.json` (generated 2026-11-17T21:26:54+00:00, git 54aab906d548 dirty).
+Source: `reports/skillgraphlm/evals/L05_wrapper/results.json` (generated 2026-11-18T09:35:27+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L05_wrapper -->
 
 ### 9.9 Taxonomy linking (L06)
 
 <!-- BEGIN AUTO:layer:L06_linking -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -685,13 +702,13 @@ _797 further measured records: see `reports/skillgraphlm/evals/L06_linking/REPOR
 Not measured: pending_human 1. Reasons:
 - `pending_human` x1: needs human annotation of annotation_sample.csv (A6 / L11)
 
-Source: `reports/skillgraphlm/evals/L06_linking/results.json` (generated 2026-11-18T08:23:32+00:00, git 54aab906d548 dirty).
+Source: `reports/skillgraphlm/evals/L06_linking/results.json` (generated 2026-11-18T09:46:38+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L06_linking -->
 
 ### 9.10 Profile compaction (L07)
 
 <!-- BEGIN AUTO:layer:L07_compaction -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -728,13 +745,13 @@ _Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADE
 
 _530 further measured records: see `reports/skillgraphlm/evals/L07_compaction/REPORT.md`._
 
-Source: `reports/skillgraphlm/evals/L07_compaction/results.json` (generated 2026-11-17T21:16:49+00:00, git 54aab906d548 dirty).
+Source: `reports/skillgraphlm/evals/L07_compaction/results.json` (generated 2026-11-18T09:47:50+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L07_compaction -->
 
 ### 9.11 Graph-augmented retrieval (L08)
 
 <!-- BEGIN AUTO:layer:L08_graph_retrieval -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -776,13 +793,13 @@ Not measured: not_available 5. Reasons:
 - `not_available` x2: stratum '1-gap' is empty in the test half
 - `not_available` x1: No relevance judgments exist for job-gap queries on a public catalogue; creating them needs human (or LLM, secondary-only) labels. CPR-Recov
 
-Source: `reports/skillgraphlm/evals/L08_graph_retrieval/results.json` (generated 2026-11-18T07:08:07+00:00, git 54aab906d548 dirty).
+Source: `reports/skillgraphlm/evals/L08_graph_retrieval/results.json` (generated 2026-11-18T09:52:55+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L08_graph_retrieval -->
 
 ### 9.12 Course recommendation (L09)
 
 <!-- BEGIN AUTO:layer:L09_course_rec -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -819,13 +836,13 @@ _Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADE
 
 _355 further measured records: see `reports/skillgraphlm/evals/L09_course_rec/REPORT.md`._
 
-Source: `reports/skillgraphlm/evals/L09_course_rec/results.json` (generated 2026-11-18T07:14:29+00:00, git 54aab906d548 dirty).
+Source: `reports/skillgraphlm/evals/L09_course_rec/results.json` (generated 2026-11-18T09:57:05+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L09_course_rec -->
 
 ### 9.13 Central significance testing (L10)
 
 <!-- BEGIN AUTO:layer:L10_significance -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -860,15 +877,15 @@ _Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADE
 | anchor vs fair_runs_jjzha__jobbert-base-cased_s44 | delta_exact_span_f1 | 0.0502 | [0.0285, 0.0716] | 974 | document | test |
 | anchor vs fair_runs_jjzha__jobbert-base-cased_s44 | delta_token_f1 | -0.0122 | [-0.0267, 0.0020] | 974 | document | test |
 
-_1026 further measured records: see `reports/skillgraphlm/evals/L10_significance/REPORT.md`._
+_1050 further measured records: see `reports/skillgraphlm/evals/L10_significance/REPORT.md`._
 
-Source: `reports/skillgraphlm/evals/L10_significance/results.json` (generated 2026-11-18T08:53:17+00:00, git a5acd1c72840 dirty).
+Source: `reports/skillgraphlm/evals/L10_significance/results.json` (generated 2026-11-18T10:00:26+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L10_significance -->
 
 ### 9.14 Human evaluation (L11)
 
 <!-- BEGIN AUTO:layer:L11_human_eval -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -883,21 +900,21 @@ _Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADE
 
 Not measured: pending_human 49. Reasons:
 - `pending_human` x15: no annotation files returned yet
-- `pending_human` x6: awaiting human annotation: annotator completion A=0/201, B=0/201 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_huma
-- `pending_human` x6: awaiting human annotation: annotator completion A=0/213, B=0/213 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_huma
-- `pending_human` x6: awaiting human annotation: annotator completion A=0/50, B=0/50 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_human_
-- `pending_human` x4: awaiting human annotation: annotator completion A=0/100, B=0/100 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_huma
-- `pending_human` x4: awaiting human annotation: annotator completion A=0/60, B=0/60 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_human_
-- `pending_human` x4: awaiting human annotation: annotator completion A=0/120, B=0/120 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_huma
-- `pending_human` x2: awaiting human annotation: annotator completion A=0/150, B=0/150 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_huma
+- `pending_human` x6: awaiting human annotation: annotator completion A=0/201, B=0/201 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_hum
+- `pending_human` x6: awaiting human annotation: annotator completion A=0/213, B=0/213 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_hum
+- `pending_human` x6: awaiting human annotation: annotator completion A=0/50, B=0/50 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_human
+- `pending_human` x4: awaiting human annotation: annotator completion A=0/100, B=0/100 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_hum
+- `pending_human` x4: awaiting human annotation: annotator completion A=0/60, B=0/60 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_human
+- `pending_human` x4: awaiting human annotation: annotator completion A=0/120, B=0/120 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_hum
+- `pending_human` x2: awaiting human annotation: annotator completion A=0/150, B=0/150 (need >= 90% from both); drop files into reports/skillgraphlm/evals/L11_hum
 
-Source: `reports/skillgraphlm/evals/L11_human_eval/results.json` (generated 2026-11-18T08:25:23+00:00, git 54aab906d548 dirty).
+Source: `reports/skillgraphlm/evals/L11_human_eval/results.json` (generated 2026-11-18T09:57:17+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L11_human_eval -->
 
 ### 9.15 Systems cost (L12)
 
 <!-- BEGIN AUTO:layer:L12_systems -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
 | system | metric | value | ci | n | unit | split |
 |---|---|---|---|---|---|---|
@@ -935,11 +952,11 @@ _Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADE
 _15 further measured records: see `reports/skillgraphlm/evals/L12_systems/REPORT.md`._
 
 Not measured: not_available 3. Reasons:
-- `not_available` x1: the safe wrapper's SpanVerifier (src/skillgraphlm/verify/span_verifier.py) is rule-based (confidence threshold + generic-phrase / length rule
+- `not_available` x1: the safe wrapper's SpanVerifier (src/skillgraphlm/verify/span_verifier.py) is rule-based (confidence threshold + generic-phrase / length rul
 - `not_available` x1: never trained: artifacts/skillgraphlm/taxonomy_reranker/metrics.json training_mode=retrieval_only (placeholder README)
 - `not_available` x1: host process RSS was not recorded by the anchor GPU jobs (gpu_anchor_infer.py logs CUDA memory and nvidia-smi snapshots only); not re-measur
 
-Source: `reports/skillgraphlm/evals/L12_systems/results.json` (generated 2026-11-18T07:42:00+00:00, git 54aab906d548 dirty).
+Source: `reports/skillgraphlm/evals/L12_systems/results.json` (generated 2026-11-18T09:57:15+00:00, git ad63ff02df63 dirty).
 <!-- END AUTO:layer:L12_systems -->
 
 ## 10. Interpretation
@@ -947,9 +964,9 @@ Source: `reports/skillgraphlm/evals/L12_systems/results.json` (generated 2026-11
 ### 10.1 Verdicts as emitted by the layers
 
 <!-- BEGIN AUTO:verdict_statements -->
-_Auto-generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
 
-- **H1: NOT SUPPORTED** [mistral_lora] (layer L01_extraction, measured). primary effect = 0.0370 [0.0165, 0.0573]; p_raw = 0.0004, p_Holm = 0.0004. Pre-registered rule: H1 SUPPORTED iff anchor exact-span F1 minus baseline >= 0.10 AND Holm-adjusted p < 0.05 against EVERY baseline in family H1_anchor_vs_baselines (paired, 974 test sentences; p = approximate randomization, 10,000 shuffles; CI = paired bootstrap, 10,000 resamples).
+- **H1: NOT SUPPORTED** [mistral_lora] (layer L01_extraction, measured). primary effect = 0.0370 [0.0165, 0.0573]; p_raw = 0.0004, p_Holm = 0.0008. Pre-registered rule: H1 SUPPORTED iff anchor exact-span F1 minus baseline >= 0.10 AND Holm-adjusted p < 0.05 against EVERY baseline in family H1_anchor_vs_baselines (paired, 974 test sentences; p = approximate randomization, 10,000 shuffles; CI = paired bootstrap, 10,000 resamples).
 - **H2: NOT SUPPORTED** [R7_safe_wrapper_stored] (layer L05_wrapper, measured). primary effect = 0.0000 [0.0000, 0.0000]; p_raw = 1.0000, p_Holm = 1.0000. Pre-registered rule: H2: APR(safe) - APR(legacy) 95% CI lower bound > 0 against BOTH legacy full_cag_graph and legacy mistral_gliner_taxonomy, AND exact-F1(safe) - exact-F1(anchor) lower 95% CI bound > -0.005 (D-A2-02). Caveat recorded by the layer: Single training run of the anchor and one test split: CIs reflect document sampling only.; SOFT_SKILL = SkillSpan 'skill' component (tags_skill), HARD_SKILL = 'knowledge' (tags_knowledge).; 974-doc subset with >=1 gold s
 - **H3: SUPPORTED** [mistral_lora] (layer L02_generalization, measured). primary effect = 0.2063 [0.1704, 0.2415]; p_raw = 0.0002, p_Holm = 0.0002. Pre-registered rule: H3 SUPPORTED iff, for the anchor, exact F1 on seen mentions (S1 exact_seen + S2 normalized_seen) minus exact F1 on fully unseen mentions (S4) is >= 0.05 AND its 95% paired sentence-bootstrap CI (10,000) excludes 0. S3 is reported separately. Caveat recorded by the layer: Single SkillSpan test split and one training run per system: CIs reflect sentence sampling only, not seed/training variance.; Primary population = the 974 test sentences that contain gold spans; false positives on the 2,
 - **H4: SUPPORTED** [anchor_logprob] (layer L04_calibration, measured). primary effect = 0.0587 [0.0477, 0.0682]; p_raw = 0.0002, p_Holm = 0.0006. Pre-registered rule: H4: selective precision@80% and @50% minus precision@100% > 0 (CI excl. 0) AND AURC(primary) - AURC(constant 0.86) < 0 (CI excl. 0); score + calibrator selected/fit on dev only (D-A2-03). Caveat recorded by the layer: Primary effect = selective precision@80% minus precision@100% under the dev-selected score.
@@ -1011,3 +1028,207 @@ on token reduction, job nDCG and gap agreement and the shipped arm fails on toke
 
 See `threats_to_validity.md`. It lists every known threat with its evidence, its likely direction of bias, the
 mitigation applied in this programme, and what remains open.
+
+
+## 12. SkillGraphLM Evaluation (SGE): outcome-based, label-free and audit evaluations
+
+The twelve layers above score extraction against gold spans and recommendations against relevance labels. SGE adds five layers
+(L13 to L17) that ask five questions those layers cannot answer: do extraction errors change downstream decisions, do the
+recommendations help in a simulation that uses no hand-written relevance label, is the extractor consistent without any label,
+could the base model have seen the test text, and what does human review of low-confidence spans buy. The hypotheses (H8 to H12)
+and their decision rules were registered before any SGE number existed (`hypotheses_preregistration_sge.md`, Decisions D-C21).
+L01 to L12 and H1 to H7 are frozen and unchanged. Every SGE layer uses the standard record schema, so the leaderboard, the
+significance layer (L10) and the evaluation card read it without special cases. Resampling is by the independent unit named for
+each layer; 95% percentile bootstrap, seed 42, 10,000 resamples for headline metrics; Holm within the family named for each
+hypothesis. Smoke runs are never results. Where a layer cannot be computed it writes a `not_available` or `pending_gpu` record
+with a reason, never a number.
+
+### 12.1 Methodology
+
+**L13 Decision fidelity (H8a, H8b, H8c).** *Why:* span F1 does not say how much a mistake matters to the person who receives
+the recommendation. *Population:* the 65 SkillSpan test postings (cluster bootstrap by posting). *Procedure:* for each posting
+build a skill profile from (a) the gold spans and (b) each system's predicted spans, map both through the same canonical linker
+(so linker error cancels in the comparison), and run the unchanged recommender on the same target-job scenarios. With
+$T_g$ and $T_p$ the top-5 course sets from the gold-derived and the predicted-derived profile, fidelity is
+$\mathrm{overlap@5} = |T_g \cap T_p| / 5$; secondary metrics are the Jaccard overlap of the skill-gap sets and Kendall's $\tau$
+of the job ranking. H8c injects controlled errors into gold profiles (removing a fraction of skills = false negatives, adding
+foreign skills = false positives) and reports the mean change in overlap@5 per injected false negative and per injected false
+positive. *Known limits (registered):* postings, not people, are the unit, and the profile is derived from posting text, so the
+testbed measures how extraction error propagates, not how a real student's profile would; the recommender and the gap engine
+are project-authored; H8c has no verdict rule.
+
+**L14 Counterfactual learning outcome (H9).** *Why:* the relevance labels of L08 and L09 were written by the same project that
+wrote the recommender (integrity flag G10), so an outcome that does not read those labels is needed. *Population:* the 48
+scenarios, of which the held-out half (24, split fixed by the existing sha256 rule) is primary. *Procedure:* simulate a student
+who takes the top-5 recommended courses in order. A course contributes its taught skills only if its prerequisites are
+satisfied by the student's skills plus the skills of earlier courses in the list. The outcome is the gain in tier-weighted
+coverage of the job's required skills, $\mathrm{gain@5} = C(S_{5}) - C(S_{0})$ with
+$C(S) = \sum_{s \in R} w_{t(s)}\,\mathbb{1}[s \in S] / \sum_{s \in R} w_{t(s)}$, and the gain per course. Sensitivity variants,
+reported next to the primary: unweighted coverage, and a variant that credits adjacent skills at half weight. Systems: random,
+BM25, dense, skill overlap, gap-overlap greedy, greedy plus prerequisite filter, Full. Full versus the strongest graph-free
+baseline is reported with its CI and no verdict. *Known limits (registered):* the tier weights come from the same authored
+scenario data the gap engine reads, so the outcome is not fully independent of the recommender; the sensitivity variants bound
+that. If the primary and both sensitivity variants disagree in sign on any H9 comparison, the verdict is INCONCLUSIVE.
+
+**L15 Metamorphic consistency (H10a, H10b).** *Why:* a stable extractor should give the same skills when the input changes in
+ways that cannot change the answer, and this needs no gold label. *Population:* a seeded sample of 300 test sentences that
+contain gold spans plus 300 skill-free sentences (bootstrap unit: the sentence; metrics use no labels). *Relations:* MR1
+whitespace and bullet/prose reformatting, MR2 prepending a neutral non-skill sentence, MR3 duplicating the sentence, MR4
+truncating trailing non-skill words. *Metric:* for the normalised predicted skill-surface sets $A$ (original) and $B$
+(transformed), consistency $= |A \cap B| / |A \cup B|$ (1 when both are empty) and violation rate
+$= \Pr[\text{consistency} < 1]$. Systems: anchor (GPU), fair JobBERT, GLiNER zero-shot. *Known limits:* consistency is not
+correctness (a system that predicts nothing is perfectly consistent, hence the skill-free half is reported separately); the
+relations assume the transformed text is semantically equivalent, which MR2 and MR4 do only approximately for sentences whose
+last words are part of a skill.
+
+**L16 Contamination and memorisation audit (H11).** *Why:* a high unseen-skill F1 (H3) is uninformative if the base model has
+seen the SkillSpan test text. *Procedure:* Min-K% Prob ($k = 20$) and zlib-normalised log-likelihood on the raw sentence text,
+with no prompt and no adapter, on (i) test sentences, (ii) dev sentences, (iii) matched rule-based paraphrases of the same
+sentences, and, as a positive control that the method has power, (iv) train sentences scored with the fine-tuned adapter against
+their paraphrases. Statistic: AUROC separating original from paraphrase, document-cluster bootstrap by posting. *Decision:* no
+detectable contamination if the upper CI bound of AUROC(test vs paraphrase) is below 0.60 for the base model and the lower CI bound of the
+positive control is above 0.60; a failed positive control makes the verdict INCONCLUSIVE whatever the test result. *Known limits:*
+absence of detectable memorisation is not proof of absence; Min-K% has modest power on short sentences; paraphrase validity is
+only as good as the rule-based rewrites, which no human has checked (threat S3).
+
+**L17 Human-review budget (H12, exploratory).** *Why:* the practical use of the L04 confidence score is a review queue.
+*Population:* the 2,242 anchor predicted spans on the 974 SkillSpan test documents, scored with the dev-selected `sum_lp`
+confidence and the dev-fit Platt calibrator of L04 (read from L04, not refitted). *Procedure:* an oracle reviewer reads the
+lowest-confidence $b\,\%$ of spans ($k = \lceil b N / 100 \rceil$) and removes every wrong one. With $FP_b$ the wrong spans
+among them: $F_1(b) = 2\,TP / \big((TP + FP - FP_b) + G\big)$ with $G$ all gold spans (missed gold stays missed),
+$\mathrm{error\_capture@}b = FP_b / FP$, and gain per 100 reviewed spans $= (F_1(b) - F_1(0)) / (k/100)$, for $b = 0, 5, \dots, 100$.
+Baselines: random review (mean of 200 seeded permutations for the point estimate, the exact expectation inside the bootstrap),
+constant-confidence review (all ties, which equals random review), and the oracle ordering as the attainable bound. Document-cluster
+bootstrap. *Known limits (registered):* H12 is exploratory because the L04 results were known when the expectation was
+registered; the reviewer is an oracle with no error and no cost model; review removes false positives only and cannot recover
+spans the model never proposed; all anchor spans have the single source `mistral`, so a review-by-source simulation is not
+defined (a descriptive source table on the deployed wrapper output is reported instead).
+
+### 12.2 Results
+
+Verdicts below are exactly the ones the layers emitted; the pre-registered rules are in `hypotheses_preregistration_sge.md`.
+
+<!-- BEGIN AUTO:sge_hypotheses -->
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+
+| hypothesis | owner_layer | verdict | delta | ci | p_raw | p_holm | status | note |
+|---|---|---|---|---|---|---|---|---|
+| H8a | L13_decision_fidelity | NOT YET REPORTED | - | - | - | - | missing | no H8a_verdict record in L13_decision_fidelity/results.json yet |
+| H8b | L13_decision_fidelity | NOT YET REPORTED | - | - | - | - | missing | no H8b_verdict record in L13_decision_fidelity/results.json yet |
+| H8c | L13_decision_fidelity | NOT YET REPORTED | - | - | - | - | missing | no H8c_verdict record in L13_decision_fidelity/results.json yet |
+| H9 | L14_counterfactual_learning | NOT YET REPORTED | - | - | - | - | missing | no H9_verdict record in L14_counterfactual_learning/results.json yet |
+| H10a | L15_metamorphic | NOT YET REPORTED | - | - | - | - | missing | no H10a_verdict record in L15_metamorphic/results.json yet |
+| H10b | L15_metamorphic | NOT YET REPORTED | - | - | - | - | missing | no H10b_verdict record in L15_metamorphic/results.json yet |
+| H11 | L16_contamination | NOT YET REPORTED | - | - | - | - | missing | no H11_verdict record in L16_contamination/results.json yet |
+| H12 (exploratory) | L17_review_budget | NOT SUPPORTED | 0.3443 | [0.3154, 0.3724] | - | - | measured | H12 Oracle reviewer: removes every wrong span it reads and never errs; real reviewers err and cost time.; EXPLORATORY: L04 results were known before H12 was registered; descriptive evidence only.; Review cannot create spans  |
+<!-- END AUTO:sge_hypotheses -->
+
+<!-- BEGIN AUTO:sge_verdict_statements -->
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+
+- **H8a: NOT YET REPORTED** (layer L13_decision_fidelity, missing). no effect reported. Pre-registered rule: Anchor fidelity: lower 95% CI bound of mean overlap@5 of top-5 courses (gold- vs predicted-derived profile) >= 0.70. Reason: no H8a_verdict record in L13_decision_fidelity/results.json yet
+- **H8b: NOT YET REPORTED** (layer L13_decision_fidelity, missing). no effect reported. Pre-registered rule: Anchor fidelity > fair JobBERT, GLiNER zero-shot and token-lookup (paired by posting, Holm over the three, p < 0.05). Reason: no H8b_verdict record in L13_decision_fidelity/results.json yet
+- **H8c: NOT YET REPORTED** (layer L13_decision_fidelity, missing). no effect reported. Pre-registered rule: DESCRIPTIVE (no verdict): error asymmetry, change in overlap@5 per injected false negative vs false positive. Reason: no H8c_verdict record in L13_decision_fidelity/results.json yet
+- **H9: NOT YET REPORTED** (layer L14_counterfactual_learning, missing). no effect reported. Pre-registered rule: Full's simulated gain@5 exceeds random, BM25, dense and skill-overlap on the 24 held-out scenarios (paired, Holm over four, p < 0.05); INCONCLUSIVE if primary and sensitivity variants disagree in sign. Reason: no H9_verdict record in L14_counterfactual_learning/results.json yet
+- **H10a: NOT YET REPORTED** (layer L15_metamorphic, missing). no effect reported. Pre-registered rule: Anchor: lower 95% CI bound of mean consistency >= 0.90 for each of MR1-MR4. Reason: no H10a_verdict record in L15_metamorphic/results.json yet
+- **H10b: NOT YET REPORTED** (layer L15_metamorphic, missing). no effect reported. Pre-registered rule: Anchor mean consistency >= fair JobBERT (paired by sentence, p < 0.05 for superiority; otherwise NOT SUPPORTED). Reason: no H10b_verdict record in L15_metamorphic/results.json yet
+- **H11: NOT YET REPORTED** (layer L16_contamination, missing). no effect reported. Pre-registered rule: No detectable base-model contamination: upper CI bound of AUROC(test vs paraphrase) < 0.60 AND positive control lower CI bound > 0.60. Reason: no H11_verdict record in L16_contamination/results.json yet
+- **H12 (exploratory): NOT SUPPORTED** [confidence_review] (layer L17_review_budget, measured). primary effect = 0.3443 [0.3154, 0.3724]. Pre-registered rule: H12 (EXPLORATORY, descriptive): lower 95% CI bound of error_capture@20 >= 0.35 (oracle review of the lowest-confidence 20% of anchor spans by the L04 dev-selected sum_lp + Platt confidence). Caveat recorded by the layer: Oracle reviewer: removes every wrong span it reads and never errs; real reviewers err and cost time.; EXPLORATORY: L04 results were known before H12 was registered; descriptive evidence only.; Review cannot create spans 
+<!-- END AUTO:sge_verdict_statements -->
+
+Headline metrics of the SGE layers:
+
+<!-- BEGIN AUTO:sge_headline -->
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+
+| layer | system | metric | value | ci | n | unit | split | provenance |
+|---|---|---|---|---|---|---|---|---|
+| L17_review_budget | confidence_review | error_capture@20 | 0.3443 | [0.3154, 0.3724] | 974 | document | test | artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl@b4c75aa87b (+2) |
+<!-- END AUTO:sge_headline -->
+
+#### 12.2.1 Decision fidelity (L13)
+
+<!-- BEGIN AUTO:layer:L13_decision_fidelity -->
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+
+_`L13_decision_fidelity/results.json` does not exist yet: no result is reported for this layer._
+<!-- END AUTO:layer:L13_decision_fidelity -->
+
+#### 12.2.2 Counterfactual learning outcome (L14)
+
+<!-- BEGIN AUTO:layer:L14_counterfactual_learning -->
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+
+_`L14_counterfactual_learning/results.json` does not exist yet: no result is reported for this layer._
+<!-- END AUTO:layer:L14_counterfactual_learning -->
+
+#### 12.2.3 Metamorphic consistency (L15)
+
+<!-- BEGIN AUTO:layer:L15_metamorphic -->
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+
+_`L15_metamorphic/results.json` does not exist yet: no result is reported for this layer._
+<!-- END AUTO:layer:L15_metamorphic -->
+
+#### 12.2.4 Contamination audit (L16)
+
+<!-- BEGIN AUTO:layer:L16_contamination -->
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+
+_`L16_contamination/results.json` does not exist yet: no result is reported for this layer._
+<!-- END AUTO:layer:L16_contamination -->
+
+#### 12.2.5 Human-review budget (L17, exploratory)
+
+<!-- BEGIN AUTO:layer:L17_review_budget -->
+_Auto-generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._
+
+| system | metric | value | ci | n | unit | split |
+|---|---|---|---|---|---|---|
+| confidence_review | error_capture@20 | 0.3443 | [0.3154, 0.3724] | 974 | document | test |
+| confidence_review | H12_verdict | 0.3443 | [0.3154, 0.3724] | 974 | document | test |
+| confidence_review | error_capture@0 | 0.0000 | [0.0000, 0.0000] | 974 | document | test |
+| confidence_review | f1_after_review@0 | 0.6714 | [0.6479, 0.6947] | 974 | document | test |
+| confidence_review | f1_corrected_upper@0 | 0.6714 | [0.6479, 0.6947] | 974 | document | test |
+| oracle_bound | error_capture@0 | 0.0000 | - | 974 | document | test |
+| oracle_bound | f1_after_review@0 | 0.6714 | - | 974 | document | test |
+| oracle_bound | f1_corrected_upper@0 | 0.6714 | - | 974 | document | test |
+| random_review | error_capture@0 | 0.0000 | [0.0000, 0.0000] | 974 | document | test |
+| constant_confidence_review | error_capture@0 | 0.0000 | [0.0000, 0.0000] | 974 | document | test |
+| random_review | f1_after_review@0 | 0.6714 | [0.6479, 0.6947] | 974 | document | test |
+| constant_confidence_review | f1_after_review@0 | 0.6714 | [0.6479, 0.6947] | 974 | document | test |
+| confidence_review | error_capture@5 | 0.0892 | [0.0731, 0.1050] | 974 | document | test |
+| confidence_review | f1_after_review@5 | 0.6812 | [0.6574, 0.7049] | 974 | document | test |
+| confidence_review | f1_corrected_upper@5 | 0.7002 | [0.6763, 0.7236] | 974 | document | test |
+| confidence_review | gain_per_100@5 | 0.0087 | [0.0071, 0.0103] | 974 | document | test |
+| oracle_bound | error_capture@5 | 0.1550 | - | 974 | document | test |
+| oracle_bound | f1_after_review@5 | 0.6887 | - | 974 | document | test |
+| oracle_bound | f1_corrected_upper@5 | 0.7215 | - | 974 | document | test |
+| oracle_bound | gain_per_100@5 | 0.0153 | - | 974 | document | test |
+| random_review | error_capture@5 | 0.0496 | [0.0500, 0.0504] | 974 | document | test |
+| constant_confidence_review | error_capture@5 | 0.0496 | [0.0500, 0.0504] | 974 | document | test |
+| random_review | f1_after_review@5 | 0.6768 | [0.6535, 0.6999] | 974 | document | test |
+| constant_confidence_review | f1_after_review@5 | 0.6768 | [0.6535, 0.6999] | 974 | document | test |
+| random_review | gain_per_100@5 | 0.0049 | [0.0045, 0.0052] | 974 | document | test |
+| confidence_minus_random | error_capture@5 | 0.0388 | [0.0229, 0.0548] | 974 | document | test |
+| confidence_minus_random | f1_after_review@5 | 0.0043 | [0.0026, 0.0060] | 974 | document | test |
+| confidence_review | error_capture@10 | 0.1852 | [0.1643, 0.2060] | 974 | document | test |
+| confidence_review | f1_after_review@10 | 0.6921 | [0.6682, 0.7156] | 974 | document | test |
+| confidence_review | f1_corrected_upper@10 | 0.7313 | [0.7082, 0.7536] | 974 | document | test |
+
+_307 further measured records: see `reports/skillgraphlm/evals/L17_review_budget/REPORT.md`._
+
+Not measured: not_available 1. Reasons:
+- `not_available` x1: The anchor log-prob run has a single span source (mistral): all spans carry source=mistral, so a by-source review simulation is degenerate a
+
+Source: `reports/skillgraphlm/evals/L17_review_budget/results.json` (generated 2026-11-18T09:16:23+00:00, git ad63ff02df63 dirty).
+<!-- END AUTO:layer:L17_review_budget -->
+
+### 12.3 What SGE does not establish
+
+1. No SGE layer measures learning by real students: L14 is a simulation and L13 uses profiles derived from posting text.
+2. L14's outcome shares authored scenario data with the recommender; agreement across its sensitivity variants bounds, but does not remove, that dependence.
+3. L15 measures stability, not accuracy; L16 can fail to detect contamination that exists.
+4. L17 (H12) is exploratory and uses an oracle reviewer; it is evidence for the value of the confidence score, not a confirmatory claim and not an estimate of human review performance.
+5. The L10 re-tests of SGE families are secondary: the owning layer's verdict is the verdict.
+6. Train/test text overlap is a separate issue from the base-model contamination L16 audits: 812 of the 3,569 test sentences (52 of the 974 gold-bearing ones) and 659 of 3,174 dev sentences appear verbatim in the anchor's SFT training inputs (N2 integrity flag; per-sentence flag `in_sft_train` in `inputs/evals/research/L16_contamination/sentences.jsonl`; threat S7). A passing H11 does not remove it.

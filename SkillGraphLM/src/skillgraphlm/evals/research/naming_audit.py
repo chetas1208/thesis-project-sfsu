@@ -39,7 +39,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from skillgraphlm.evals.research.common import EVALS_ROOT
 
-TERMS = ["SkillGraphLM", "SkillGraph-LM", "SkillGraph LM", "SkillGraph", "Skill-LLM", "SkillGraphLM", "SkillGPT"]
+TERMS = ["SkillGraphLM", "SkillGraph-LM", "SkillGraph LM", "SkillGraph", "Skill-LLM", "SkillLLM", "SkillGPT"]
 TITLE = "SkillGraphLM: Non-Regressive Skill Extraction and Graph-Augmented Learning-Path Intelligence"
 DOMAIN_WORDS = ("skill", "job", "career", "resume", "cv ", "course", "learning path", "education", "esco", "labor", "labour",
                 "recruit", "talent", "curricul", "occupation", "workforce", "hiring", "competenc")

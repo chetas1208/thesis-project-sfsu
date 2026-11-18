@@ -8,6 +8,10 @@ Contributions should preserve the repository’s evidence-first research contrac
 2. Keep changes scoped to the subsystem being improved.
 3. Do not add credentials, personal data, model weights, virtual environments, logs, or generated output trees.
 
+## Naming
+
+The Stage-2 project is **SkillGraphLM** (package `skillgraphlm`, directory `SkillGraphLM/`); it was `SkillLLM_v2` until 2026-11-18. Stage 1 (`SkillLLM_v2/`) and the prior work *Skill-LLM* keep their names. Use `skillgraphlm` in new code, scripts and docs, and read [`SkillGraphLM/docs/NAMING.md`](SkillGraphLM/docs/NAMING.md) before touching identity-bearing strings (hash salts, packet types, schema ids): they are frozen on purpose.
+
 ## Local checks
 
 From `SkillGraphLM/`:
@@ -17,7 +21,7 @@ PYTHONPATH=src python -m pytest -q \
   tests/skillgraphlm tests/test_skillgraphlm.py
 ```
 
-For shell or Python changes, also run `bash -n` on affected shell launchers and compile the affected Python files without writing bytecode. For thesis changes, run `bash docs/thesis/build.sh` with an available TeX engine and update the QA record when the document structure or evidence changes.
+For shell or Python changes, also run `bash -n` on affected shell launchers and compile the affected Python files without writing bytecode. Evaluation changes must keep the layer contract in `SkillGraphLM/reports/skillgraphlm/evals/CONTRACT.md` (provenance for every number, no tuning on test labels, smoke runs never quoted). For thesis changes, run `bash docs/thesis/build.sh` with an available TeX engine and update the QA record when the document structure or evidence changes.
 
 ## Evidence and evaluation discipline
 

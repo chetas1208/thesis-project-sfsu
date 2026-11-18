@@ -15,7 +15,12 @@ from typing import Any, Iterable, Protocol, runtime_checkable
 
 PROJECT = "skillgraphlm"
 TEST_PROJECT = "skillgraphlm_test"
-_PROJECT_RE = re.compile(r"^skillgraphlm(_test(_[a-z0-9]{1,16})?)?$")
+#: namespaces written before the SkillLLM_v2 -> SkillGraphLM rename. Existing Neo4j data carries ``project='skillllm_v2'``;
+#: they stay valid so that data is not orphaned (pass ``project=LEGACY_PROJECT`` or ``{"project": "skillllm_v2"}`` in the
+#: store config to keep using it). New builds default to ``PROJECT``.
+LEGACY_PROJECT = "skillllm_v2"
+LEGACY_TEST_PROJECT = "skillllm_v2_test"
+_PROJECT_RE = re.compile(r"^(skillgraphlm|skillllm_v2)(_test(_[a-z0-9]{1,16})?)?$")
 
 LABELS = ("User", "Job", "Skill", "Course")
 REL_TYPES = ("HAS_SKILL", "REQUIRES", "PREFERS", "TEACHES", "REQUIRES_PREREQUISITE", "RELATED_TO")
@@ -73,9 +78,13 @@ def label_of(identifier: str) -> str | None:
 
 
 def validate_project(project: str) -> str:
-    """Only ``skillgraphlm`` and ``skillgraphlm_test[_suffix]`` namespaces may be written or cleared."""
+    """Only ``skillgraphlm`` / ``skillgraphlm_test[_suffix]`` (and the legacy ``skillllm_v2`` / ``skillllm_v2_test[_suffix]``)
+    namespaces may be written or cleared."""
     if not isinstance(project, str) or not _PROJECT_RE.match(project):
-        raise GraphStoreError(f"refusing namespace {project!r}: must be 'skillgraphlm' or 'skillgraphlm_test[_x]'")
+        raise GraphStoreError(
+            f"refusing namespace {project!r}: must be 'skillgraphlm' or 'skillgraphlm_test[_x]' "
+            "(legacy 'skillllm_v2' / 'skillllm_v2_test[_x]' are also accepted)"
+        )
     return project
 
 

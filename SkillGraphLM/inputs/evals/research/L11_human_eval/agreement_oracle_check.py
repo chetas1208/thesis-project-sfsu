@@ -2,7 +2,8 @@ import json, sys, math
 import numpy as np
 import krippendorff
 from sklearn.metrics import cohen_kappa_score
-sys.path.insert(0, "/home/923873155/Sem 4 Research/SkillGraphLM/src")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "src"))
 from skillgraphlm.evals.research import agreement as ag
 nan = np.nan
 # Krippendorff (2011) "Computing Krippendorff's Alpha-Reliability", 4 observers x 12 units, missing data

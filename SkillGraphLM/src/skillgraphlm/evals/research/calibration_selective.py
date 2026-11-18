@@ -308,7 +308,7 @@ def fit_multi(X: np.ndarray, y: np.ndarray) -> Callable[[np.ndarray], np.ndarray
 # ============================================================================ GLiNER / dictionary / wrapper candidates
 def build_gliner_cache(splits: Sequence[str] = ("dev", "test"), threshold: float = 0.35) -> None:
     """Run the wrapper's GLiNERExtractor (zero-shot urchade/gliner_medium-v2.1, labels hard/soft skill, threshold 0.35)
-    on the gold-bearing docs of each split. Needs the `gliner` package (GPU venv). Device from SKILLLM_V2_GLINER_DEVICE."""
+    on the gold-bearing docs of each split. Needs the `gliner` package (GPU venv). Device from SKILLGRAPHLM_GLINER_DEVICE."""
     from skillgraphlm.extract.gliner_extractor import GLiNERExtractor
     ex = GLiNERExtractor(threshold=threshold, allow_fallback=False)
     ex.load()

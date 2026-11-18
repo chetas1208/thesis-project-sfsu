@@ -2,7 +2,7 @@
 # Resumable held-out test eval of the QLoRA-loop v4 (distilled) best adapter. GPU1 only. Run ONCE after the loop has finished.
 # Launch: setsid nohup /home/923873155/server-guardrails/bin/guardrails run --ram 16 gpu1 -- bash "<abs path>/scripts/run_qlora_loop_v4_test_eval.sh" > logs/qlora_loop_v4_test_eval.log 2>&1 &
 set -euo pipefail
-REPO_ROOT="/home/923873155/Sem 4 Research/SkillGraphLM"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${REPO_ROOT}"
 PYTHON_BIN="/home/923873155/Sem 4 Research/SkillLLM_v2/.venv/bin/python"
 export PYTHONPATH="${REPO_ROOT}/src"

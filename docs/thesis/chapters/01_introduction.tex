@@ -40,7 +40,7 @@ RQ4's downstream matching and recommendation claims are limited to implemented p
 This thesis documents the following evidence-backed contributions:
 
 \begin{enumerate}
-  \item A reproducible multi-model SkillSpan benchmark pipeline (\texttt{SkillGraphLM}) comparing five open-weight LLMs with shared preprocessing, LoRA/QLoRA training, JSON generative decoding, span alignment, and multi-metric evaluation.
+  \item A reproducible multi-model SkillSpan benchmark pipeline (Stage 1, \texttt{SkillLLM\_v2}) comparing five open-weight LLMs with shared preprocessing, LoRA/QLoRA training, JSON generative decoding, span alignment, and multi-metric evaluation.
   \item Empirical model selection showing Mistral Small 3.1 24B as the strongest completed benchmark model among feasible configurations, with documented failure of Gemma 4 26B on available hardware.
   \item SkillGraphLM Stage-2: a context-aware graph-augmented architecture with hybrid candidate extraction, non-regression gating, taxonomy linking, and NetworkX-based relational reasoning for job and course recommendation.
   \item Verified comparative metrics on SkillSpan test data for BERT, GLiNER, raw Mistral LoRA, and wrapper variants, including wrapper regression analysis against the Mistral anchor.

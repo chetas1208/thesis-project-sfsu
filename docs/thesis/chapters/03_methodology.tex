@@ -35,8 +35,8 @@ For wrapper variants, \textbf{taxonomy linking coverage} is reported as the frac
 Two experimental phases are distinguished:
 
 \begin{enumerate}
-  \item \textbf{Legacy multi-LLM benchmark} (\texttt{SkillGraphLM}, commit \texttt{0627abf}): five models, three training epochs each, metrics in \texttt{results/skillspan\_baselines/}.
-  \item \textbf{Stage-2 system evaluation} (\texttt{SkillGraphLM}): Mistral-focused 80-epoch training, encoder baselines, and wrapper ablations, metrics in \texttt{artifacts/skillgraphlm/}.
+  \item \textbf{Legacy multi-LLM benchmark} (Stage 1, \texttt{SkillLLM\_v2}, commit \texttt{0627abf}): five models, three training epochs each, metrics in \texttt{results/skillspan\_baselines/}.
+  \item \textbf{Stage-2 system evaluation} (\texttt{SkillGraphLM}, formerly \texttt{SkillLLM\_v2\_stage2}): Mistral-focused 80-epoch training, encoder baselines, and wrapper ablations, metrics in \texttt{artifacts/skillgraphlm/}.
 \end{enumerate}
 
 Results from these phases are not merged into a single training run table without explicit labeling because epoch counts and LoRA ranks differ between phases.

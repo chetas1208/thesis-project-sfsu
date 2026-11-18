@@ -3,11 +3,12 @@ from __future__ import annotations
 import os
 from typing import Any
 
+from skillgraphlm._env import env
 from skillgraphlm.schema import SkillCandidate
 
 
 def resolve_gliner_device(requested: str | None = None) -> str:
-    requested = requested or os.environ.get("SKILLLM_V2_GLINER_DEVICE", "auto")
+    requested = requested or env("SKILLGRAPHLM_GLINER_DEVICE", default="auto")
     if requested != "auto":
         return requested
     try:

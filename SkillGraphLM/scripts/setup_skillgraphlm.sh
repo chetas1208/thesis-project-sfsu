@@ -27,7 +27,7 @@ for name in ["skillgraphlm", "yaml"]:
 print("Python imports OK")
 PY
 
-ADAPTER_PATH="${SKILLLM_V2_MISTRAL_ADAPTER:-artifacts/mistral-small-3.1-24b-skillspan-lora}"
+ADAPTER_PATH="${SKILLGRAPHLM_MISTRAL_ADAPTER:-${SKILLLM_V2_MISTRAL_ADAPTER:-artifacts/mistral-small-3.1-24b-skillspan-lora}}"  # SKILLLM_V2_* = deprecated pre-rename name
 if [[ ! -e "$ADAPTER_PATH" ]]; then
   echo "Warning: Mistral adapter not found at $ADAPTER_PATH. Smoke mode will use deterministic fallback extraction." >&2
 fi

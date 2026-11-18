@@ -1,14 +1,14 @@
 \begin{table}[H]
 \centering
 \small
-\caption{Status of the twelve evaluation layers. Pending counts are records that await GPU inference or human annotation.}
+\caption{Status of the evaluation layers (L01--L12 original, L13--L17 SGE). Pending counts are records that await GPU inference or human annotation.}
 \label{tab:evaluation-layer-status}
 \begin{tabular}{llp{0.16\textwidth}rrr}
 \toprule
 Layer & Scope & Status & Measured & Pending & N/A \\
 \midrule
-L01 extraction & Span extraction (SkillSpan test) & measured & 1370 & 0 & 0 \\
-L02 generalization & Unseen-skill generalization & measured & 747 & 0 & 0 \\
+L01 extraction & Span extraction (SkillSpan test) & measured + not\_available & 1550 & 0 & 3 \\
+L02 generalization & Unseen-skill generalization & measured + not\_available & 818 & 0 & 28 \\
 L03 robustness & Robustness to perturbations & measured + not\_available & 324 & 0 & 5 \\
 L04 calibration & Calibration and selective prediction & measured & 1409 & 0 & 0 \\
 L05 wrapper & Safe-wrapper contribution & measured & 826 & 0 & 0 \\
@@ -16,10 +16,15 @@ L06 linking & Taxonomy linking / normalization & measured + pending\_human & 827
 L07 compaction & Profile compaction & measured & 560 & 0 & 0 \\
 L08 graph retrieval & Graph-augmented retrieval & measured + not\_available & 169 & 0 & 5 \\
 L09 course rec & Course recommendation & measured & 385 & 0 & 0 \\
-L10 significance & Central significance testing & measured & 1056 & 0 & 0 \\
+L10 significance & Central significance testing & measured & 1080 & 0 & 0 \\
 L11 human eval & Human evaluation & measured + pending\_human & 8 & 49 & 0 \\
 L12 systems & Systems: latency, memory & measured + not\_available & 45 & 0 & 3 \\
+L13 decision fidelity & SGE: decision fidelity (extraction error -> recommendation change) & missing & 0 & 0 & 0 \\
+L14 counterfactual learning & SGE: counterfactual learning outcome (label-free simulation) & missing & 0 & 0 & 0 \\
+L15 metamorphic & SGE: metamorphic consistency (label-free) & missing & 0 & 0 & 0 \\
+L16 contamination & SGE: contamination and memorisation audit (GPU) & missing & 0 & 0 & 0 \\
+L17 review budget & SGE: human-review budget (exploratory) & measured + not\_available & 337 & 0 & 1 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\footnotesize Generated 2026-11-18T08:53:24+00:00 by skillgraphlm.evals.research.leaderboard; values copied from layer records.
+\par\smallskip\footnotesize Generated 2026-11-18T10:00:32+00:00 by skillgraphlm.evals.research.leaderboard; values copied from layer records.
 \end{table}

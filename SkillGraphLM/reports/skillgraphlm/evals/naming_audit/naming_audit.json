@@ -14,13 +14,13 @@
   },
   "verdict": {
     "recommendation": "ADOPT WITH CAVEAT",
-    "summary": "The exact string 'SkillGraphLM' (and 'SkillGraph-LM' / 'SkillGraph LM') appears nowhere: no paper title, repository, PyPI/npm package, Hugging Face model/dataset/space, or web page uses it (arXiv, OpenAlex, Crossref, ACL Anthology, GitHub, PyPI, npm, Hugging Face, and general web searches run by two agents on two dates). The stem 'SkillGraph' is however heavily used: several 2026 arXiv papers titled 'SkillGraph' (RL for agents 2605.12039, multi-agent 2604.17503, tool sequencing, dependency-aware retrieval), SkillGraph-Service (arXiv 2605.01582, ESCO/O*NET skill graph for competency-based education, the closest in domain), PyPI and GitHub projects, a Product Hunt career-strategy product 'Skillgraph' (same skill-gap-to-learning problem), and the generic HR-tech term 'skills graph'. The internal name 'SkillGraphLM' is NOT usable: it resolves to Skill-LLM (Herandi et al. 2024, arXiv 2410.12052), the same task on the same SkillSpan data. A trademark search could not be performed from this host.",
+    "summary": "The exact string 'SkillGraphLM' (and 'SkillGraph-LM' / 'SkillGraph LM') appears nowhere: no paper title, repository, PyPI/npm package, Hugging Face model/dataset/space, or web page uses it (arXiv, OpenAlex, Crossref, ACL Anthology, GitHub, PyPI, npm, Hugging Face, and general web searches run by two agents on two dates). The stem 'SkillGraph' is however heavily used: several 2026 arXiv papers titled 'SkillGraph' (RL for agents 2605.12039, multi-agent 2604.17503, tool sequencing, dependency-aware retrieval), SkillGraph-Service (arXiv 2605.01582, ESCO/O*NET skill graph for competency-based education, the closest in domain), PyPI and GitHub projects, a Product Hunt career-strategy product 'Skillgraph' (same skill-gap-to-learning problem), and the generic HR-tech term 'skills graph'. The internal name 'SkillLLM' is NOT usable: it resolves to Skill-LLM (Herandi et al. 2024, arXiv 2410.12052), the same task on the same SkillSpan data. A trademark search could not be performed from this host.",
     "caveats": [
       "Use the full title 'SkillGraphLM: Non-Regressive Skill Extraction and Graph-Augmented Learning-Path Intelligence' (no source uses 'Non-Regressive Skill Extraction') on the cover, abstract and in citations, and keep the descriptive subtitle on every public artefact.",
       "Add one disambiguation sentence in the thesis: SkillGraphLM is unrelated to SkillGraph (Li et al., 2026, RL for LLM agents), SkillGraph-Service (Le, Abel & Laforge, 2026) and Skill-LLM (Herandi et al., 2024); cite the last two as related work.",
       "Do not publish a PyPI/npm package or Hugging Face repo named plain 'skillgraph' (taken or near-taken); register skillgraphlm early if public release is planned (the exact name is free on PyPI/npm/HF/GitHub on the audit date).",
       "Run a formal trademark search (USPTO tmsearch, EUIPO eSearch, WIPO) before any commercial use: an unverified aggregator listing shows a pending USPTO application SKILLGRAPHS (serial 99842770, class 35); this audit could not confirm it.",
-      "Keep the internal repository/package name SkillGraphLM only as an internal label; do not use 'SkillGraphLM' in titles or the abstract.",
+      "Keep the internal repository/package name SkillLLM_v2 only as an internal label; do not use 'SkillLLM' in titles or the abstract.",
       "If the author wants a name with no near-duplicates in the skill-graph field, the lighter alternative audit found no exact or near-name hit for SkillAnchorLM, AnchorPathLM or GapGraphLM; SkillTrellisLM has a crowded stem (Trellis agent-skills tooling). These are candidates only, not endorsed."
     ]
   },
@@ -149,7 +149,7 @@
       "final_risk": "high",
       "why": "Herandi et al. 2024 (arXiv 2410.12052): same task, same dataset (SkillSpan); also a Hugging Face model and npm package."
     },
-    "SkillGraphLM": {
+    "SkillLLM": {
       "screening_max_risk": "high",
       "screening_by_source": {
         "arxiv": "none",
@@ -1341,7 +1341,7 @@
       "date_utc": "2026-11-17T20:55:33+00:00",
       "term": "Skill-LLM",
       "source": "hf_models",
-      "query_url": "https://huggingface.co/models?search=skillgraphlm",
+      "query_url": "https://huggingface.co/models?search=skillllm",
       "status": "ok",
       "hit_count": 1,
       "relevant_hits": [
@@ -1375,7 +1375,7 @@
       "date_utc": "2026-11-17T20:55:33+00:00",
       "term": "Skill-LLM",
       "source": "hf_spaces",
-      "query_url": "https://huggingface.co/spaces?search=skillgraphlm",
+      "query_url": "https://huggingface.co/spaces?search=skillllm",
       "status": "ok",
       "hit_count": 0,
       "relevant_hits": [],
@@ -1397,7 +1397,7 @@
     },
     {
       "date_utc": "2026-11-17T20:55:33+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "arxiv",
       "query_url": "https://export.arxiv.org/api/query?search_query=all%3ASkillLLM&max_results=25",
       "status": "ok",
@@ -1409,9 +1409,9 @@
     },
     {
       "date_utc": "2026-11-17T20:55:33+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "openalex",
-      "query_url": "https://api.openalex.org/works?search=%22SkillGraphLM%22&per_page=25&mailto=research-audit%40example.org",
+      "query_url": "https://api.openalex.org/works?search=%22SkillLLM%22&per_page=25&mailto=research-audit%40example.org",
       "status": "ok",
       "hit_count": 4,
       "relevant_hits": [],
@@ -1421,9 +1421,9 @@
     },
     {
       "date_utc": "2026-11-18T07:30:20+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "semantic_scholar",
-      "query_url": "https://api.semanticscholar.org/graph/v1/paper/search?query=SkillGraphLM&limit=25&fields=title%2Cyear%2Curl%2Cvenue",
+      "query_url": "https://api.semanticscholar.org/graph/v1/paper/search?query=SkillLLM&limit=25&fields=title%2Cyear%2Curl%2Cvenue",
       "status": "http_429",
       "hit_count": null,
       "relevant_hits": [],
@@ -1433,9 +1433,9 @@
     },
     {
       "date_utc": "2026-11-18T07:30:41+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "dblp",
-      "query_url": "https://dblp.org/search/publ/api?q=SkillGraphLM&format=json&h=25",
+      "query_url": "https://dblp.org/search/publ/api?q=SkillLLM&format=json&h=25",
       "status": "blocked: dblp returned an HTML bot challenge (HTTP 202), no API answer",
       "hit_count": null,
       "relevant_hits": [],
@@ -1445,9 +1445,9 @@
     },
     {
       "date_utc": "2026-11-17T20:55:33+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "crossref",
-      "query_url": "https://api.crossref.org/works?query.bibliographic=SkillGraphLM&rows=20&select=DOI%2Ctitle%2Cissued",
+      "query_url": "https://api.crossref.org/works?query.bibliographic=SkillLLM&rows=20&select=DOI%2Ctitle%2Cissued",
       "status": "ok",
       "hit_count": 0,
       "relevant_hits": [],
@@ -1457,16 +1457,16 @@
     },
     {
       "date_utc": "2026-11-17T20:55:33+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "github",
-      "query_url": "https://github.com/search?type=repositories&q=SkillGraphLM",
+      "query_url": "https://github.com/search?type=repositories&q=SkillLLM",
       "status": "ok",
       "hit_count": 5,
       "relevant_hits": [
         {
           "title": "chetas1208/thesis-project-sfsu",
           "url": "https://github.com/chetas1208/thesis-project-sfsu",
-          "extra": "Evidence-preserving SkillGraphLM research: span extraction, provenance-aware normalization, context, graph, matching, and reproducible thesis artifacts.",
+          "extra": "Evidence-preserving SkillLLM research: span extraction, provenance-aware normalization, context, graph, matching, and reproducible thesis artifacts.",
           "kind": "repo",
           "stars": 0,
           "title_match": "",
@@ -1492,21 +1492,21 @@
     },
     {
       "date_utc": "2026-11-17T20:55:33+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "pypi",
-      "query_url": "https://pypi.org/project/skillgraphlm/",
+      "query_url": "https://pypi.org/project/skillllm/",
       "status": "ok",
       "hit_count": 0,
       "relevant_hits": [],
       "screening_risk": "none",
       "rationale": "package name free",
-      "note": "project name 'skillgraphlm' not registered"
+      "note": "project name 'skillllm' not registered"
     },
     {
       "date_utc": "2026-11-17T20:55:33+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "npm",
-      "query_url": "https://www.npmjs.com/package/skillgraphlm",
+      "query_url": "https://www.npmjs.com/package/skillllm",
       "status": "ok",
       "hit_count": 0,
       "relevant_hits": [],
@@ -1516,9 +1516,9 @@
     },
     {
       "date_utc": "2026-11-17T20:55:33+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "hf_models",
-      "query_url": "https://huggingface.co/models?search=skillgraphlm",
+      "query_url": "https://huggingface.co/models?search=skillllm",
       "status": "ok",
       "hit_count": 1,
       "relevant_hits": [
@@ -1538,9 +1538,9 @@
     },
     {
       "date_utc": "2026-11-17T20:55:33+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "hf_datasets",
-      "query_url": "https://huggingface.co/datasets?search=SkillGraphLM",
+      "query_url": "https://huggingface.co/datasets?search=SkillLLM",
       "status": "ok",
       "hit_count": 0,
       "relevant_hits": [],
@@ -1550,9 +1550,9 @@
     },
     {
       "date_utc": "2026-11-17T20:55:33+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "hf_spaces",
-      "query_url": "https://huggingface.co/spaces?search=skillgraphlm",
+      "query_url": "https://huggingface.co/spaces?search=skillllm",
       "status": "ok",
       "hit_count": 0,
       "relevant_hits": [],
@@ -1562,7 +1562,7 @@
     },
     {
       "date_utc": "2026-11-17T20:55:33+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "acl_anthology",
       "query_url": "https://aclanthology.org/anthology.bib.gz",
       "status": "ok",
@@ -2083,14 +2083,14 @@
     },
     {
       "date_utc": "2026-11-17T21:00:00+00:00",
-      "term": "SkillGraphLM",
+      "term": "SkillLLM",
       "source": "web_search",
-      "query": "\"SkillGraphLM\"",
+      "query": "\"SkillLLM\"",
       "status": "ok",
       "hit_count": 10,
       "screening_risk": "high",
       "final_risk": "high",
-      "rationale": "The unhyphenated string resolves to Skill-LLM (Herandi et al., 2024, same task); the internal name 'SkillGraphLM' is therefore not usable as a research name.",
+      "rationale": "The unhyphenated string resolves to Skill-LLM (Herandi et al., 2024, same task); the internal name 'SkillLLM' is therefore not usable as a research name.",
       "relevant_hits": [
         {
           "title": "Skill-LLM: Repurposing General-Purpose LLMs for Skill Extraction",
@@ -2305,12 +2305,12 @@
       "recorded_by": "B5",
       "term": "Skill-LLM",
       "source": "web_search",
-      "query": "\"Skill-LLM\" OR \"SkillGraphLM\" OR \"SkillGPT\" skill extraction job postings large language model",
+      "query": "\"Skill-LLM\" OR \"SkillLLM\" OR \"SkillGPT\" skill extraction job postings large language model",
       "status": "ok",
       "hit_count": 10,
       "screening_risk": "high",
       "final_risk": "high",
-      "rationale": "Skill-LLM (Herandi et al., arXiv 2410.12052, Oct 2024; fine-tuned LLM for skill extraction evaluated on SkillSpan, code github.com/herandy/Skill-LLM) is the same task and dataset as this thesis. No separate \"SkillGraphLM\" or \"SkillGPT\" project surfaced in this query (SkillGPT, arXiv 2304.11060, is found by the arXiv/GitHub API checks).",
+      "rationale": "Skill-LLM (Herandi et al., arXiv 2410.12052, Oct 2024; fine-tuned LLM for skill extraction evaluated on SkillSpan, code github.com/herandy/Skill-LLM) is the same task and dataset as this thesis. No separate \"SkillLLM\" or \"SkillGPT\" project surfaced in this query (SkillGPT, arXiv 2304.11060, is found by the arXiv/GitHub API checks).",
       "relevant_hits": [
         {
           "title": "Skill-LLM: Repurposing General-Purpose LLMs for Skill Extraction",

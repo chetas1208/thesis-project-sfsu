@@ -1,149 +1,149 @@
 {
   "generated_at": "2026-07-13T21:37:00+00:00",
   "git": {
-    "branch": "feature/skillgraphlm-research-refresh-20260709",
-    "status_short": "## No commits yet on feature/skillgraphlm-research-refresh-20260709\n?? README.md\n?? Snakefile\n?? artifacts/\n?? configs/\n?? data/\n?? docs/\n?? inputs/\n?? logs/\n?? models/\n?? reports/\n?? requirements.txt\n?? scripts/\n?? src/\n?? tests/",
+    "branch": "feature/skillllm-v2-research-refresh-20260709",
+    "status_short": "## No commits yet on feature/skillllm-v2-research-refresh-20260709\n?? README.md\n?? Snakefile\n?? artifacts/\n?? configs/\n?? data/\n?? docs/\n?? inputs/\n?? logs/\n?? models/\n?? reports/\n?? requirements.txt\n?? scripts/\n?? src/\n?? tests/",
     "recent_commits_available": false
   },
   "module_count": 87,
   "modules": [
-    "src/skillgraphlm/__init__.py",
-    "src/skillgraphlm/baselines/__init__.py",
-    "src/skillgraphlm/baselines/bert_baseline.py",
-    "src/skillgraphlm/baselines/eval_baselines.py",
-    "src/skillgraphlm/baselines/gliner_baseline.py",
-    "src/skillgraphlm/baselines/train_bert_baseline.py",
-    "src/skillgraphlm/baselines/train_gliner_baseline.py",
-    "src/skillgraphlm/config.py",
-    "src/skillgraphlm/context/__init__.py",
-    "src/skillgraphlm/context/cached_context_builder.py",
-    "src/skillgraphlm/context/context_compactor.py",
-    "src/skillgraphlm/context/context_retriever.py",
-    "src/skillgraphlm/context/profile_schema.py",
-    "src/skillgraphlm/context/profile_summarizer.py",
-    "src/skillgraphlm/context/skill_memory_builder.py",
-    "src/skillgraphlm/eval/__init__.py",
-    "src/skillgraphlm/eval/ablation_runner.py",
-    "src/skillgraphlm/eval/course_recommendation_eval.py",
-    "src/skillgraphlm/eval/extraction_eval.py",
-    "src/skillgraphlm/eval/generate_split_predictions.py",
-    "src/skillgraphlm/eval/linking_error_analysis.py",
-    "src/skillgraphlm/eval/linking_eval.py",
-    "src/skillgraphlm/eval/matching_eval.py",
-    "src/skillgraphlm/eval/metric_sanity.py",
-    "src/skillgraphlm/eval/money_table_generator.py",
-    "src/skillgraphlm/eval/non_regression_gate.py",
-    "src/skillgraphlm/eval/prediction_provenance_check.py",
-    "src/skillgraphlm/eval/run_safe_wrapper.py",
-    "src/skillgraphlm/eval/wrapper_error_analysis.py",
-    "src/skillgraphlm/extract/__init__.py",
-    "src/skillgraphlm/extract/candidate_merger.py",
-    "src/skillgraphlm/extract/dictionary_extractor.py",
-    "src/skillgraphlm/extract/gliner_extractor.py",
-    "src/skillgraphlm/extract/mistral_extractor.py",
-    "src/skillgraphlm/graph/__init__.py",
-    "src/skillgraphlm/graph/graph_builder.py",
-    "src/skillgraphlm/graph/graph_retriever.py",
-    "src/skillgraphlm/graph/schema.py",
-    "src/skillgraphlm/graph/skill_graph_explainer.py",
-    "src/skillgraphlm/io_utils.py",
-    "src/skillgraphlm/match/__init__.py",
-    "src/skillgraphlm/match/course_recommender.py",
-    "src/skillgraphlm/match/explanation_generator.py",
-    "src/skillgraphlm/match/gap_detector.py",
-    "src/skillgraphlm/match/job_matcher.py",
-    "src/skillgraphlm/normalize/__init__.py",
-    "src/skillgraphlm/normalize/alias_resolver.py",
-    "src/skillgraphlm/normalize/esco_loader.py",
-    "src/skillgraphlm/normalize/lightcast_loader.py",
-    "src/skillgraphlm/normalize/onet_loader.py",
-    "src/skillgraphlm/normalize/skill_alias_builder.py",
-    "src/skillgraphlm/normalize/taxonomy_linker.py",
-    "src/skillgraphlm/pipeline/__init__.py",
-    "src/skillgraphlm/pipeline/artifact_tracker.py",
-    "src/skillgraphlm/pipeline/diagnose_stale_artifacts.py",
-    "src/skillgraphlm/pipeline/gates.py",
-    "src/skillgraphlm/pipeline/gpu_preflight.py",
-    "src/skillgraphlm/pipeline/pipeline_runner.py",
-    "src/skillgraphlm/pipeline/run_safe_wrapper.py",
-    "src/skillgraphlm/pipeline/smoke_runner.py",
-    "src/skillgraphlm/pipeline/stage_registry.py",
-    "src/skillgraphlm/policy/__init__.py",
-    "src/skillgraphlm/policy/source_aware_policy.py",
-    "src/skillgraphlm/research_refresh.py",
-    "src/skillgraphlm/retrieval/__init__.py",
-    "src/skillgraphlm/retrieval/contextual_retrieval.py",
-    "src/skillgraphlm/schema.py",
-    "src/skillgraphlm/schemas.py",
-    "src/skillgraphlm/source_aware_policy.py",
-    "src/skillgraphlm/train/__init__.py",
-    "src/skillgraphlm/train/build_linker_dataset.py",
-    "src/skillgraphlm/train/build_mistral_sft_data.py",
-    "src/skillgraphlm/train/build_skillspan_bio.py",
-    "src/skillgraphlm/train/build_verifier_dataset.py",
-    "src/skillgraphlm/train/mistral_lora_trainer.py",
-    "src/skillgraphlm/train/train_mistral_lora.py",
-    "src/skillgraphlm/train/train_span_verifier.py",
-    "src/skillgraphlm/train/train_taxonomy_reranker.py",
-    "src/skillgraphlm/train/tune_boundary_refiner.py",
-    "src/skillgraphlm/train/tune_candidate_merger.py",
-    "src/skillgraphlm/train/tune_confidence_calibrator.py",
-    "src/skillgraphlm/verify/__init__.py",
-    "src/skillgraphlm/verify/boundary_refiner.py",
-    "src/skillgraphlm/verify/boundary_selector.py",
-    "src/skillgraphlm/verify/confidence_calibrator.py",
-    "src/skillgraphlm/verify/span_verifier.py",
-    "src/skillgraphlm/wrapper.py"
+    "src/skillllm_v2/__init__.py",
+    "src/skillllm_v2/baselines/__init__.py",
+    "src/skillllm_v2/baselines/bert_baseline.py",
+    "src/skillllm_v2/baselines/eval_baselines.py",
+    "src/skillllm_v2/baselines/gliner_baseline.py",
+    "src/skillllm_v2/baselines/train_bert_baseline.py",
+    "src/skillllm_v2/baselines/train_gliner_baseline.py",
+    "src/skillllm_v2/config.py",
+    "src/skillllm_v2/context/__init__.py",
+    "src/skillllm_v2/context/cached_context_builder.py",
+    "src/skillllm_v2/context/context_compactor.py",
+    "src/skillllm_v2/context/context_retriever.py",
+    "src/skillllm_v2/context/profile_schema.py",
+    "src/skillllm_v2/context/profile_summarizer.py",
+    "src/skillllm_v2/context/skill_memory_builder.py",
+    "src/skillllm_v2/eval/__init__.py",
+    "src/skillllm_v2/eval/ablation_runner.py",
+    "src/skillllm_v2/eval/course_recommendation_eval.py",
+    "src/skillllm_v2/eval/extraction_eval.py",
+    "src/skillllm_v2/eval/generate_split_predictions.py",
+    "src/skillllm_v2/eval/linking_error_analysis.py",
+    "src/skillllm_v2/eval/linking_eval.py",
+    "src/skillllm_v2/eval/matching_eval.py",
+    "src/skillllm_v2/eval/metric_sanity.py",
+    "src/skillllm_v2/eval/money_table_generator.py",
+    "src/skillllm_v2/eval/non_regression_gate.py",
+    "src/skillllm_v2/eval/prediction_provenance_check.py",
+    "src/skillllm_v2/eval/run_safe_wrapper.py",
+    "src/skillllm_v2/eval/wrapper_error_analysis.py",
+    "src/skillllm_v2/extract/__init__.py",
+    "src/skillllm_v2/extract/candidate_merger.py",
+    "src/skillllm_v2/extract/dictionary_extractor.py",
+    "src/skillllm_v2/extract/gliner_extractor.py",
+    "src/skillllm_v2/extract/mistral_extractor.py",
+    "src/skillllm_v2/graph/__init__.py",
+    "src/skillllm_v2/graph/graph_builder.py",
+    "src/skillllm_v2/graph/graph_retriever.py",
+    "src/skillllm_v2/graph/schema.py",
+    "src/skillllm_v2/graph/skill_graph_explainer.py",
+    "src/skillllm_v2/io_utils.py",
+    "src/skillllm_v2/match/__init__.py",
+    "src/skillllm_v2/match/course_recommender.py",
+    "src/skillllm_v2/match/explanation_generator.py",
+    "src/skillllm_v2/match/gap_detector.py",
+    "src/skillllm_v2/match/job_matcher.py",
+    "src/skillllm_v2/normalize/__init__.py",
+    "src/skillllm_v2/normalize/alias_resolver.py",
+    "src/skillllm_v2/normalize/esco_loader.py",
+    "src/skillllm_v2/normalize/lightcast_loader.py",
+    "src/skillllm_v2/normalize/onet_loader.py",
+    "src/skillllm_v2/normalize/skill_alias_builder.py",
+    "src/skillllm_v2/normalize/taxonomy_linker.py",
+    "src/skillllm_v2/pipeline/__init__.py",
+    "src/skillllm_v2/pipeline/artifact_tracker.py",
+    "src/skillllm_v2/pipeline/diagnose_stale_artifacts.py",
+    "src/skillllm_v2/pipeline/gates.py",
+    "src/skillllm_v2/pipeline/gpu_preflight.py",
+    "src/skillllm_v2/pipeline/pipeline_runner.py",
+    "src/skillllm_v2/pipeline/run_safe_wrapper.py",
+    "src/skillllm_v2/pipeline/smoke_runner.py",
+    "src/skillllm_v2/pipeline/stage_registry.py",
+    "src/skillllm_v2/policy/__init__.py",
+    "src/skillllm_v2/policy/source_aware_policy.py",
+    "src/skillllm_v2/research_refresh.py",
+    "src/skillllm_v2/retrieval/__init__.py",
+    "src/skillllm_v2/retrieval/contextual_retrieval.py",
+    "src/skillllm_v2/schema.py",
+    "src/skillllm_v2/schemas.py",
+    "src/skillllm_v2/source_aware_policy.py",
+    "src/skillllm_v2/train/__init__.py",
+    "src/skillllm_v2/train/build_linker_dataset.py",
+    "src/skillllm_v2/train/build_mistral_sft_data.py",
+    "src/skillllm_v2/train/build_skillspan_bio.py",
+    "src/skillllm_v2/train/build_verifier_dataset.py",
+    "src/skillllm_v2/train/mistral_lora_trainer.py",
+    "src/skillllm_v2/train/train_mistral_lora.py",
+    "src/skillllm_v2/train/train_span_verifier.py",
+    "src/skillllm_v2/train/train_taxonomy_reranker.py",
+    "src/skillllm_v2/train/tune_boundary_refiner.py",
+    "src/skillllm_v2/train/tune_candidate_merger.py",
+    "src/skillllm_v2/train/tune_confidence_calibrator.py",
+    "src/skillllm_v2/verify/__init__.py",
+    "src/skillllm_v2/verify/boundary_refiner.py",
+    "src/skillllm_v2/verify/boundary_selector.py",
+    "src/skillllm_v2/verify/confidence_calibrator.py",
+    "src/skillllm_v2/verify/span_verifier.py",
+    "src/skillllm_v2/wrapper.py"
   ],
   "scripts": [
     "scripts/build_mistral_sft_data.sh",
-    "scripts/build_skillgraphlm_linker_dataset.sh",
-    "scripts/build_skillgraphlm_verifier_dataset.sh",
+    "scripts/build_skillllm_v2_linker_dataset.sh",
+    "scripts/build_skillllm_v2_verifier_dataset.sh",
     "scripts/build_skillspan_bio_dataset.sh",
     "scripts/eval_bert_baseline.sh",
     "scripts/eval_gliner_baseline.sh",
     "scripts/eval_mistral_boundary_refiner.sh",
     "scripts/eval_raw_mistral_lora.sh",
-    "scripts/generate_skillgraphlm_dev_predictions.sh",
-    "scripts/generate_skillgraphlm_money_table.sh",
+    "scripts/generate_skillllm_v2_dev_predictions.sh",
+    "scripts/generate_skillllm_v2_money_table.sh",
     "scripts/invalidate_stale_downstream_from_mistral.sh",
-    "scripts/nohup_research_refresh_skillgraphlm.sh",
+    "scripts/nohup_research_refresh_skillllm_v2.sh",
     "scripts/nohup_resume_downstream_from_80epoch_mistral.sh",
-    "scripts/prepare_skillgraphlm_master_merge.sh",
+    "scripts/prepare_skillllm_v2_master_merge.sh",
     "scripts/resume_downstream_from_80epoch_mistral.sh",
-    "scripts/resume_skillgraphlm_eval_2gpu.sh",
+    "scripts/resume_skillllm_v2_eval_2gpu.sh",
     "scripts/run_raw_mistral_eval_2gpu.sh",
-    "scripts/run_skillgraphlm_80epoch_2gpu_pipeline.sh",
-    "scripts/run_skillgraphlm_all_smokes.sh",
-    "scripts/run_skillgraphlm_end_to_end_demo.sh",
-    "scripts/run_skillgraphlm_extraction_ablation.sh",
-    "scripts/run_skillgraphlm_pipeline.sh",
-    "scripts/run_skillgraphlm_safe_wrapper.sh",
-    "scripts/run_skillgraphlm_safe_wrapper_ablation.sh",
-    "scripts/run_skillgraphlm_smoke.sh",
-    "scripts/run_skillgraphlm_stage.sh",
+    "scripts/run_skillllm_v2_80epoch_2gpu_pipeline.sh",
+    "scripts/run_skillllm_v2_all_smokes.sh",
+    "scripts/run_skillllm_v2_end_to_end_demo.sh",
+    "scripts/run_skillllm_v2_extraction_ablation.sh",
+    "scripts/run_skillllm_v2_pipeline.sh",
+    "scripts/run_skillllm_v2_safe_wrapper.sh",
+    "scripts/run_skillllm_v2_safe_wrapper_ablation.sh",
+    "scripts/run_skillllm_v2_smoke.sh",
+    "scripts/run_skillllm_v2_stage.sh",
     "scripts/run_stage2_full_2gpu_train_val_test_infer.sh",
     "scripts/run_wrapper_error_analysis.sh",
-    "scripts/setup_skillgraphlm.sh",
+    "scripts/setup_skillllm_v2_stage2.sh",
     "scripts/train_bert_baseline.sh",
     "scripts/train_gliner_baseline.sh",
     "scripts/train_mistral_lora.sh",
-    "scripts/train_skillgraphlm_taxonomy_reranker.sh",
-    "scripts/train_skillgraphlm_verifier.sh",
-    "scripts/tune_skillgraphlm_boundary_refiner.sh",
-    "scripts/tune_skillgraphlm_candidate_merger.sh",
-    "scripts/tune_skillgraphlm_confidence_calibrator.sh",
+    "scripts/train_skillllm_v2_taxonomy_reranker.sh",
+    "scripts/train_skillllm_v2_verifier.sh",
+    "scripts/tune_skillllm_v2_boundary_refiner.sh",
+    "scripts/tune_skillllm_v2_candidate_merger.sh",
+    "scripts/tune_skillllm_v2_confidence_calibrator.sh",
     "scripts/watch_and_resume_after_mistral_train.sh"
   ],
   "configs": [
-    "configs/skillgraphlm_ablation.yaml",
-    "configs/skillgraphlm_models.yaml",
-    "configs/skillgraphlm_smoke.yaml",
-    "configs/skillgraphlm.yaml",
-    "configs/skillgraphlm_training.yaml",
-    "configs/skillgraphlm_training_80ep.yaml",
-    "configs/skillgraphlm_training_80ep_2gpu.yaml",
-    "configs/skillgraphlm_wrapper_guardrails.yaml"
+    "configs/skillllm_v2_ablation.yaml",
+    "configs/skillllm_v2_models.yaml",
+    "configs/skillllm_v2_smoke.yaml",
+    "configs/skillllm_v2_stage2.yaml",
+    "configs/skillllm_v2_training.yaml",
+    "configs/skillllm_v2_training_80ep.yaml",
+    "configs/skillllm_v2_training_80ep_2gpu.yaml",
+    "configs/skillllm_v2_wrapper_guardrails.yaml"
   ],
   "docs": [
     "docs/SKILLLM_V2_ARCHITECTURE.md",
@@ -156,42 +156,42 @@
     "docs/removed_artifacts_manifest.md"
   ],
   "reports": [
-    "reports/skillgraphlm/ablation_gate_result.json",
-    "reports/skillgraphlm/ablation_raw.json",
-    "reports/skillgraphlm/artifact_index.json",
-    "reports/skillgraphlm/artifact_index.md",
-    "reports/skillgraphlm/bert_baseline_metrics.json",
-    "reports/skillgraphlm/course_recommendation_eval.csv",
-    "reports/skillgraphlm/demo",
-    "reports/skillgraphlm/error_analysis.md",
-    "reports/skillgraphlm/extraction_ablation.csv",
-    "reports/skillgraphlm/extraction_ablation.md",
-    "reports/skillgraphlm/full_cag_graph_metrics.json",
-    "reports/skillgraphlm/gliner_baseline_metrics.json",
-    "reports/skillgraphlm/gpu_component_availability.json",
-    "reports/skillgraphlm/gpu_component_availability.md",
-    "reports/skillgraphlm/linking_error_analysis.json",
-    "reports/skillgraphlm/linking_error_analysis.md",
-    "reports/skillgraphlm/linking_error_cases.jsonl",
-    "reports/skillgraphlm/linking_eval.csv",
-    "reports/skillgraphlm/linking_eval.md",
-    "reports/skillgraphlm/matching_eval.csv",
-    "reports/skillgraphlm/metric_sanity_report.md",
-    "reports/skillgraphlm/mistral_boundary_metrics.json",
-    "reports/skillgraphlm/mistral_gliner_taxonomy_metrics.json",
-    "reports/skillgraphlm/money_table.csv",
-    "reports/skillgraphlm/money_table.md",
-    "reports/skillgraphlm/prediction_provenance_check.md",
-    "reports/skillgraphlm/raw_mistral_lora_metrics.json",
-    "reports/skillgraphlm/research_refresh",
-    "reports/skillgraphlm/safe_wrapper_gate.md",
-    "reports/skillgraphlm/safe_wrapper_summary.json",
-    "reports/skillgraphlm/smoke_output.jsonl",
-    "reports/skillgraphlm/smoke_results.json",
-    "reports/skillgraphlm/thesis_results_summary.md",
-    "reports/skillgraphlm/wrapper_error_analysis.json",
-    "reports/skillgraphlm/wrapper_error_analysis.md",
-    "reports/skillgraphlm/wrapper_regression_cases.jsonl"
+    "reports/skillllm_v2/ablation_gate_result.json",
+    "reports/skillllm_v2/ablation_raw.json",
+    "reports/skillllm_v2/artifact_index.json",
+    "reports/skillllm_v2/artifact_index.md",
+    "reports/skillllm_v2/bert_baseline_metrics.json",
+    "reports/skillllm_v2/course_recommendation_eval.csv",
+    "reports/skillllm_v2/demo",
+    "reports/skillllm_v2/error_analysis.md",
+    "reports/skillllm_v2/extraction_ablation.csv",
+    "reports/skillllm_v2/extraction_ablation.md",
+    "reports/skillllm_v2/full_cag_graph_metrics.json",
+    "reports/skillllm_v2/gliner_baseline_metrics.json",
+    "reports/skillllm_v2/gpu_component_availability.json",
+    "reports/skillllm_v2/gpu_component_availability.md",
+    "reports/skillllm_v2/linking_error_analysis.json",
+    "reports/skillllm_v2/linking_error_analysis.md",
+    "reports/skillllm_v2/linking_error_cases.jsonl",
+    "reports/skillllm_v2/linking_eval.csv",
+    "reports/skillllm_v2/linking_eval.md",
+    "reports/skillllm_v2/matching_eval.csv",
+    "reports/skillllm_v2/metric_sanity_report.md",
+    "reports/skillllm_v2/mistral_boundary_metrics.json",
+    "reports/skillllm_v2/mistral_gliner_taxonomy_metrics.json",
+    "reports/skillllm_v2/money_table.csv",
+    "reports/skillllm_v2/money_table.md",
+    "reports/skillllm_v2/prediction_provenance_check.md",
+    "reports/skillllm_v2/raw_mistral_lora_metrics.json",
+    "reports/skillllm_v2/research_refresh",
+    "reports/skillllm_v2/safe_wrapper_gate.md",
+    "reports/skillllm_v2/safe_wrapper_summary.json",
+    "reports/skillllm_v2/smoke_output.jsonl",
+    "reports/skillllm_v2/smoke_results.json",
+    "reports/skillllm_v2/thesis_results_summary.md",
+    "reports/skillllm_v2/wrapper_error_analysis.json",
+    "reports/skillllm_v2/wrapper_error_analysis.md",
+    "reports/skillllm_v2/wrapper_regression_cases.jsonl"
   ],
   "stages": [
     {
@@ -200,40 +200,40 @@
       "metrics": {
         "rows": 2
       },
-      "path": "artifacts/skillgraphlm/status/build_linker_dataset.success.json"
+      "path": "artifacts/skillllm_v2/status/build_linker_dataset.success.json"
     },
     {
       "stage": "build_mistral_sft_data",
       "status": "success",
       "metrics": {
         "paths": {
-          "train": "data/skillgraphlm/mistral_sft/train.jsonl",
-          "dev": "data/skillgraphlm/mistral_sft/dev.jsonl",
-          "test": "data/skillgraphlm/mistral_sft/test.jsonl"
+          "train": "data/skillllm_v2/mistral_sft/train.jsonl",
+          "dev": "data/skillllm_v2/mistral_sft/dev.jsonl",
+          "test": "data/skillllm_v2/mistral_sft/test.jsonl"
         }
       },
-      "path": "artifacts/skillgraphlm/status/build_mistral_sft_data.success.json"
+      "path": "artifacts/skillllm_v2/status/build_mistral_sft_data.success.json"
     },
     {
       "stage": "build_skillspan_bio_dataset",
       "status": "success",
       "metrics": {
         "paths": {
-          "train": "data/skillgraphlm/bio/train.jsonl",
-          "dev": "data/skillgraphlm/bio/dev.jsonl",
-          "test": "data/skillgraphlm/bio/test.jsonl"
+          "train": "data/skillllm_v2/bio/train.jsonl",
+          "dev": "data/skillllm_v2/bio/dev.jsonl",
+          "test": "data/skillllm_v2/bio/test.jsonl"
         }
       },
-      "path": "artifacts/skillgraphlm/status/build_skillspan_bio_dataset.success.json"
+      "path": "artifacts/skillllm_v2/status/build_skillspan_bio_dataset.success.json"
     },
     {
       "stage": "build_verifier_dataset",
       "status": "success",
       "metrics": {
-        "train": "data/skillgraphlm/verifier_train.jsonl",
-        "dev": "data/skillgraphlm/verifier_dev.jsonl"
+        "train": "data/skillllm_v2/verifier_train.jsonl",
+        "dev": "data/skillllm_v2/verifier_dev.jsonl"
       },
-      "path": "artifacts/skillgraphlm/status/build_verifier_dataset.success.json"
+      "path": "artifacts/skillllm_v2/status/build_verifier_dataset.success.json"
     },
     {
       "stage": "component_unit_tests",
@@ -241,7 +241,7 @@
       "metrics": {
         "pytest": "passed"
       },
-      "path": "artifacts/skillgraphlm/status/component_unit_tests.success.json"
+      "path": "artifacts/skillllm_v2/status/component_unit_tests.success.json"
     },
     {
       "stage": "end_to_end_demo_smoke",
@@ -251,7 +251,7 @@
         "jobs": 2,
         "courses": 2
       },
-      "path": "artifacts/skillgraphlm/status/end_to_end_demo_smoke.success.json"
+      "path": "artifacts/skillllm_v2/status/end_to_end_demo_smoke.success.json"
     },
     {
       "stage": "eval_bert_baseline",
@@ -272,7 +272,7 @@
         "micro_f1": 0.059150249228578214,
         "notes": "CPU-fast token classification baseline artifact."
       },
-      "path": "artifacts/skillgraphlm/status/eval_bert_baseline.success.json"
+      "path": "artifacts/skillllm_v2/status/eval_bert_baseline.success.json"
     },
     {
       "stage": "eval_full_cag_graph",
@@ -298,7 +298,7 @@
         "job_matches": 1,
         "courses": 1
       },
-      "path": "artifacts/skillgraphlm/status/eval_full_cag_graph.success.json"
+      "path": "artifacts/skillllm_v2/status/eval_full_cag_graph.success.json"
     },
     {
       "stage": "eval_gliner_baseline",
@@ -320,7 +320,7 @@
         "notes": "GLiNER fine-tuning skipped; zero-shot/few-shot baseline used",
         "training_mode": "zero_shot"
       },
-      "path": "artifacts/skillgraphlm/status/eval_gliner_baseline.success.json"
+      "path": "artifacts/skillllm_v2/status/eval_gliner_baseline.success.json"
     },
     {
       "stage": "eval_mistral_boundary_refiner",
@@ -340,7 +340,7 @@
         "macro_f1": 0.665248131671117,
         "micro_f1": 0.6700687818948303
       },
-      "path": "artifacts/skillgraphlm/status/eval_mistral_boundary_refiner.success.json"
+      "path": "artifacts/skillllm_v2/status/eval_mistral_boundary_refiner.success.json"
     },
     {
       "stage": "eval_mistral_gliner_taxonomy",
@@ -362,7 +362,7 @@
         "linking_accuracy": 0.890270990670813,
         "notes": "Mistral + GLiNER + Taxonomy. Mistral may use configured smoke fallback when local model loading is unavailable."
       },
-      "path": "artifacts/skillgraphlm/status/eval_mistral_gliner_taxonomy.success.json"
+      "path": "artifacts/skillllm_v2/status/eval_mistral_gliner_taxonomy.success.json"
     },
     {
       "stage": "eval_raw_mistral_lora",
@@ -383,15 +383,15 @@
         "micro_f1": 0.6700687818948303,
         "notes": "Raw Mistral LoRA path. Model load fallback used: False."
       },
-      "path": "artifacts/skillgraphlm/status/eval_raw_mistral_lora.success.json"
+      "path": "artifacts/skillllm_v2/status/eval_raw_mistral_lora.success.json"
     },
     {
       "stage": "extraction_ablation_full",
       "status": "success",
       "metrics": {
-        "report": "reports/skillgraphlm/extraction_ablation.csv"
+        "report": "reports/skillllm_v2/extraction_ablation.csv"
       },
-      "path": "artifacts/skillgraphlm/status/extraction_ablation_full.success.json"
+      "path": "artifacts/skillllm_v2/status/extraction_ablation_full.success.json"
     },
     {
       "stage": "extraction_component_smoke",
@@ -401,16 +401,16 @@
         "gliner": 2,
         "dictionary": 4
       },
-      "path": "artifacts/skillgraphlm/status/extraction_component_smoke.success.json"
+      "path": "artifacts/skillllm_v2/status/extraction_component_smoke.success.json"
     },
     {
       "stage": "final_report_generation",
       "status": "success",
       "metrics": {
-        "report": "reports/skillgraphlm/thesis_results_summary.md",
-        "artifact_index": "reports/skillgraphlm/artifact_index.md"
+        "report": "reports/skillllm_v2/thesis_results_summary.md",
+        "artifact_index": "reports/skillllm_v2/artifact_index.md"
       },
-      "path": "artifacts/skillgraphlm/status/final_report_generation.success.json"
+      "path": "artifacts/skillllm_v2/status/final_report_generation.success.json"
     },
     {
       "stage": "graph_matching_eval_full",
@@ -419,7 +419,7 @@
         "job_match_ndcg_at_10": null,
         "course_rec_precision_at_5": null
       },
-      "path": "artifacts/skillgraphlm/status/graph_matching_eval_full.success.json"
+      "path": "artifacts/skillllm_v2/status/graph_matching_eval_full.success.json"
     },
     {
       "stage": "graph_smoke",
@@ -428,7 +428,7 @@
         "nodes": 11,
         "edges": 3
       },
-      "path": "artifacts/skillgraphlm/status/graph_smoke.success.json"
+      "path": "artifacts/skillllm_v2/status/graph_smoke.success.json"
     },
     {
       "stage": "legacy_cleanup_check",
@@ -436,7 +436,7 @@
       "metrics": {
         "legacy_active_paths": 0
       },
-      "path": "artifacts/skillgraphlm/status/legacy_cleanup_check.success.json"
+      "path": "artifacts/skillllm_v2/status/legacy_cleanup_check.success.json"
     },
     {
       "stage": "master_merge_readiness_check",
@@ -444,7 +444,7 @@
       "metrics": {
         "ready": true
       },
-      "path": "artifacts/skillgraphlm/status/master_merge_readiness_check.success.json"
+      "path": "artifacts/skillllm_v2/status/master_merge_readiness_check.success.json"
     },
     {
       "stage": "matching_recommendation_smoke",
@@ -453,7 +453,7 @@
         "job_matches": 1,
         "courses": 1
       },
-      "path": "artifacts/skillgraphlm/status/matching_recommendation_smoke.success.json"
+      "path": "artifacts/skillllm_v2/status/matching_recommendation_smoke.success.json"
     },
     {
       "stage": "merge_refine_verify_smoke",
@@ -461,7 +461,7 @@
       "metrics": {
         "candidate_count": 2
       },
-      "path": "artifacts/skillgraphlm/status/merge_refine_verify_smoke.success.json"
+      "path": "artifacts/skillllm_v2/status/merge_refine_verify_smoke.success.json"
     },
     {
       "stage": "money_table_generation",
@@ -469,7 +469,7 @@
       "metrics": {
         "rows": 9
       },
-      "path": "artifacts/skillgraphlm/status/money_table_generation.success.json"
+      "path": "artifacts/skillllm_v2/status/money_table_generation.success.json"
     },
     {
       "stage": "schema_smoke",
@@ -477,7 +477,7 @@
       "metrics": {
         "schemas": 2
       },
-      "path": "artifacts/skillgraphlm/status/schema_smoke.success.json"
+      "path": "artifacts/skillllm_v2/status/schema_smoke.success.json"
     },
     {
       "stage": "setup_stage2_repo",
@@ -485,7 +485,7 @@
       "metrics": {
         "checked": true
       },
-      "path": "artifacts/skillgraphlm/status/setup_stage2_repo.success.json"
+      "path": "artifacts/skillllm_v2/status/setup_stage2_repo.success.json"
     },
     {
       "stage": "taxonomy_linking_smoke",
@@ -493,7 +493,7 @@
       "metrics": {
         "linked": 3
       },
-      "path": "artifacts/skillgraphlm/status/taxonomy_linking_smoke.success.json"
+      "path": "artifacts/skillllm_v2/status/taxonomy_linking_smoke.success.json"
     },
     {
       "stage": "train_bert_baseline",
@@ -3691,7 +3691,7 @@
           "desire": "I-SOFT_SKILL"
         }
       },
-      "path": "artifacts/skillgraphlm/status/train_bert_baseline.success.json"
+      "path": "artifacts/skillllm_v2/status/train_bert_baseline.success.json"
     },
     {
       "stage": "train_or_run_gliner_baseline",
@@ -3700,7 +3700,7 @@
         "training_mode": "zero_shot",
         "note": "GLiNER fine-tuning skipped; zero-shot/few-shot baseline used"
       },
-      "path": "artifacts/skillgraphlm/status/train_or_run_gliner_baseline.success.json"
+      "path": "artifacts/skillllm_v2/status/train_or_run_gliner_baseline.success.json"
     },
     {
       "stage": "train_or_verify_mistral_lora",
@@ -3711,7 +3711,7 @@
         "adapter_path": "artifacts/mistral-small-3.1-24b-skillspan-lora",
         "model_exists": true
       },
-      "path": "artifacts/skillgraphlm/status/train_or_verify_mistral_lora.success.json"
+      "path": "artifacts/skillllm_v2/status/train_or_verify_mistral_lora.success.json"
     },
     {
       "stage": "train_span_verifier",
@@ -3732,7 +3732,7 @@
         "note": "Lightweight classifier trained from SkillSpan positives and generated negatives.",
         "model_path": "model/verifier_model.joblib"
       },
-      "path": "artifacts/skillgraphlm/status/train_span_verifier.success.json"
+      "path": "artifacts/skillllm_v2/status/train_span_verifier.success.json"
     },
     {
       "stage": "train_taxonomy_reranker",
@@ -3741,7 +3741,7 @@
         "training_mode": "retrieval_only",
         "note": "Supervised taxonomy reranker labels unavailable; retrieval-only linker used."
       },
-      "path": "artifacts/skillgraphlm/status/train_taxonomy_reranker.success.json"
+      "path": "artifacts/skillllm_v2/status/train_taxonomy_reranker.success.json"
     },
     {
       "stage": "verifier_eval_smoke",
@@ -3752,7 +3752,7 @@
         "f1": 0.6896551724137931,
         "false_positive_rate": 0.47368421052631576
       },
-      "path": "artifacts/skillgraphlm/status/verifier_eval_smoke.success.json"
+      "path": "artifacts/skillllm_v2/status/verifier_eval_smoke.success.json"
     }
   ],
   "production_ready_stages": [
@@ -3796,7 +3796,7 @@
   },
   "metrics": {
     "BERT baseline": {
-      "path": "artifacts/skillgraphlm/bert_baseline/metrics.json",
+      "path": "artifacts/skillllm_v2/bert_baseline/metrics.json",
       "exists": true,
       "metrics": {
         "exact_span_precision": 0.033138297872340426,
@@ -3816,7 +3816,7 @@
       }
     },
     "GLiNER": {
-      "path": "artifacts/skillgraphlm/gliner_baseline/metrics.json",
+      "path": "artifacts/skillllm_v2/gliner_baseline/metrics.json",
       "exists": true,
       "metrics": {
         "exact_span_precision": 0.19210053859964094,
@@ -3837,7 +3837,7 @@
       }
     },
     "Raw Mistral LoRA": {
-      "path": "artifacts/skillgraphlm/mistral_lora/metrics.json",
+      "path": "artifacts/skillllm_v2/mistral_lora/metrics.json",
       "exists": true,
       "metrics": {
         "exact_span_precision": 0.6735057983942908,
@@ -3857,7 +3857,7 @@
       }
     },
     "Old Boundary Refiner": {
-      "path": "artifacts/skillgraphlm/mistral_boundary/metrics.json",
+      "path": "artifacts/skillllm_v2/mistral_boundary/metrics.json",
       "exists": true,
       "metrics": {
         "exact_span_precision": 0.6735057983942908,
@@ -3876,7 +3876,7 @@
       }
     },
     "Old Mistral + GLiNER + Taxonomy": {
-      "path": "artifacts/skillgraphlm/mistral_gliner_taxonomy/metrics.json",
+      "path": "artifacts/skillllm_v2/mistral_gliner_taxonomy/metrics.json",
       "exists": true,
       "metrics": {
         "exact_span_precision": 0.6721457130164371,
@@ -3897,7 +3897,7 @@
       }
     },
     "Old Full CAG/Graph": {
-      "path": "artifacts/skillgraphlm/full_cag_graph/metrics.json",
+      "path": "artifacts/skillllm_v2/full_cag_graph/metrics.json",
       "exists": true,
       "metrics": {
         "exact_span_precision": 0.6742424242424242,
@@ -3919,12 +3919,12 @@
         "notes": "Full CAG/Graph wrapper. Graph matching labels unavailable; ranking metrics are NA."
       }
     },
-    "SkillGraphLM Safe Wrapper": {
-      "path": "artifacts/skillgraphlm/safe_wrapper/metrics.json",
+    "SkillLLM_v2 Safe Wrapper": {
+      "path": "artifacts/skillllm_v2/safe_wrapper/metrics.json",
       "exists": true,
       "metrics": {
         "doc_count": 974,
-        "anchor_predictions_path": "artifacts/skillgraphlm/mistral_lora/predictions.jsonl",
+        "anchor_predictions_path": "artifacts/skillllm_v2/mistral_lora/predictions.jsonl",
         "anchor_metrics": {
           "exact_span_precision": 0.6735057983942908,
           "exact_span_recall": 0.6666666666666666,
@@ -3986,8 +3986,8 @@
             "linking_coverage": 0.8903743315508021
           }
         },
-        "output_dir": "artifacts/skillgraphlm/safe_wrapper",
-        "gate_report_path": "reports/skillgraphlm/safe_wrapper_gate.md",
+        "output_dir": "artifacts/skillllm_v2/safe_wrapper",
+        "gate_report_path": "reports/skillllm_v2/safe_wrapper_gate.md",
         "non_regression_status": {
           "anchor_metrics": {
             "exact_span_precision": 0.6735057983942908,
@@ -4105,12 +4105,12 @@
       "candidate_soft_f1_delta": -0.00029082630850962854,
       "selected_soft_f1_delta": -0.00029082630850962854
     },
-    "SkillGraphLM Safe Wrapper": {
+    "SkillLLM_v2 Safe Wrapper": {
       "candidate_exact_f1_delta": -0.6700687818948303,
       "selected_exact_f1_delta": -0.6700687818948303,
       "candidate_soft_f1_delta": -0.6040462427745664,
       "selected_soft_f1_delta": -0.6040462427745664
     }
   },
-  "current_best_thesis_claim": "SkillGraphLM should use the fine-tuned Mistral LoRA as the extraction anchor; wrapper components are valuable for normalization, provenance, CAG context, and graph explanations only when gated so they cannot degrade extraction."
+  "current_best_thesis_claim": "SkillLLM_v2 should use the fine-tuned Mistral LoRA as the extraction anchor; wrapper components are valuable for normalization, provenance, CAG context, and graph explanations only when gated so they cannot degrade extraction."
 }

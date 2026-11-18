@@ -54,6 +54,9 @@ Label-aware exact-seen share (test): 0.336; normalised + same label: 0.384.
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s42 | 0.7815 [0.7543, 0.8099] | 0.6667 [0.5882, 0.7436] | 0.6061 [0.3702, 0.7919] | 0.5442 [0.5178, 0.5722] | 0.7675 | 0.2233 [0.1886, 0.2580] |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s43 | 0.7855 [0.7579, 0.8134] | 0.6996 [0.6244, 0.7675] | 0.6061 [0.3846, 0.7895] | 0.5351 [0.5071, 0.5630] | 0.7750 | 0.2398 [0.2052, 0.2749] |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s44 | 0.7872 [0.7601, 0.8143] | 0.7289 [0.6533, 0.7968] | 0.7059 [0.5000, 0.8696] | 0.5118 [0.4832, 0.5403] | 0.7801 | 0.2683 [0.2317, 0.3034] |
+| gpu_robustness_bert_fair | n/a | n/a | n/a | n/a | - | 0.0000 [0.0000, 0.0000] |
+| gpu_test974_bert_fair | 0.7820 [0.7549, 0.8103] | 0.6727 [0.5922, 0.7500] | 0.6061 [0.3702, 0.7919] | 0.5436 [0.5166, 0.5717] | 0.7687 | 0.2251 [0.1905, 0.2592] |
+| gpu_xdata_bert_fair | n/a | n/a | n/a | n/a | - | 0.0000 [0.0000, 0.0000] |
 
 ## Gold-side exact recall by bucket (primary)
 
@@ -81,6 +84,9 @@ Label-aware exact-seen share (test): 0.336; normalised + same label: 0.384.
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s42 | 0.8000 | 0.6491 | 0.5882 | 0.5502 | 0.6780 | 0.7677 | 0.8444 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s43 | 0.8051 | 0.6842 | 0.5882 | 0.5369 | 0.6634 | 0.7879 | 0.8571 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s44 | 0.8179 | 0.7193 | 0.7059 | 0.5222 | 0.6927 | 0.7879 | 0.8776 |
+| gpu_robustness_bert_fair | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| gpu_test974_bert_fair | 0.8000 | 0.6491 | 0.5882 | 0.5502 | 0.6780 | 0.7677 | 0.8444 |
+| gpu_xdata_bert_fair | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
 
 ## H3 - seen vs unseen (anchor, pre-registered)
 

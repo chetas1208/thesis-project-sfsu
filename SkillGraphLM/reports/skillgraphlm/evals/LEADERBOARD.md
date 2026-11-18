@@ -1,23 +1,28 @@
 # SkillGraphLM research evaluation — leaderboard
 
-Generated 2026-11-18T08:53:24+00:00 from `reports/skillgraphlm/evals/*/results.json` (git a5acd1c72840 dirty). Values are copied from layer records, never recomputed here. `-` = no value. A missing layer means its results.json does not exist yet; nothing is estimated in its place.
+Generated 2026-11-18T10:00:32+00:00 from `reports/skillgraphlm/evals/*/results.json` (git ad63ff02df63 dirty). Values are copied from layer records, never recomputed here. `-` = no value. A missing layer means its results.json does not exist yet; nothing is estimated in its place.
 
 ## Layer status
 
 | layer | title | owner | status | records | measured | pending_gpu | pending_human | not_available | generated_utc |
 |---|---|---|---|---|---|---|---|---|---|
-| L01_extraction | Span extraction (SkillSpan test) | A1 | measured | 1370 | 1370 | 0 | 0 | 0 | 2026-11-18T06:54:54+00:00 |
-| L02_generalization | Unseen-skill generalization | A1 | measured | 747 | 747 | 0 | 0 | 0 | 2026-11-18T06:58:38+00:00 |
-| L03_robustness | Robustness to perturbations | A3 | measured + not_available | 329 | 324 | 0 | 0 | 5 | 2026-11-18T07:35:14+00:00 |
-| L04_calibration | Calibration and selective prediction | A2 | measured | 1409 | 1409 | 0 | 0 | 0 | 2026-11-18T07:08:45+00:00 |
-| L05_wrapper | Safe-wrapper contribution | A2 | measured | 826 | 826 | 0 | 0 | 0 | 2026-11-17T21:26:54+00:00 |
-| L06_linking | Taxonomy linking / normalization | A4 | measured + pending_human | 828 | 827 | 0 | 1 | 0 | 2026-11-18T08:23:32+00:00 |
-| L07_compaction | Profile compaction | A4 | measured | 560 | 560 | 0 | 0 | 0 | 2026-11-17T21:16:49+00:00 |
-| L08_graph_retrieval | Graph-augmented retrieval | A5 | measured + not_available | 174 | 169 | 0 | 0 | 5 | 2026-11-18T07:08:07+00:00 |
-| L09_course_rec | Course recommendation | A5 | measured | 385 | 385 | 0 | 0 | 0 | 2026-11-18T07:14:29+00:00 |
-| L10_significance | Central significance testing | A2 | measured | 1056 | 1056 | 0 | 0 | 0 | 2026-11-18T08:53:17+00:00 |
-| L11_human_eval | Human evaluation | A6 | measured + pending_human | 57 | 8 | 0 | 49 | 0 | 2026-11-18T08:25:23+00:00 |
-| L12_systems | Systems: latency, memory | A3 | measured + not_available | 48 | 45 | 0 | 0 | 3 | 2026-11-18T07:42:00+00:00 |
+| L01_extraction | Span extraction (SkillSpan test) | A1 | measured + not_available | 1553 | 1550 | 0 | 0 | 3 | 2026-11-18T09:16:18+00:00 |
+| L02_generalization | Unseen-skill generalization | A1 | measured + not_available | 846 | 818 | 0 | 0 | 28 | 2026-11-18T09:16:29+00:00 |
+| L03_robustness | Robustness to perturbations | A3 | measured + not_available | 329 | 324 | 0 | 0 | 5 | 2026-11-18T09:16:56+00:00 |
+| L04_calibration | Calibration and selective prediction | A2 | measured | 1409 | 1409 | 0 | 0 | 0 | 2026-11-18T09:31:26+00:00 |
+| L05_wrapper | Safe-wrapper contribution | A2 | measured | 826 | 826 | 0 | 0 | 0 | 2026-11-18T09:35:27+00:00 |
+| L06_linking | Taxonomy linking / normalization | A4 | measured + pending_human | 828 | 827 | 0 | 1 | 0 | 2026-11-18T09:46:38+00:00 |
+| L07_compaction | Profile compaction | A4 | measured | 560 | 560 | 0 | 0 | 0 | 2026-11-18T09:47:50+00:00 |
+| L08_graph_retrieval | Graph-augmented retrieval | A5 | measured + not_available | 174 | 169 | 0 | 0 | 5 | 2026-11-18T09:52:55+00:00 |
+| L09_course_rec | Course recommendation | A5 | measured | 385 | 385 | 0 | 0 | 0 | 2026-11-18T09:57:05+00:00 |
+| L10_significance | Central significance testing | A2 | measured | 1080 | 1080 | 0 | 0 | 0 | 2026-11-18T10:00:26+00:00 |
+| L11_human_eval | Human evaluation | A6 | measured + pending_human | 57 | 8 | 0 | 49 | 0 | 2026-11-18T09:57:17+00:00 |
+| L12_systems | Systems: latency, memory | A3 | measured + not_available | 48 | 45 | 0 | 0 | 3 | 2026-11-18T09:57:15+00:00 |
+| L13_decision_fidelity | SGE: decision fidelity (extraction error -> recommendation change) | N1 | missing | 0 | 0 | 0 | 0 | 0 |  |
+| L14_counterfactual_learning | SGE: counterfactual learning outcome (label-free simulation) | N1 | missing | 0 | 0 | 0 | 0 | 0 |  |
+| L15_metamorphic | SGE: metamorphic consistency (label-free) | N2 | missing | 0 | 0 | 0 | 0 | 0 |  |
+| L16_contamination | SGE: contamination and memorisation audit (GPU) | N2 | missing | 0 | 0 | 0 | 0 | 0 |  |
+| L17_review_budget | SGE: human-review budget (exploratory) | N3 | measured + not_available | 338 | 337 | 0 | 0 | 1 | 2026-11-18T09:16:23+00:00 |
 
 ## Headline metrics
 
@@ -52,6 +57,7 @@ Records flagged `details.headline` by their owning layer (95% CI; n = independen
 | L09_course_rec | SkillGraphLM Full | prereq_violation_rate | 0.0000 | [0.0000, 0.0000] | 24 | scenario | test | inputs/courses/course_catalog_large.jsonl@1b42b903e7 (+3) |
 | L12_systems | anchor | latency_p95 | 16.6614 | [15.1548, 18.3863] | 974 | document | test | artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl@b4c75aa87b (+1) |
 | L12_systems | anchor | peak_vram_gb | 18.4843 | - | 974 | document | test | artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl@b4c75aa87b (+1) |
+| L17_review_budget | confidence_review | error_capture@20 | 0.3443 | [0.3154, 0.3724] | 974 | document | test | artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl@b4c75aa87b (+2) |
 
 ## Pre-registered hypotheses H1–H7
 
@@ -59,7 +65,7 @@ Rules: `docs/thesis/evaluation/hypotheses_preregistration.md`. Verdicts are emit
 
 | hypothesis | owner_layer | verdict | delta | ci | p_raw | p_holm | status | note |
 |---|---|---|---|---|---|---|---|---|
-| H1 | L01_extraction | NOT SUPPORTED | 0.0370 | [0.0165, 0.0573] | 0.0004 | 0.0004 | measured | H1_anchor_vs_baselines |
+| H1 | L01_extraction | NOT SUPPORTED | 0.0370 | [0.0165, 0.0573] | 0.0004 | 0.0008 | measured | H1_anchor_vs_baselines |
 | H2 | L05_wrapper | NOT SUPPORTED | 0.0000 | [0.0000, 0.0000] | 1.0000 | 1.0000 | measured | H2 Single training run of the anchor and one test split: CIs reflect document sampling only.; SOFT_SKILL = SkillSpan 'skill' component (tags_skill), HARD_SKILL = 'knowledge' (tags_knowledge).; 974-doc subset with >=1 gold s |
 | H3 | L02_generalization | SUPPORTED | 0.2063 | [0.1704, 0.2415] | 0.0002 | 0.0002 | measured | H3_seen_vs_unseen (single test; Holm = raw) Single SkillSpan test split and one training run per system: CIs reflect sentence sampling only, not seed/training variance.; Primary population = the 974 test sentences that contain gold spans; false positives on the 2, |
 | H4 | L04_calibration | SUPPORTED | 0.0587 | [0.0477, 0.0682] | 0.0002 | 0.0006 | measured | H4 Primary effect = selective precision@80% minus precision@100% under the dev-selected score. |
@@ -69,6 +75,21 @@ Rules: `docs/thesis/evaluation/hypotheses_preregistration.md`. Verdicts are emit
 | H7 | L07_compaction | NOT SUPPORTED | 0.0000 | [0.0000, 0.0000] | 0.0005 | 0.0010 | measured | H7[informative][compact@shipped] |
 | H7 | L07_compaction | NOT SUPPORTED | 0.1615 | [0.1004, 0.2241] | 0.0005 | 0.0010 | measured | H7[uninformative][compact@0.5] |
 | H7 | L07_compaction | NOT SUPPORTED | 0.0000 | [0.0000, 0.0000] | 0.0005 | 0.0010 | measured | H7[uninformative][compact@shipped] |
+
+## SGE hypotheses H8–H12
+
+Second pre-registration: `docs/thesis/evaluation/hypotheses_preregistration_sge.md` (L13–L17). H8c is descriptive (no verdict rule); H12 is exploratory. Verdicts are emitted by the owning layer.
+
+| hypothesis | owner_layer | verdict | delta | ci | p_raw | p_holm | status | note |
+|---|---|---|---|---|---|---|---|---|
+| H8a | L13_decision_fidelity | NOT YET REPORTED | - | - | - | - | missing | no H8a_verdict record in L13_decision_fidelity/results.json yet |
+| H8b | L13_decision_fidelity | NOT YET REPORTED | - | - | - | - | missing | no H8b_verdict record in L13_decision_fidelity/results.json yet |
+| H8c | L13_decision_fidelity | NOT YET REPORTED | - | - | - | - | missing | no H8c_verdict record in L13_decision_fidelity/results.json yet |
+| H9 | L14_counterfactual_learning | NOT YET REPORTED | - | - | - | - | missing | no H9_verdict record in L14_counterfactual_learning/results.json yet |
+| H10a | L15_metamorphic | NOT YET REPORTED | - | - | - | - | missing | no H10a_verdict record in L15_metamorphic/results.json yet |
+| H10b | L15_metamorphic | NOT YET REPORTED | - | - | - | - | missing | no H10b_verdict record in L15_metamorphic/results.json yet |
+| H11 | L16_contamination | NOT YET REPORTED | - | - | - | - | missing | no H11_verdict record in L16_contamination/results.json yet |
+| H12 (exploratory) | L17_review_budget | NOT SUPPORTED | 0.3443 | [0.3154, 0.3724] | - | - | measured | H12 Oracle reviewer: removes every wrong span it reads and never errs; real reviewers err and cost time.; EXPLORATORY: L04 results were known before H12 was registered; descriptive evidence only.; Review cannot create spans  |
 
 ## Integrity flags raised in Progress.md
 
@@ -84,3 +105,5 @@ Rules: `docs/thesis/evaluation/hypotheses_preregistration.md`. Verdicts are emit
 - 2026-11-18T07:15Z | B3 | integrity-flag | L06 circularity audit (label-free diagnostics): legacy 0.890374 reproduced exactly from full_cag_graph/linked_skills.jsonl = coverage. Coverage on predicted spans that match a gold span 0.895 vs 0.879 on non-gold spans (no discrimination); 52% of links come from the BM25 fallback; 76% of linked spans carry taxonomy tag SKILLSPAN_GOLD; shipped linker links 66% of random non-gold n-grams; 67/76 'mistral_high_confidence' alias rows (mined from anchor test predictions) are test gold surfaces (152 test gold mentions match them). Verdict: not an accuracy, circular (dictionary-derived score), test-contaminated.
 - 2026-11-18T07:16Z | B4 | integrity-flag | L09: existing Explanation Completeness@5 = 1.000 for Full, for random courses with placeholder fields and for Full packets attached to the WRONG courses -> tautological (field presence only). Claim-level faithfulness of Full 0.925 lenient (145 unsupported of 1922 claims, ALL are 'quoted learning outcome does not mention the skill': 119/264 supported), strict-field covers_gap_skill 230/300; wrong-course probe 0.650.
 - 2026-11-18T07:16Z | B4 | integrity-flag | L09 label independence: label builder imports no system code, but labels' need/coverage and prerequisite-feasibility rules are the same catalogue-field logic skill-aware systems and the strict prereq mode implement: an oracle applying the v1 rule to system-VISIBLE inputs scores nDCG@10 0.958 [0.929,0.979] vs gold (kappa v1 vs v_visible 0.898); text-only labels kappa 0.586. Violation-rate zeros for Full/filter systems are by construction. System ordering Kendall tau v1 vs content_only 0.462, vs v_text 0.487.
+- 2026-11-18T10:31Z | R2 | integrity-flag | the mechanical sed corrupted historical EVIDENCE in reports/skillgraphlm/evals/naming_audit/*: queries that really searched "SkillLLM" (the old internal name) were rewritten to "SkillGraphLM" (REPORT.md, naming_audit.json, assessment.json, manual_queries.json, naming_audit_raw.json). RESTORED all 5 files verbatim from aaf6f69 and added a historical-record banner to REPORT.md. COORD: eval_card.json (reports/skillgraphlm/evals/repro) hashes these files -> regenerate the card; also src/.../naming_audit.py docstring/candidate list and tests/evals/research/test_repro_card_naming.py now say SkillGraphLM where the audited internal term was SkillLLM (R1 to check); CONTRACT.md line 3 ("Internal name stays ... SkillGraphLM is a proposed name") now reads nonsensically (left untouched, frozen contract); reports/.../research_refresh/{codebase_audit.*,run_manifest.json,refresh_actions.json} had the historical branch name feature/skillllm-v2-research-refresh-20260709 rewritten (frozen snapshots; R1/COORD decide).
+- 2026-11-18T09:30Z | N2 | integrity-flag | 812/3569 SkillSpan test sentences (52/974 gold-bearing; mostly short boilerplate lines) and 659/3174 dev sentences appear VERBATIM in the anchor's SFT train inputs (data/skillgraphlm/mistral_sft/train.jsonl, exact string match). Train/test text overlap for the anchor, independent of base-model contamination; flagged per sentence in inputs/evals/research/L16_contamination/sentences.jsonl (in_sft_train).

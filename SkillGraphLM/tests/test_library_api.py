@@ -290,6 +290,22 @@ def test_offline_config_round_trip(tmp_path):
     assert [s.span for s in again.extract(TEXT).skills] == [s.span for s in llm.extract(TEXT).skills]
 
 
+def test_config_saved_before_the_rename_still_loads(tmp_path):
+    """D-R1-04: configs written with the pre-rename schema id 'skillllm.config/1' are accepted."""
+    import json
+
+    path = SkillGraphLM.offline(link=False).save_config(tmp_path / "off.json")
+    cfg = json.loads(path.read_text())
+    assert cfg["schema"] == "skillgraphlm.config/1"
+    cfg["schema"] = "skillllm.config/1"
+    legacy = tmp_path / "legacy.json"
+    legacy.write_text(json.dumps(cfg))
+    assert SkillGraphLM.from_config(legacy).is_offline
+    cfg["schema"] = "somebody.config/1"
+    with pytest.raises(ConfigError):
+        SkillGraphLM.from_config(cfg)
+
+
 def test_model_config_round_trip_does_not_load_weights(tmp_path):
     base, adapters = _make_dirs(tmp_path)
     llm = SkillGraphLM.from_pretrained(str(base), adapters=adapters, min_votes=3, quantization="4bit")

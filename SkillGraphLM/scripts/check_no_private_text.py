@@ -17,6 +17,7 @@ corpus unless ``--allow-missing-corpus``), 0 when clean.
 """
 from __future__ import annotations
 
+import os
 import argparse
 import hashlib
 import json
@@ -26,7 +27,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CORPUS = ROOT.parent / "SkillLLM_v2/Extract_jobDesc/data/job_descriptions.jsonl"
+# Stage 1 (SkillLLM_v2/, deliberately not renamed) sits next to this repo; a git worktree lives elsewhere, so allow an override.
+DEFAULT_CORPUS = Path(os.environ.get("SKILLGRAPHLM_PRIVATE_CORPUS") or ROOT.parent / "SkillLLM_v2/Extract_jobDesc/data/job_descriptions.jsonl")
 TOKEN_RE = re.compile(r"\w+")
 MAX_FILE_BYTES = 64 * 1024 * 1024
 

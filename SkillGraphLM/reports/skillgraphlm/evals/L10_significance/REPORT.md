@@ -18,68 +18,68 @@ Central extraction systems (22): anchor, ensemble_majority_2of3, ensemble_unanim
 | H1_anchor_vs_baselines:soft_skill_f1 | anchor − token_lookup_bert | 0.5576 | [+0.5265, +0.5888] | 0.0002 | 0.0001 | 0.0016 | 0.0010 | 853 | 0.0444 |
 | H1_anchor_vs_baselines | anchor − fair_runs_bert-base-cased_s42 | 0.0504 | [+0.0290, +0.0718] | 0.0002 | 0.0001 | 0.0016 | 0.0010 | 479 | 0.0306 |
 | H1_anchor_vs_baselines:token_f1 | anchor − fair_runs_bert-base-cased_s42 | 0.0003 | [-0.0153, +0.0159] | 0.9715 | 0.9685 | 1.0000 | 1.0000 | 515 | 0.0225 |
-| H1_anchor_vs_baselines:hard_skill_f1 | anchor − fair_runs_bert-base-cased_s42 | 0.0407 | [+0.0105, +0.0723] | 0.0110 | 0.0105 | 0.0440 | 0.0209 | 286 | 0.0442 |
+| H1_anchor_vs_baselines:hard_skill_f1 | anchor − fair_runs_bert-base-cased_s42 | 0.0407 | [+0.0105, +0.0723] | 0.0110 | 0.0105 | 0.0440 | 0.0205 | 286 | 0.0442 |
 | H1_anchor_vs_baselines:soft_skill_f1 | anchor − fair_runs_bert-base-cased_s42 | 0.0636 | [+0.0329, +0.0945] | 0.0002 | 0.0002 | 0.0016 | 0.0010 | 291 | 0.0439 |
 | H1_anchor_vs_baselines | anchor − fair_runs_bert-base-cased_s43 | 0.0553 | [+0.0331, +0.0773] | 0.0002 | 0.0001 | 0.0016 | 0.0010 | 485 | 0.0321 |
-| H1_anchor_vs_baselines:token_f1 | anchor − fair_runs_bert-base-cased_s43 | 0.0027 | [-0.0132, +0.0196] | 0.7419 | 0.7383 | 1.0000 | 0.9064 | 519 | 0.0236 |
+| H1_anchor_vs_baselines:token_f1 | anchor − fair_runs_bert-base-cased_s43 | 0.0027 | [-0.0132, +0.0196] | 0.7419 | 0.7383 | 1.0000 | 0.9012 | 519 | 0.0236 |
 | H1_anchor_vs_baselines:hard_skill_f1 | anchor − fair_runs_bert-base-cased_s43 | 0.0516 | [+0.0211, +0.0823] | 0.0014 | 0.0010 | 0.0084 | 0.0029 | 285 | 0.0438 |
-| H1_anchor_vs_baselines:soft_skill_f1 | anchor − fair_runs_bert-base-cased_s43 | 0.0618 | [+0.0300, +0.0941] | 0.0006 | 0.0001 | 0.0018 | 0.0021 | 308 | 0.0456 |
+| H1_anchor_vs_baselines:soft_skill_f1 | anchor − fair_runs_bert-base-cased_s43 | 0.0618 | [+0.0300, +0.0941] | 0.0006 | 0.0001 | 0.0018 | 0.0020 | 308 | 0.0456 |
 | H1_anchor_vs_baselines | anchor − fair_runs_bert-base-cased_s44 | 0.0586 | [+0.0357, +0.0809] | 0.0002 | 0.0002 | 0.0016 | 0.0010 | 495 | 0.0319 |
-| H1_anchor_vs_baselines:token_f1 | anchor − fair_runs_bert-base-cased_s44 | 0.0041 | [-0.0124, +0.0204] | 0.6309 | 0.6171 | 1.0000 | 0.8011 | 535 | 0.0236 |
-| H1_anchor_vs_baselines:hard_skill_f1 | anchor − fair_runs_bert-base-cased_s44 | 0.0388 | [+0.0076, +0.0696] | 0.0122 | 0.0147 | 0.0440 | 0.0230 | 296 | 0.0444 |
+| H1_anchor_vs_baselines:token_f1 | anchor − fair_runs_bert-base-cased_s44 | 0.0041 | [-0.0124, +0.0204] | 0.6309 | 0.6171 | 1.0000 | 0.7971 | 535 | 0.0236 |
+| H1_anchor_vs_baselines:hard_skill_f1 | anchor − fair_runs_bert-base-cased_s44 | 0.0388 | [+0.0076, +0.0696] | 0.0122 | 0.0147 | 0.0440 | 0.0226 | 296 | 0.0444 |
 | H1_anchor_vs_baselines:soft_skill_f1 | anchor − fair_runs_bert-base-cased_s44 | 0.0833 | [+0.0521, +0.1149] | 0.0002 | 0.0001 | 0.0016 | 0.0010 | 313 | 0.0452 |
 | H1_anchor_vs_baselines | anchor − fair_runs_jjzha__jobbert-base-cased_s42 | 0.0370 | [+0.0167, +0.0574] | 0.0010 | 0.0004 | 0.0016 | 0.0021 | 451 | 0.0292 |
-| H1_anchor_vs_baselines:token_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s42 | -0.0148 | [-0.0287, -0.0012] | 0.0300 | 0.0339 | 0.1800 | 0.0528 | 501 | 0.0194 |
-| H1_anchor_vs_baselines:hard_skill_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s42 | 0.0404 | [+0.0120, +0.0699] | 0.0066 | 0.0082 | 0.0330 | 0.0130 | 297 | 0.0416 |
-| H1_anchor_vs_baselines:soft_skill_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s42 | 0.0332 | [+0.0051, +0.0613] | 0.0190 | 0.0213 | 0.0190 | 0.0344 | 269 | 0.0402 |
+| H1_anchor_vs_baselines:token_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s42 | -0.0148 | [-0.0287, -0.0012] | 0.0300 | 0.0339 | 0.1800 | 0.0523 | 501 | 0.0194 |
+| H1_anchor_vs_baselines:hard_skill_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s42 | 0.0404 | [+0.0120, +0.0699] | 0.0066 | 0.0082 | 0.0330 | 0.0128 | 297 | 0.0416 |
+| H1_anchor_vs_baselines:soft_skill_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s42 | 0.0332 | [+0.0051, +0.0613] | 0.0190 | 0.0213 | 0.0190 | 0.0340 | 269 | 0.0402 |
 | H1_anchor_vs_baselines | anchor − fair_runs_jjzha__jobbert-base-cased_s43 | 0.0388 | [+0.0170, +0.0605] | 0.0004 | 0.0003 | 0.0016 | 0.0016 | 469 | 0.0313 |
-| H1_anchor_vs_baselines:token_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s43 | -0.0157 | [-0.0303, -0.0010] | 0.0374 | 0.0385 | 0.1870 | 0.0645 | 505 | 0.0207 |
-| H1_anchor_vs_baselines:hard_skill_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s43 | 0.0263 | [-0.0039, +0.0570] | 0.0876 | 0.0912 | 0.1076 | 0.1412 | 289 | 0.0433 |
+| H1_anchor_vs_baselines:token_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s43 | -0.0157 | [-0.0303, -0.0010] | 0.0374 | 0.0385 | 0.1870 | 0.0637 | 505 | 0.0207 |
+| H1_anchor_vs_baselines:hard_skill_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s43 | 0.0263 | [-0.0039, +0.0570] | 0.0876 | 0.0912 | 0.1076 | 0.1396 | 289 | 0.0433 |
 | H1_anchor_vs_baselines:soft_skill_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s43 | 0.0524 | [+0.0219, +0.0830] | 0.0012 | 0.0004 | 0.0024 | 0.0025 | 295 | 0.0436 |
 | H1_anchor_vs_baselines | anchor − fair_runs_jjzha__jobbert-base-cased_s44 | 0.0502 | [+0.0285, +0.0716] | 0.0002 | 0.0001 | 0.0016 | 0.0010 | 487 | 0.0307 |
-| H1_anchor_vs_baselines:token_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s44 | -0.0122 | [-0.0267, +0.0020] | 0.0922 | 0.0959 | 0.3688 | 0.1467 | 524 | 0.0204 |
-| H1_anchor_vs_baselines:hard_skill_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s44 | 0.0280 | [-0.0004, +0.0563] | 0.0538 | 0.0546 | 0.1076 | 0.0909 | 305 | 0.0402 |
+| H1_anchor_vs_baselines:token_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s44 | -0.0122 | [-0.0267, +0.0020] | 0.0922 | 0.0959 | 0.3688 | 0.1454 | 524 | 0.0204 |
+| H1_anchor_vs_baselines:hard_skill_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s44 | 0.0280 | [-0.0004, +0.0563] | 0.0538 | 0.0546 | 0.1076 | 0.0896 | 305 | 0.0402 |
 | H1_anchor_vs_baselines:soft_skill_f1 | anchor − fair_runs_jjzha__jobbert-base-cased_s44 | 0.0772 | [+0.0463, +0.1082] | 0.0002 | 0.0001 | 0.0016 | 0.0010 | 302 | 0.0445 |
-| H2_wrapper_vs_anchor | safe_wrapper_final − anchor | 0.0018 | [-0.0006, +0.0042] | 0.1330 | 0.1280 | 0.5319 | 0.2001 | 19 | 0.0034 |
+| H2_wrapper_vs_anchor | safe_wrapper_final − anchor | 0.0018 | [-0.0006, +0.0042] | 0.1330 | 0.1280 | 0.5319 | 0.1983 | 19 | 0.0034 |
 | H2_wrapper_vs_anchor:token_f1 | safe_wrapper_final − anchor | 0.0001 | [-0.0005, +0.0007] | 0.8711 | 0.8516 | 1.0000 | 1.0000 | 9 | 0.0009 |
-| H2_wrapper_vs_anchor:hard_skill_f1 | safe_wrapper_final − anchor | 0.0035 | [-0.0004, +0.0076] | 0.0772 | 0.0781 | 0.3088 | 0.1266 | 9 | 0.0057 |
+| H2_wrapper_vs_anchor:hard_skill_f1 | safe_wrapper_final − anchor | 0.0035 | [-0.0004, +0.0076] | 0.0772 | 0.0781 | 0.3088 | 0.1250 | 9 | 0.0057 |
 | H2_wrapper_vs_anchor:soft_skill_f1 | safe_wrapper_final − anchor | 0.0000 | [-0.0018, +0.0018] | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 10 | 0.0026 |
 | H2_wrapper_vs_anchor | safe_wrapper_boundary_refiner − anchor | 0.0024 | [+0.0009, +0.0042] | 0.0008 | 0.0020 | 0.0040 | 0.0021 | 10 | 0.0024 |
-| H2_wrapper_vs_anchor:token_f1 | safe_wrapper_boundary_refiner − anchor | 0.0001 | [+0.0000, +0.0003] | 0.0916 | 0.2500 | 0.4580 | 0.1460 | 3 | 0.0002 |
-| H2_wrapper_vs_anchor:hard_skill_f1 | safe_wrapper_boundary_refiner − anchor | 0.0031 | [+0.0006, +0.0063] | 0.0126 | 0.0625 | 0.0630 | 0.0237 | 5 | 0.0041 |
-| H2_wrapper_vs_anchor:soft_skill_f1 | safe_wrapper_boundary_refiner − anchor | 0.0015 | [+0.0003, +0.0029] | 0.0136 | 0.0625 | 0.0488 | 0.0253 | 5 | 0.0018 |
-| H2_wrapper_vs_anchor | safe_wrapper_mistral_gliner_taxonomy − anchor | -0.0006 | [-0.0023, +0.0010] | 0.5163 | 0.6133 | 1.0000 | 0.6656 | 9 | 0.0023 |
-| H2_wrapper_vs_anchor:token_f1 | safe_wrapper_mistral_gliner_taxonomy − anchor | -0.0001 | [-0.0006, +0.0006] | 0.8211 | 0.8125 | 1.0000 | 0.9778 | 6 | 0.0008 |
-| H2_wrapper_vs_anchor:hard_skill_f1 | safe_wrapper_mistral_gliner_taxonomy − anchor | 0.0004 | [-0.0025, +0.0032] | 0.7419 | 0.7500 | 0.9677 | 0.9064 | 4 | 0.0041 |
-| H2_wrapper_vs_anchor:soft_skill_f1 | safe_wrapper_mistral_gliner_taxonomy − anchor | -0.0015 | [-0.0028, -0.0003] | 0.0122 | 0.0625 | 0.0488 | 0.0230 | 5 | 0.0018 |
-| H2_wrapper_vs_anchor | legacy_full_cag_graph − anchor | 0.0010 | [-0.0015, +0.0037] | 0.4354 | 0.4796 | 1.0000 | 0.5771 | 25 | 0.0037 |
-| H2_wrapper_vs_anchor:token_f1 | legacy_full_cag_graph − anchor | -0.0003 | [-0.0011, +0.0005] | 0.4554 | 0.4678 | 1.0000 | 0.5953 | 16 | 0.0012 |
-| H2_wrapper_vs_anchor:hard_skill_f1 | legacy_full_cag_graph − anchor | 0.0022 | [-0.0020, +0.0066] | 0.3226 | 0.3712 | 0.9677 | 0.4397 | 14 | 0.0062 |
+| H2_wrapper_vs_anchor:token_f1 | safe_wrapper_boundary_refiner − anchor | 0.0001 | [+0.0000, +0.0003] | 0.0916 | 0.2500 | 0.4580 | 0.1451 | 3 | 0.0002 |
+| H2_wrapper_vs_anchor:hard_skill_f1 | safe_wrapper_boundary_refiner − anchor | 0.0031 | [+0.0006, +0.0063] | 0.0126 | 0.0625 | 0.0630 | 0.0233 | 5 | 0.0041 |
+| H2_wrapper_vs_anchor:soft_skill_f1 | safe_wrapper_boundary_refiner − anchor | 0.0015 | [+0.0003, +0.0029] | 0.0136 | 0.0625 | 0.0488 | 0.0249 | 5 | 0.0018 |
+| H2_wrapper_vs_anchor | safe_wrapper_mistral_gliner_taxonomy − anchor | -0.0006 | [-0.0023, +0.0010] | 0.5163 | 0.6133 | 1.0000 | 0.6628 | 9 | 0.0023 |
+| H2_wrapper_vs_anchor:token_f1 | safe_wrapper_mistral_gliner_taxonomy − anchor | -0.0001 | [-0.0006, +0.0006] | 0.8211 | 0.8125 | 1.0000 | 0.9758 | 6 | 0.0008 |
+| H2_wrapper_vs_anchor:hard_skill_f1 | safe_wrapper_mistral_gliner_taxonomy − anchor | 0.0004 | [-0.0025, +0.0032] | 0.7419 | 0.7500 | 0.9677 | 0.9012 | 4 | 0.0041 |
+| H2_wrapper_vs_anchor:soft_skill_f1 | safe_wrapper_mistral_gliner_taxonomy − anchor | -0.0015 | [-0.0028, -0.0003] | 0.0122 | 0.0625 | 0.0488 | 0.0226 | 5 | 0.0018 |
+| H2_wrapper_vs_anchor | legacy_full_cag_graph − anchor | 0.0010 | [-0.0015, +0.0037] | 0.4354 | 0.4796 | 1.0000 | 0.5731 | 25 | 0.0037 |
+| H2_wrapper_vs_anchor:token_f1 | legacy_full_cag_graph − anchor | -0.0003 | [-0.0011, +0.0005] | 0.4554 | 0.4678 | 1.0000 | 0.5911 | 16 | 0.0012 |
+| H2_wrapper_vs_anchor:hard_skill_f1 | legacy_full_cag_graph − anchor | 0.0022 | [-0.0020, +0.0066] | 0.3226 | 0.3712 | 0.9677 | 0.4378 | 14 | 0.0062 |
 | H2_wrapper_vs_anchor:soft_skill_f1 | legacy_full_cag_graph − anchor | -0.0003 | [-0.0021, +0.0016] | 0.8771 | 1.0000 | 1.0000 | 1.0000 | 11 | 0.0027 |
 | H2_wrapper_vs_anchor | legacy_mistral_gliner_taxonomy − anchor | -0.0000 | [-0.0023, +0.0024] | 0.9819 | 0.9336 | 1.0000 | 1.0000 | 19 | 0.0033 |
-| H2_wrapper_vs_anchor:token_f1 | legacy_mistral_gliner_taxonomy − anchor | -0.0003 | [-0.0011, +0.0005] | 0.4560 | 0.4678 | 1.0000 | 0.5953 | 16 | 0.0012 |
-| H2_wrapper_vs_anchor:hard_skill_f1 | legacy_mistral_gliner_taxonomy − anchor | 0.0016 | [-0.0025, +0.0058] | 0.4556 | 0.5071 | 0.9677 | 0.5953 | 13 | 0.0059 |
+| H2_wrapper_vs_anchor:token_f1 | legacy_mistral_gliner_taxonomy − anchor | -0.0003 | [-0.0011, +0.0005] | 0.4560 | 0.4678 | 1.0000 | 0.5911 | 16 | 0.0012 |
+| H2_wrapper_vs_anchor:hard_skill_f1 | legacy_mistral_gliner_taxonomy − anchor | 0.0016 | [-0.0025, +0.0058] | 0.4556 | 0.5071 | 0.9677 | 0.5911 | 13 | 0.0059 |
 | H2_wrapper_vs_anchor:soft_skill_f1 | legacy_mistral_gliner_taxonomy − anchor | -0.0017 | [-0.0032, -0.0006] | 0.0030 | 0.0312 | 0.0150 | 0.0061 | 6 | 0.0020 |
-| QLoRA_vs_anchor | qlora_v1 − anchor | -0.0135 | [-0.0340, +0.0070] | 0.2012 | 0.1972 | 0.4024 | 0.2886 | 412 | 0.0296 |
-| QLoRA_vs_anchor:token_f1 | qlora_v1 − anchor | -0.0033 | [-0.0198, +0.0132] | 0.6731 | 0.6913 | 0.6751 | 0.8493 | 447 | 0.0235 |
-| QLoRA_vs_anchor:hard_skill_f1 | qlora_v1 − anchor | -0.0218 | [-0.0514, +0.0074] | 0.1436 | 0.1504 | 0.5591 | 0.2134 | 260 | 0.0421 |
-| QLoRA_vs_anchor:soft_skill_f1 | qlora_v1 − anchor | -0.0044 | [-0.0315, +0.0235] | 0.7413 | 0.7575 | 1.0000 | 0.9064 | 262 | 0.0394 |
-| QLoRA_vs_anchor | qlora_v2 − anchor | -0.0086 | [-0.0288, +0.0112] | 0.4062 | 0.3960 | 0.4062 | 0.5435 | 359 | 0.0288 |
-| QLoRA_vs_anchor:token_f1 | qlora_v2 − anchor | 0.0078 | [-0.0083, +0.0235] | 0.3376 | 0.3413 | 0.6751 | 0.4577 | 402 | 0.0228 |
-| QLoRA_vs_anchor:hard_skill_f1 | qlora_v2 − anchor | -0.0105 | [-0.0396, +0.0185] | 0.4950 | 0.4921 | 0.8747 | 0.6404 | 245 | 0.0418 |
-| QLoRA_vs_anchor:soft_skill_f1 | qlora_v2 − anchor | -0.0051 | [-0.0307, +0.0200] | 0.6885 | 0.6965 | 1.0000 | 0.8656 | 223 | 0.0362 |
-| QLoRA_vs_anchor | qlora_v3 − anchor | -0.0262 | [-0.0465, -0.0054] | 0.0118 | 0.0121 | 0.0472 | 0.0223 | 406 | 0.0293 |
-| QLoRA_vs_anchor:token_f1 | qlora_v3 − anchor | -0.0178 | [-0.0338, -0.0014] | 0.0332 | 0.0354 | 0.0996 | 0.0581 | 436 | 0.0231 |
-| QLoRA_vs_anchor:hard_skill_f1 | qlora_v3 − anchor | -0.0218 | [-0.0515, +0.0073] | 0.1398 | 0.1479 | 0.5591 | 0.2091 | 253 | 0.0418 |
-| QLoRA_vs_anchor:soft_skill_f1 | qlora_v3 − anchor | -0.0347 | [-0.0622, -0.0065] | 0.0188 | 0.0175 | 0.0752 | 0.0341 | 255 | 0.0400 |
-| QLoRA_vs_anchor | qlora_v4 − anchor | 0.0145 | [-0.0042, +0.0333] | 0.1312 | 0.1391 | 0.3936 | 0.1977 | 356 | 0.0267 |
-| QLoRA_vs_anchor:token_f1 | qlora_v4 − anchor | 0.0207 | [+0.0049, +0.0367] | 0.0132 | 0.0110 | 0.0528 | 0.0246 | 388 | 0.0227 |
-| QLoRA_vs_anchor:hard_skill_f1 | qlora_v4 − anchor | 0.0100 | [-0.0158, +0.0353] | 0.4374 | 0.4354 | 0.8747 | 0.5777 | 216 | 0.0361 |
-| QLoRA_vs_anchor:soft_skill_f1 | qlora_v4 − anchor | 0.0235 | [-0.0038, +0.0510] | 0.0926 | 0.0924 | 0.2778 | 0.1471 | 227 | 0.0394 |
-| ensemble_vs_anchor | ensemble_majority_2of3 − anchor | 0.0198 | [+0.0040, +0.0361] | 0.0154 | 0.0158 | 0.0154 | 0.0282 | 281 | 0.0228 |
-| ensemble_vs_anchor:token_f1 | ensemble_majority_2of3 − anchor | 0.0083 | [-0.0037, +0.0204] | 0.1820 | 0.1667 | 0.1820 | 0.2633 | 297 | 0.0173 |
-| ensemble_vs_anchor:hard_skill_f1 | ensemble_majority_2of3 − anchor | 0.0209 | [-0.0030, +0.0455] | 0.0942 | 0.0957 | 0.0942 | 0.1487 | 176 | 0.0349 |
-| ensemble_vs_anchor:soft_skill_f1 | ensemble_majority_2of3 − anchor | 0.0191 | [+0.0002, +0.0381] | 0.0478 | 0.0404 | 0.0478 | 0.0814 | 150 | 0.0267 |
+| QLoRA_vs_anchor | qlora_v1 − anchor | -0.0135 | [-0.0340, +0.0070] | 0.2012 | 0.1972 | 0.4024 | 0.2865 | 412 | 0.0296 |
+| QLoRA_vs_anchor:token_f1 | qlora_v1 − anchor | -0.0033 | [-0.0198, +0.0132] | 0.6731 | 0.6913 | 0.6751 | 0.8463 | 447 | 0.0235 |
+| QLoRA_vs_anchor:hard_skill_f1 | qlora_v1 − anchor | -0.0218 | [-0.0514, +0.0074] | 0.1436 | 0.1504 | 0.5591 | 0.2113 | 260 | 0.0421 |
+| QLoRA_vs_anchor:soft_skill_f1 | qlora_v1 − anchor | -0.0044 | [-0.0315, +0.0235] | 0.7413 | 0.7575 | 1.0000 | 0.9012 | 262 | 0.0394 |
+| QLoRA_vs_anchor | qlora_v2 − anchor | -0.0086 | [-0.0288, +0.0112] | 0.4062 | 0.3960 | 0.4062 | 0.5407 | 359 | 0.0288 |
+| QLoRA_vs_anchor:token_f1 | qlora_v2 − anchor | 0.0078 | [-0.0083, +0.0235] | 0.3376 | 0.3413 | 0.6751 | 0.4546 | 402 | 0.0228 |
+| QLoRA_vs_anchor:hard_skill_f1 | qlora_v2 − anchor | -0.0105 | [-0.0396, +0.0185] | 0.4950 | 0.4921 | 0.8747 | 0.6377 | 245 | 0.0418 |
+| QLoRA_vs_anchor:soft_skill_f1 | qlora_v2 − anchor | -0.0051 | [-0.0307, +0.0200] | 0.6885 | 0.6965 | 1.0000 | 0.8625 | 223 | 0.0362 |
+| QLoRA_vs_anchor | qlora_v3 − anchor | -0.0262 | [-0.0465, -0.0054] | 0.0118 | 0.0121 | 0.0472 | 0.0219 | 406 | 0.0293 |
+| QLoRA_vs_anchor:token_f1 | qlora_v3 − anchor | -0.0178 | [-0.0338, -0.0014] | 0.0332 | 0.0354 | 0.0996 | 0.0575 | 436 | 0.0231 |
+| QLoRA_vs_anchor:hard_skill_f1 | qlora_v3 − anchor | -0.0218 | [-0.0515, +0.0073] | 0.1398 | 0.1479 | 0.5591 | 0.2073 | 253 | 0.0418 |
+| QLoRA_vs_anchor:soft_skill_f1 | qlora_v3 − anchor | -0.0347 | [-0.0622, -0.0065] | 0.0188 | 0.0175 | 0.0752 | 0.0337 | 255 | 0.0400 |
+| QLoRA_vs_anchor | qlora_v4 − anchor | 0.0145 | [-0.0042, +0.0333] | 0.1312 | 0.1391 | 0.3936 | 0.1965 | 356 | 0.0267 |
+| QLoRA_vs_anchor:token_f1 | qlora_v4 − anchor | 0.0207 | [+0.0049, +0.0367] | 0.0132 | 0.0110 | 0.0528 | 0.0242 | 388 | 0.0227 |
+| QLoRA_vs_anchor:hard_skill_f1 | qlora_v4 − anchor | 0.0100 | [-0.0158, +0.0353] | 0.4374 | 0.4354 | 0.8747 | 0.5741 | 216 | 0.0361 |
+| QLoRA_vs_anchor:soft_skill_f1 | qlora_v4 − anchor | 0.0235 | [-0.0038, +0.0510] | 0.0926 | 0.0924 | 0.2778 | 0.1458 | 227 | 0.0394 |
+| ensemble_vs_anchor | ensemble_majority_2of3 − anchor | 0.0198 | [+0.0040, +0.0361] | 0.0154 | 0.0158 | 0.0154 | 0.0278 | 281 | 0.0228 |
+| ensemble_vs_anchor:token_f1 | ensemble_majority_2of3 − anchor | 0.0083 | [-0.0037, +0.0204] | 0.1820 | 0.1667 | 0.1820 | 0.2609 | 297 | 0.0173 |
+| ensemble_vs_anchor:hard_skill_f1 | ensemble_majority_2of3 − anchor | 0.0209 | [-0.0030, +0.0455] | 0.0942 | 0.0957 | 0.0942 | 0.1477 | 176 | 0.0349 |
+| ensemble_vs_anchor:soft_skill_f1 | ensemble_majority_2of3 − anchor | 0.0191 | [+0.0002, +0.0381] | 0.0478 | 0.0404 | 0.0478 | 0.0805 | 150 | 0.0267 |
 
 ## Hypothesis re-tests (owners decide the verdict)
 
@@ -145,8 +145,8 @@ Central extraction systems (22): anchor, ensemble_majority_2of3, ensemble_unanim
 
 ## Ingested layer files
 
-- `reports/skillgraphlm/evals/L01_extraction/per_unit_scores.jsonl`: 90234 rows, 4 groups, 93 tests, 0 skipped groups, 0 unparsed rows.
-- `reports/skillgraphlm/evals/L02_generalization/per_unit_scores.jsonl`: 31188 rows, 4 groups, 84 tests, 0 skipped groups, 0 unparsed rows.
+- `reports/skillgraphlm/evals/L01_extraction/per_unit_scores.jsonl`: 99000 rows, 4 groups, 105 tests, 0 skipped groups, 0 unparsed rows.
+- `reports/skillgraphlm/evals/L02_generalization/per_unit_scores.jsonl`: 35154 rows, 4 groups, 96 tests, 0 skipped groups, 0 unparsed rows.
 - `reports/skillgraphlm/evals/L03_robustness/per_unit_scores.jsonl`: 15530 rows, 16 groups, 64 tests, 0 skipped groups, 0 unparsed rows.
 - `reports/skillgraphlm/evals/L05_wrapper/per_unit_scores.jsonl`: 120776 rows, 20 groups, 120 tests, 0 skipped groups, 0 unparsed rows.
 - `reports/skillgraphlm/evals/L06_linking/per_unit_scores.jsonl`: 48860 rows, 4 groups, 36 tests, 0 skipped groups, 0 unparsed rows.
@@ -158,8 +158,8 @@ Per ingested family: tests / significant after Holm (p<0.05).
 
 | family | tests | Holm-significant | BH-significant |
 |---|---|---|---|
-| L01_extraction:exact_span | 93 | 19 | 35 |
-| L02_generalization:bucket_counts | 84 | 14 | 18 |
+| L01_extraction:exact_span | 105 | 27 | 46 |
+| L02_generalization:bucket_counts | 96 | 22 | 27 |
 | L03_robustness:perturbation:alias_sub | 4 | 2 | 2 |
 | L03_robustness:perturbation:boilerplate | 4 | 2 | 2 |
 | L03_robustness:perturbation:bullets_prose | 4 | 2 | 2 |
@@ -200,4 +200,4 @@ Per ingested family: tests / significant after Holm (p<0.05).
 - Document resampling captures test-sample noise only; no training-seed variance (single run per system).
 - Wrapper deltas rest on ≤25 differing documents: AR (exact when ≤16 differ) is the more trustworthy p-value there.
 - Ingested families are re-tested as declared by their owners; descriptive per-unit metrics inside a large declared family make Holm conservative. Owners' own verdicts take precedence; disagreements are listed above.
-- Runtime 180s. Files: `results.json`, `all_tests.csv`, `forest_plot.png`, `legacy_crosscheck.csv`.
+- Runtime 188s. Files: `results.json`, `all_tests.csv`, `forest_plot.png`, `legacy_crosscheck.csv`.

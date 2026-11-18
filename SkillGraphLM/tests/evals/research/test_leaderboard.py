@@ -69,3 +69,35 @@ def test_chapter_blocks_only_replace_marked_regions(tmp_path):
 
 def test_tex_escaping():
     assert lb.tex("a_b & 50% #1") == r"a\_b \& 50\% \#1"
+
+
+def test_sge_layers_hypotheses_and_readme_block(tmp_path, monkeypatch):
+    monkeypatch.setattr(lb, "PROGRESS", tmp_path / "Progress.md")
+    _write(tmp_path, "L17_review_budget", [
+        _rec("L17_review_budget", "H12_verdict", 0.34, ci=(0.31, 0.37), details={
+            "verdict": "NOT SUPPORTED", "rule": "r12", "p_raw": None, "p_holm": None, "family": "H12", "exploratory": True}),
+    ])
+    _write(tmp_path, "L13_decision_fidelity", [
+        _rec("L13_decision_fidelity", "H8a_verdict", 0.8, ci=(0.75, 0.85), details={"verdict": "SUPPORTED", "rule": "r8a"}),
+        _rec("L13_decision_fidelity", "H8b_verdict", None, status="not_available", reason="no baseline predictions"),
+    ])
+    out = lb.build(root=tmp_path)
+    assert {s["layer"]: s["status"] for s in out["layers"]}["L16_contamination"] == "missing"
+    v = {r["hypothesis"]: r for r in out["sge_hypotheses"]}
+    assert list(v) == ["H8a", "H8b", "H8c", "H9", "H10a", "H10b", "H11", "H12"]
+    assert v["H8a"]["verdict"] == "SUPPORTED" and v["H8b"]["verdict"] == "NOT TESTABLE" and v["H9"]["verdict"] == "NOT YET REPORTED"
+    assert v["H12"]["exploratory"] is True and v["H12"]["verdict"] == "NOT SUPPORTED"
+    assert {r["hypothesis"] for r in out["hypotheses"]} == {f"H{i}" for i in range(1, 8)}  # H1-H7 table unchanged
+    md = lb.render_md(out)
+    assert "SGE hypotheses H8" in md and "H12 (exploratory)" in md
+    assert "evaluation_sge_hypotheses.tex" in lb.render_tex(out)
+    blocks = lb.chapter_blocks(out)
+    assert "H12 (exploratory): NOT SUPPORTED" in blocks["sge_verdict_statements"]
+    rb = lb.readme_block(out)
+    assert "NOT SUPPORTED" in rb and "NOT YET REPORTED" in rb
+    new = lb.fill_readme("a\n<!-- SGE-RESULTS -->\nb\n", rb)
+    assert "BEGIN AUTO:sge_results" in new and "SGE-RESULTS" not in new.replace("sge_results", "")
+    assert lb.fill_readme(new, "REFRESHED").count("REFRESHED") == 1
+
+    pair = lb.fill_readme("x\n<!-- SGE-RESULTS -->\nPlaceholder: old\n<!-- /SGE-RESULTS -->\ny\n", "NEW")
+    assert "Placeholder" not in pair and "NEW" in pair and "/SGE-RESULTS" not in pair and pair.endswith("y\n")

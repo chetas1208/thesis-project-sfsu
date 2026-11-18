@@ -41,8 +41,11 @@ Stored BERT/GLiNER files are over all 3,569 sentences and reproduce on that popu
 | qlora_loop_v1 | qlora_loop | 0.6864 | 0.6291 | 0.6565 [0.6314, 0.6802] | [0.6239, 0.6863] | 0.7846 | 0.7790 | 0.8040 | 0.7431 | 0.9141 | 0.7046 | 0.5996 | 0.6521 |
 | qlora_loop_v3 | qlora_loop | 0.6751 | 0.6155 | 0.6439 [0.6199, 0.6694] | [0.6080, 0.6793] | 0.7701 | 0.7647 | 0.8042 | 0.7386 | 0.9056 | 0.7047 | 0.5694 | 0.6370 |
 | gpu_bert_fair | baseline | 0.6249 | 0.6415 | 0.6331 [0.6099, 0.6558] | [0.6038, 0.6618] | 0.8026 | 0.7948 | 0.8214 | 0.7556 | 0.8962 | 0.6860 | 0.5709 | 0.6285 |
+| gpu_test974_bert_fair | baseline | 0.6249 | 0.6415 | 0.6331 [0.6101, 0.6556] | [0.6043, 0.6611] | 0.8025 | 0.7946 | 0.8214 | 0.7556 | 0.8962 | 0.6863 | 0.5706 | 0.6285 |
 | bert_baseline (token lookup, not BERT) | baseline | 0.0918 | 0.2751 | 0.1376 [0.1246, 0.1511] | [0.1134, 0.1636] | 0.5190 | 0.4696 | 0.4104 | 0.2648 | 0.6563 | 0.2741 | 0.0464 | 0.1602 |
 | gliner_baseline (zero-shot) | baseline | 0.2940 | 0.0472 | 0.0814 [0.0656, 0.0978] | [0.0598, 0.1061] | 0.1204 | 0.1070 | 0.1453 | 0.1255 | 0.8023 | 0.0591 | 0.1028 | 0.0809 |
+| gpu_robustness_bert_fair | baseline | 0.0000 | 0.0000 | 0.0000 [0.0000, 0.0000] | [0.0000, 0.0000] | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| gpu_xdata_bert_fair | baseline | 0.0000 | 0.0000 | 0.0000 [0.0000, 0.0000] | [0.0000, 0.0000] | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s42 | baseline_seed_run | 0.6249 | 0.6415 | 0.6331 [0.6099, 0.6558] | [0.6038, 0.6618] | 0.8026 | 0.7948 | 0.8214 | 0.7556 | 0.8962 | 0.6860 | 0.5709 | 0.6285 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s43 | baseline_seed_run | 0.6255 | 0.6371 | 0.6312 [0.6088, 0.6540] | [0.6049, 0.6583] | 0.8035 | 0.7954 | 0.8167 | 0.7498 | 0.8943 | 0.7001 | 0.5516 | 0.6259 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s44 | baseline_seed_run | 0.6051 | 0.6353 | 0.6199 [0.5955, 0.6441] | [0.5879, 0.6516] | 0.8001 | 0.7923 | 0.8163 | 0.7461 | 0.8906 | 0.6985 | 0.5268 | 0.6126 |
@@ -50,7 +53,7 @@ Stored BERT/GLiNER files are over all 3,569 sentences and reproduce on that popu
 | gpu_bert_fair_run_bert-base-cased_s43 | baseline_seed_run | 0.6269 | 0.6031 | 0.6148 [0.5895, 0.6389] | [0.5829, 0.6447] | 0.7851 | 0.7781 | 0.8038 | 0.7313 | 0.8905 | 0.6749 | 0.5422 | 0.6086 |
 | gpu_bert_fair_run_bert-base-cased_s44 | baseline_seed_run | 0.6249 | 0.5987 | 0.6115 [0.5880, 0.6347] | [0.5782, 0.6436] | 0.7838 | 0.7763 | 0.8018 | 0.7382 | 0.8925 | 0.6877 | 0.5208 | 0.6042 |
 
-Identical prediction sets (not independent evidence): gpu_bert_fair = gpu_bert_fair_run_jjzha__jobbert-base-cased_s42; mistral_boundary = mistral_lora; safe_wrapper = safe_wrapper_full_cag_graph.
+Identical prediction sets (not independent evidence): gpu_bert_fair = gpu_bert_fair_run_jjzha__jobbert-base-cased_s42; gpu_robustness_bert_fair = gpu_xdata_bert_fair; mistral_boundary = mistral_lora; safe_wrapper = safe_wrapper_full_cag_graph.
 
 
 ### SemEval-2013 / nervaluate schemes (F1)
@@ -71,8 +74,11 @@ Identical prediction sets (not independent evidence): gpu_bert_fair = gpu_bert_f
 | qlora_loop_v1 | 0.6565 | 0.6796 | 0.7650 | 0.8030 |
 | qlora_loop_v3 | 0.6434 | 0.6693 | 0.7626 | 0.8037 |
 | gpu_bert_fair | 0.6301 | 0.6510 | 0.7560 | 0.8148 |
+| gpu_test974_bert_fair | 0.6305 | 0.6510 | 0.7562 | 0.8153 |
 | bert_baseline | 0.1376 | 0.1462 | 0.2923 | 0.3856 |
 | gliner_baseline | 0.0814 | 0.1179 | 0.1677 | 0.1445 |
+| gpu_robustness_bert_fair | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| gpu_xdata_bert_fair | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s42 | 0.6301 | 0.6510 | 0.7560 | 0.8148 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s43 | 0.6299 | 0.6483 | 0.7520 | 0.8132 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s44 | 0.6156 | 0.6336 | 0.7452 | 0.8103 |
@@ -100,8 +106,11 @@ Oracle: the `nervaluate` 1.2.1 package, run in a throwaway venv on the same span
 | qlora_loop_v1 | 29 | 55 | 30 | 54 | 14 | 45 | 107 | 3 | 50 | 31 | 171 | 8 | 280 | True | 1 |
 | qlora_loop_v3 | 32 | 98 | 28 | 37 | 14 | 45 | 104 | 3 | 55 | 40 | 155 | 0 | 269 | True | 2 |
 | gpu_bert_fair | 21 | 92 | 49 | 57 | 16 | 108 | 76 | 12 | 42 | 37 | 223 | 0 | 205 | True | 1 |
+| gpu_test974_bert_fair | 21 | 92 | 50 | 55 | 16 | 108 | 75 | 13 | 42 | 38 | 222 | 0 | 205 | True | 1 |
 | bert_baseline | 20 | 252 | 41 | 66 | 90 | 636 | 54 | 53 | 39 | 53 | 3667 | 0 | 220 | True | 3 |
 | gliner_baseline | 29 | 6 | 10 | 14 | 10 | 8 | 12 | 0 | 48 | 42 | 69 | 0 | 1965 | True | 0 |
+| gpu_robustness_bert_fair | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2265 | True | 0 |
+| gpu_xdata_bert_fair | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2265 | True | 0 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s42 | 21 | 92 | 49 | 57 | 16 | 108 | 76 | 12 | 42 | 37 | 223 | 0 | 205 | True | 1 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s43 | 18 | 83 | 54 | 55 | 14 | 115 | 80 | 11 | 40 | 31 | 211 | 0 | 224 | True | 1 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s44 | 10 | 101 | 63 | 56 | 16 | 130 | 79 | 9 | 40 | 36 | 236 | 0 | 193 | True | 1 |
@@ -131,9 +140,12 @@ Rule: H1 SUPPORTED iff anchor exact-span F1 minus baseline >= 0.10 AND Holm-adju
 
 | baseline | anchor F1 | baseline F1 | Δ [95% CI] | p (AR) | p (boot) | p Holm | passes |
 |---|---|---|---|---|---|---|---|
-| bert_baseline | 0.6701 | 0.1376 | 0.5325 [0.5112, 0.5542] | 1.00e-04 | 2.00e-04 | 3.00e-04 | True |
-| gliner_baseline | 0.6701 | 0.0814 | 0.5887 [0.5599, 0.6164] | 1.00e-04 | 2.00e-04 | 3.00e-04 | True |
-| gpu_bert_fair | 0.6701 | 0.6331 | 0.0370 [0.0165, 0.0573] | 4.00e-04 | 1.80e-03 | 4.00e-04 | False |
+| bert_baseline | 0.6701 | 0.1376 | 0.5325 [0.5112, 0.5542] | 1.00e-04 | 2.00e-04 | 6.00e-04 | True |
+| gliner_baseline | 0.6701 | 0.0814 | 0.5887 [0.5599, 0.6164] | 1.00e-04 | 2.00e-04 | 6.00e-04 | True |
+| gpu_bert_fair | 0.6701 | 0.6331 | 0.0370 [0.0165, 0.0573] | 4.00e-04 | 1.80e-03 | 8.00e-04 | False |
+| gpu_robustness_bert_fair | 0.6701 | 0.0000 | 0.6701 [0.6465, 0.6938] | 1.00e-04 | 2.00e-04 | 6.00e-04 | True |
+| gpu_test974_bert_fair | 0.6701 | 0.6331 | 0.0370 [0.0164, 0.0573] | 5.00e-04 | 1.60e-03 | 8.00e-04 | False |
+| gpu_xdata_bert_fair | 0.6701 | 0.0000 | 0.6701 [0.6465, 0.6938] | 1.00e-04 | 2.00e-04 | 6.00e-04 | True |
 
 **H1 verdict: NOT SUPPORTED**.
 
@@ -160,7 +172,7 @@ Secondary (full 3,569-sentence protocol): vs bert_baseline: Δ 0.5877 [0.5657, 0
 
 ## 6. Claims vs artifacts
 
-Status counts over 651 extracted extraction-metric claims: match 300, mismatch 158, not_recomputable_ensemble_or_old_run 74, not_recomputable_dev_or_other_split 42, threshold_or_target_value 41, match_other_system_or_metric 36. Full table: `claims_reconciliation.csv`.
+Status counts over 651 extracted extraction-metric claims: match 298, mismatch 158, not_recomputable_ensemble_or_old_run 74, not_recomputable_dev_or_other_split 42, threshold_or_target_value 41, match_other_system_or_metric 38. Full table: `claims_reconciliation.csv`.
 
 Known values:
 
@@ -232,6 +244,7 @@ Anchor/wrapper-attributed claims that equal no recomputed value (27), by file:
 | qlora_loop_v3 | -0.0262 | [-0.0471, -0.0063] | 0.013 | 406 |
 | gpu_bert_fair | -0.0370 | [-0.0574, -0.0164] | 0.002 | 451 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s42 | -0.0370 | [-0.0574, -0.0164] | 0.002 | 451 |
+| gpu_test974_bert_fair | -0.0370 | [-0.0573, -0.0164] | 0.002 | 449 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s43 | -0.0388 | [-0.0610, -0.0170] | 0.001 | 469 |
 | gpu_bert_fair_run_jjzha__jobbert-base-cased_s44 | -0.0502 | [-0.0714, -0.0305] | 0.001 | 487 |
 | gpu_bert_fair_run_bert-base-cased_s42 | -0.0504 | [-0.0723, -0.0293] | 0.001 | 479 |
@@ -239,6 +252,8 @@ Anchor/wrapper-attributed claims that equal no recomputed value (27), by file:
 | gpu_bert_fair_run_bert-base-cased_s44 | -0.0586 | [-0.0808, -0.0365] | 0.001 | 495 |
 | bert_baseline | -0.5325 | [-0.5546, -0.5115] | 0.001 | 922 |
 | gliner_baseline | -0.5887 | [-0.6171, -0.5597] | 0.001 | 886 |
+| gpu_robustness_bert_fair | -0.6701 | [-0.6944, -0.6464] | 0.001 | 901 |
+| gpu_xdata_bert_fair | -0.6701 | [-0.6944, -0.6464] | 0.001 | 901 |
 
 ## Files
 

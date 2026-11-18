@@ -16,7 +16,7 @@ This thesis extends that line of work with an open-weight, locally executed benc
 Training multi-billion-parameter models on consumer and workstation GPUs relies on parameter-efficient fine-tuning.
 Low-Rank Adaptation (LoRA) injects trainable low-rank matrices into selected linear layers~\cite{hu2022lora}.
 QLoRA combines LoRA with 4-bit quantized base weights to reduce memory footprint~\cite{dettmers2023qlora}.
-The SkillGraphLM training stack uses 4-bit loading and LoRA adapters for all completed LLM benchmark runs verified in configuration files.
+The Stage-1 (\texttt{SkillLLM\_v2}) training stack uses 4-bit loading and LoRA adapters for all completed LLM benchmark runs verified in configuration files.
 
 \section{Generalist and Encoder Baselines}
 

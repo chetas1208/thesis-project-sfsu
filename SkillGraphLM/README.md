@@ -1,4 +1,8 @@
-# SkillGraphLM Stage-2
+# SkillGraphLM
+
+*SkillGraphLM: Non-Regressive Skill Extraction and Graph-Augmented Learning-Path Intelligence.*
+
+SkillGraphLM is Stage 2 of the project; it was named `SkillLLM_v2` (Stage-2 directory `SkillLLM_v2_stage2`) until 2026-11-18. Stage 1 (`../SkillLLM_v2/`) keeps its name. The name was adopted with a caveat from the naming audit (exact name unused, but the stem "SkillGraph" is crowded and a trademark search is still open); see [`docs/NAMING.md`](docs/NAMING.md) for the meaning of the name, the old-to-new migration table and what intentionally did not change. SkillGraphLM builds on, and is unrelated to the name of, the prior work Skill-LLM (Herandi et al., 2024).
 
 This directory contains the primary, audited SkillGraphLM implementation. It is a provenance-aware research vertical slice for skill extraction and downstream career-intelligence data flow.
 
@@ -100,6 +104,33 @@ bash scripts/run_skillgraphlm_80epoch_2gpu_pipeline.sh
 ```
 
 That launcher runs GPU preflight, tests, smoke gates, training, evaluation, report generation, and failed-status-marker checks. It expects two visible GPUs and a compatible local PyTorch environment. Use a lease-aware or otherwise durable session for a long run.
+
+## Evaluation
+
+The research evaluation (layers L01-L12, pre-registered hypotheses H1-H7, central significance testing, human-evaluation packets and an evaluation card) is summarised in [`reports/skillgraphlm/evals/LEADERBOARD.md`](reports/skillgraphlm/evals/LEADERBOARD.md); the thesis chapter, the pre-registrations and the threats to validity are in [`docs/thesis/evaluation/`](docs/thesis/evaluation/). Negative results are reported as results.
+
+Honest headline (copied from the leaderboard; single training run per system, one SkillSpan test split, CIs reflect document sampling only):
+
+- **Not supported**: **H1** (the anchor beats a fairly trained JobBERT by only +0.037 exact-span F1, [0.017, 0.058], against a pre-registered bar of +0.10; the earlier BERT baseline at 0.059 was a straw man), **H2** (the safe wrapper preserves anchor spans (anchor-preservation rate 0.9987, exact-span F1 0.672 vs 0.670) but not better than the legacy post-processing artefacts, whose rate is identical, so its advantage is not demonstrated), **H7** (profile compaction misses the pre-registered bar: the 0.5-budget arm cuts only about 9% of tokens against a 50% target and loses job-ranking quality, and the shipped no-budget default cuts no tokens).
+- **Supported, with caveats**: **H3** (unseen-skill F1 0.587, 0.206 below seen skills), **H4** (selective prediction: precision at 80% coverage +0.059, but the ECE gain over a constant base rate is not evidence of calibration skill), **H5** (graph-augmented retrieval nDCG@10 +0.086 over hybrid, but the gain comes from the structured skill signal, not graph structure per se), **H6** (prerequisite violations -0.183, supported on v1 labels only; nDCG non-inferiority fails under alternative labels, and the best graph-free baseline is not significantly beaten).
+- Extraction anchor: exact-span F1 0.670 [0.647, 0.694], token F1 0.788 (974 test sentences with at least one gold span). Linking accuracy and human-evaluation metrics are `pending_human`; the 0.890 linking "coverage" is not accuracy.
+
+<!-- BEGIN AUTO:sge_results -->
+_Generated 2026-11-18T09:20:54+00:00 by `python -m skillgraphlm.evals.research.leaderboard --readme`; numbers are copied from `reports/skillgraphlm/evals/*/results.json`._
+
+| Hypothesis | Verdict (as emitted by the layer) | Effect [95% CI] |
+|---|---|---|
+| H8a (L13) | NOT YET REPORTED | no H8a_verdict record in L13_decision_fidelity/results.json yet |
+| H8b (L13) | NOT YET REPORTED | no H8b_verdict record in L13_decision_fidelity/results.json yet |
+| H8c (L13) | NOT YET REPORTED | no H8c_verdict record in L13_decision_fidelity/results.json yet |
+| H9 (L14) | NOT YET REPORTED | no H9_verdict record in L14_counterfactual_learning/results.json yet |
+| H10a (L15) | NOT YET REPORTED | no H10a_verdict record in L15_metamorphic/results.json yet |
+| H10b (L15) | NOT YET REPORTED | no H10b_verdict record in L15_metamorphic/results.json yet |
+| H11 (L16) | NOT YET REPORTED | no H11_verdict record in L16_contamination/results.json yet |
+| H12 (exploratory) [confidence_review] (L17) | NOT SUPPORTED | 0.3443 [0.3154, 0.3724] |
+
+Read these as what they are: L13 and L14 use a testbed in which profiles are derived from job-posting text and recommendations are scored by a simulation built from the same authored scenario data the recommender reads; L15 and L16 need GPU runs and show `pending_gpu` until those finish; L17 is exploratory and uses an oracle reviewer. Negative and inconclusive verdicts are reported as plainly as positive ones. Methods and limits: `docs/thesis/evaluation/chapter_evaluation.md` (SGE section) and `hypotheses_preregistration_sge.md`.
+<!-- END AUTO:sge_results -->
 
 ## Evidence boundary
 

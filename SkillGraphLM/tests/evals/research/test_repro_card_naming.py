@@ -83,3 +83,21 @@ def test_naming_finalize_and_report(tmp_path):
     assert f["terms"]["FooLM"]["screening_max_risk"] == "high"
     rep = na.render_report(tmp_path)
     assert "ADOPT WITH CAVEAT" in rep and "web_search" in rep and "c1" in rep
+
+
+def test_sge_layers_in_card_and_gpu_markers(tmp_path, monkeypatch):
+    assert rc.SGE_LAYER_IDS == ["L13_decision_fidelity", "L14_counterfactual_learning", "L15_metamorphic", "L16_contamination",
+                                "L17_review_budget"]
+    gpu = tmp_path / "artifacts/skillgraphlm/evals_gpu/contamination_base"
+    gpu.mkdir(parents=True)
+    (gpu / "DONE.json").write_text('{"job": "contamination_base", "status": "complete", "completed_utc": "t"}')
+    monkeypatch.setattr(rc, "REPO_ROOT", tmp_path)
+    jobs = rc.section_gpu_jobs()
+    assert jobs[0]["job"] == "contamination_base" and len(jobs[0]["sha256"]) == 64
+    layers = {l: None for l in rc.LAYER_IDS}
+    layers["L17_review_budget"] = {"meta": {"argv": ["a/src/skillgraphlm/evals/research/review_budget.py"]},
+                                   "records": [{"status": "measured", "provenance": [{"path": "x.jsonl", "sha256": "ab" * 32}]}]}
+    sge = {r["layer"]: r for r in rc.section_sge(layers)}
+    assert sge["L13_decision_fidelity"]["status"] == "missing"
+    assert sge["L17_review_budget"]["inputs"] == [{"path": "x.jsonl", "sha256": "ab" * 32}]
+    assert "review_budget" in sge["L17_review_budget"]["command"]

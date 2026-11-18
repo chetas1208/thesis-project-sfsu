@@ -35,7 +35,9 @@ BASE_MODEL_HUB_ID = "mistralai/Mistral-Small-3.1-24B-Instruct-2503"
 HF_CACHES = [Path.home() / ".cache" / "huggingface" / "hub"] + sorted(Path("/usr/data/models/skillllm-v2-stage2").glob("hf_cache_*/hub"))
 HF_RELEVANT = re.compile(r"mistral|gliner|jobbert|bert|minilm|mpnet|e5|bge|esco|roberta|deberta|skill|escoxlm", re.I)
 LAYER_IDS = ["L01_extraction", "L02_generalization", "L03_robustness", "L04_calibration", "L05_wrapper", "L06_linking",
-             "L07_compaction", "L08_graph_retrieval", "L09_course_rec", "L10_significance", "L11_human_eval", "L12_systems"]
+             "L07_compaction", "L08_graph_retrieval", "L09_course_rec", "L10_significance", "L11_human_eval", "L12_systems",
+             "L13_decision_fidelity", "L14_counterfactual_learning", "L15_metamorphic", "L16_contamination", "L17_review_budget"]
+SGE_LAYER_IDS = LAYER_IDS[12:]
 SMALL_MODEL_FILES = ("config.json", "params.json", "generation_config.json", "tokenizer_config.json", "tokenizer.json",
                      "tekken.json", "special_tokens_map.json", "chat_template.json", "model.safetensors.index.json",
                      "preprocessor_config.json", "processor_config.json", "SYSTEM_PROMPT.txt")
@@ -127,7 +129,7 @@ def section_hf_cache() -> List[Dict[str, Any]]:
             continue
         for repo in sorted(hub.glob("models--*")) + sorted(hub.glob("datasets--*")):
             rid = repo.name.split("--", 1)[1].replace("--", "/")
-            if not HF_RELEVANT.search(rid) and "skillgraphlm" not in str(hub):
+            if not HF_RELEVANT.search(rid) and "skillllm-v2-stage2" not in str(hub):
                 continue
             snaps = sorted(p.name for p in (repo / "snapshots").glob("*")) if (repo / "snapshots").exists() else []
             refs = {}
@@ -313,6 +315,52 @@ def section_outputs() -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------------------------------------- render
+def section_gpu_jobs() -> List[Dict[str, Any]]:
+    """Every GPU/CPU-heavy job marker under artifacts/skillgraphlm/evals_gpu/*/DONE.json with its sha256 (includes the SGE
+    L15/L16 jobs when they exist)."""
+    root = REPO_ROOT / "artifacts/skillgraphlm/evals_gpu"
+    rows = []
+    if not root.exists():
+        return rows
+    for f in sorted(root.glob("*/DONE.json")):
+        try:
+            d = json.loads(f.read_text())
+        except (OSError, json.JSONDecodeError):
+            d = {}
+        rows.append({"job": d.get("job") or f.parent.name, "path": rel(f), "sha256": sha256_file(f), "status": d.get("status", "?"),
+                     "completed_utc": d.get("completed_utc", ""), "smoke": d.get("smoke")})
+    return rows
+
+
+def section_sge(layers: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Per SGE layer (L13-L17): exact command, record counts, the inputs its records name as provenance (path + sha256), the
+    output files in its report directory (sha256) and the GPU DONE.json markers whose names mention the layer's topic."""
+    topic = {"L15_metamorphic": ("metamorphic",), "L16_contamination": ("contamination", "minkprob", "min_k")}
+    rows = []
+    for l in SGE_LAYER_IDS:
+        d = layers.get(l)
+        ldir = EVALS_ROOT / l
+        outs = [{"path": rel(f), "bytes": f.stat().st_size, "sha256": sha256_file(f)}
+                for f in sorted(q for q in ldir.glob("*") if q.is_file())] if ldir.exists() else []
+        if not d:
+            rows.append({"layer": l, "status": "missing", "command": "", "n_records": 0, "inputs": [], "outputs": outs, "gpu_done": []})
+            continue
+        recs = d.get("records", [])
+        inputs = {}
+        for r in recs:
+            for pv in r.get("provenance") or []:
+                if pv.get("path"):
+                    inputs[pv["path"]] = pv.get("sha256")
+        meta = d.get("meta", {})
+        gpu = [g for g in section_gpu_jobs() if any(t in g["path"].lower() for t in topic.get(l, ()))]
+        counts: Dict[str, int] = {}
+        for r in recs:
+            counts[r.get("status", "?")] = counts.get(r.get("status", "?"), 0) + 1
+        rows.append({"layer": l, "status": "present", "command": _module_command(meta.get("argv")), "n_records": len(recs), "counts": counts,
+                     "inputs": [{"path": k, "sha256": v} for k, v in sorted(inputs.items())], "outputs": outs, "gpu_done": gpu})
+    return rows
+
+
 def render(card: Dict[str, Any]) -> str:
     g = card["git"]
     L = ["# Evaluation card — SkillGraphLM research evaluation (proposed name: SkillGraphLM)", "",
@@ -381,6 +429,19 @@ def render(card: Dict[str, Any]) -> str:
           md_table(card["commands"], ["layer", "command", "utc", "git", "status"]), "",
           "Heavy jobs run through `/home/923873155/server-guardrails/bin/guardrails run cpu|--ram 16 gpu0|gpu1 -- <cmd>`; "
           "GPU jobs (anchor re-inference, fair BERT-family baselines, robustness) are listed with their logs in `Progress.md`.", ""]
+    L += ["### 10b. SGE layers L13-L17: inputs, outputs, commands, GPU markers", ""]
+    for row in card.get("sge", []):
+        L.append(f"- **{row['layer']}** ({row['status']}; records {row.get('counts', {})}) command: `{row['command'] or 'n/a'}`")
+        if row["inputs"]:
+            L.append("  - inputs: " + "; ".join(f"`{i['path']}`={(i['sha256'] or 'missing')[:12]}" for i in row["inputs"][:12])
+                     + (f" (+{len(row['inputs']) - 12} more in eval_card.json)" if len(row["inputs"]) > 12 else ""))
+        if row["outputs"]:
+            L.append("  - outputs: " + "; ".join(f"`{o['path'].rsplit('/', 1)[-1]}`={o['sha256'][:12]}" for o in row["outputs"][:10]))
+        if row["gpu_done"]:
+            L.append("  - GPU DONE.json: " + "; ".join(f"`{g['path']}`={g['sha256'][:12]} ({g['status']}, {g['completed_utc']})" for g in row["gpu_done"]))
+    L += ["", "GPU/heavy job markers (DONE.json) and their hashes:", "",
+          md_table([{"job": g["job"], "status": g["status"], "completed_utc": g["completed_utc"], "sha256": g["sha256"][:16]}
+                    for g in card.get("gpu_jobs", [])], ["job", "status", "completed_utc", "sha256"]), ""]
     o = card["intermediate_outputs"]
     L += ["## 11. Intermediate outputs", "", f"{o['n_files']} files under `reports/skillgraphlm/evals/`, `inputs/evals/research/` and "
           f"`artifacts/skillgraphlm/evals_gpu/`, each with sha256 in `eval_card.json` (`intermediate_outputs.files`). "
@@ -409,7 +470,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             "predictions": section_predictions(), "taxonomy_graph_index": section_taxonomy_graph_index(),
             "prompts": section_prompts(out), "seeds": section_seeds(layers),
             "environment": section_env(out, freeze=not (a.no_freeze or a.smoke)), "hardware": section_hardware(),
-            "commands": section_commands(layers), "intermediate_outputs": section_outputs()}
+            "commands": section_commands(layers), "intermediate_outputs": section_outputs(),
+            "gpu_jobs": section_gpu_jobs(), "sge": section_sge(layers)}
     (out / "eval_card.json").write_text(json.dumps(card, indent=2, default=str) + "\n")
     (out / "EVAL_CARD.md").write_text(render(card) + "\n")
     print(f"eval card: {rel(out / 'EVAL_CARD.md')}; predictions {len(card['predictions'])}, adapters {len(card['models']['adapters'])}, "

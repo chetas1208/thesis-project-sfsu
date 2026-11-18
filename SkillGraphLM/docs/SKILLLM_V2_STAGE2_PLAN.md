@@ -2,7 +2,7 @@
 
 ## Objective
 
-Convert SkillGraphLM from a multi-model benchmarking repo into a thesis-facing Context-Aware Graph-Augmented Skill Intelligence System.
+Convert Stage-1 SkillLLM_v2 (now SkillGraphLM) from a multi-model benchmarking repo into a thesis-facing Context-Aware Graph-Augmented Skill Intelligence System.
 
 ## Active Loop
 

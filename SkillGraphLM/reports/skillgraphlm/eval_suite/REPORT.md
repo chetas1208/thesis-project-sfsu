@@ -6,13 +6,13 @@
 
 | key | value |
 |---|---|
-| git_commit | a5acd1c72840cbdda76c7972089448db65d3b492 |
+| git_commit | ad63ff02df63b295f759ee72d95c7f557d0605c1 |
 | git_dirty | True |
 | seed | 42 |
 | smoke | False |
-| started_utc | 2026-11-18T08:43:25+00:00 |
-| finished_utc | 2026-11-18T08:50:15+00:00 |
-| duration_seconds | 409.5 |
+| started_utc | 2026-11-18T09:22:13+00:00 |
+| finished_utc | 2026-11-18T09:28:55+00:00 |
+| duration_seconds | 402.2 |
 | python | 3.13.12 |
 | platform | Linux-6.8.0-147-generic-x86_64-with-glibc2.39 |
 | n_boot | 2000 |
@@ -29,16 +29,16 @@
 
 | module | status | evals | ok | skipped | failed | controls (pass/fail/other) | seconds | note |
 |---|---|---|---|---|---|---|---|---|
-| extraction | ok | 107 | 107 | 0 | 0 | 2/0/0 | 13.8 |  |
-| verifier | ok | 173 | 165 | 8 | 0 | 0/0/0 | 50.4 |  |
-| calibration | ok | 113 | 109 | 4 | 0 | 12/0/0 | 108.5 |  |
-| linking | ok | 50 | 46 | 4 | 0 | 1/0/0 | 154.4 |  |
-| context | ok | 38 | 35 | 3 | 0 | 2/0/0 | 12.2 |  |
-| graph | ok | 42 | 40 | 2 | 0 | 1/0/0 | 2.5 |  |
-| match | ok | 42 | 42 | 0 | 0 | 7/0/0 | 24.9 |  |
-| gap | ok | 55 | 55 | 0 | 0 | 6/0/0 | 12.1 |  |
-| explanation | ok | 44 | 42 | 2 | 0 | 2/0/0 | 12.6 |  |
-| e2e | ok | 47 | 47 | 0 | 0 | 4/0/0 | 17.9 |  |
+| extraction | ok | 107 | 107 | 0 | 0 | 2/0/0 | 12.9 |  |
+| verifier | ok | 173 | 165 | 8 | 0 | 0/0/0 | 49.2 |  |
+| calibration | ok | 113 | 109 | 4 | 0 | 12/0/0 | 116.0 |  |
+| linking | ok | 50 | 46 | 4 | 0 | 1/0/0 | 147.4 |  |
+| context | ok | 38 | 35 | 3 | 0 | 2/0/0 | 10.4 |  |
+| graph | ok | 42 | 40 | 2 | 0 | 1/0/0 | 2.2 |  |
+| match | ok | 42 | 42 | 0 | 0 | 7/0/0 | 22.9 |  |
+| gap | ok | 55 | 55 | 0 | 0 | 6/0/0 | 11.9 |  |
+| explanation | ok | 44 | 42 | 2 | 0 | 2/0/0 | 12.1 |  |
+| e2e | ok | 47 | 47 | 0 | 0 | 4/0/0 | 17.0 |  |
 
 ## Coverage vs the pipeline stages
 
@@ -819,13 +819,13 @@ Value is the point estimate; `[lo, hi]` is a 95% percentile-bootstrap interval o
 | e2e | e2e.schema_valid.pipeline.vector_path | valid_output_share | 1.0000 [1.0000, 1.0000] | 12 | synthetic-e2e-v1(cases=12) | ok | synthetic authored cases (12 in a full run, 5 in smoke) -- tiny n, wide CIs; not real resumes/posti... |
 | e2e | e2e.schema_valid.pipeline.demo_path | valid_output_share | 1.0000 [1.0000, 1.0000] | 12 | synthetic-e2e-v1(cases=12) | ok | synthetic authored cases (12 in a full run, 5 in smoke) -- tiny n, wide CIs; not real resumes/posti... |
 | e2e | e2e.schema_valid.oracle.vector_path | valid_output_share | 1.0000 [1.0000, 1.0000] | 12 | synthetic-e2e-v1(cases=12) | ok | synthetic authored cases (12 in a full run, 5 in smoke) -- tiny n, wide CIs; not real resumes/posti... |
-| e2e | e2e.latency.extract_profile | mean_latency_ms | 27.5405 [24.8527, 31.8506] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
-| e2e | e2e.latency.extract_job | mean_latency_ms | 26.9135 [26.1722, 27.6584] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
-| e2e | e2e.latency.match | mean_latency_ms | 0.1596 [0.1412, 0.1784] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
-| e2e | e2e.latency.gap_detect | mean_latency_ms | 0.1183 [0.0964, 0.1410] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
-| e2e | e2e.latency.gap_vector | mean_latency_ms | 0.1674 [0.1315, 0.2019] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
-| e2e | e2e.latency.recommend | mean_latency_ms | 0.5692 [0.4973, 0.6488] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
-| e2e | e2e.latency.total_per_case | mean_latency_ms | 55.4685 [52.3328, 60.2136] | 12 | synthetic-e2e-v1(cases=12) | ok | sum of stage means per case, full-pipeline mode |
+| e2e | e2e.latency.extract_profile | mean_latency_ms | 26.8394 [24.1608, 31.0474] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
+| e2e | e2e.latency.extract_job | mean_latency_ms | 26.3146 [25.5185, 27.1151] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
+| e2e | e2e.latency.match | mean_latency_ms | 0.1508 [0.1323, 0.1698] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
+| e2e | e2e.latency.gap_detect | mean_latency_ms | 0.1151 [0.0937, 0.1378] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
+| e2e | e2e.latency.gap_vector | mean_latency_ms | 0.1592 [0.1271, 0.1904] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
+| e2e | e2e.latency.recommend | mean_latency_ms | 0.5400 [0.4591, 0.6203] | 12 | synthetic-e2e-v1(cases=12) | ok | CPU wall-clock on whatever machine ran the suite; first call includes warm-up; stub extractors, not... |
+| e2e | e2e.latency.total_per_case | mean_latency_ms | 54.1193 [50.9735, 58.9213] | 12 | synthetic-e2e-v1(cases=12) | ok | sum of stage means per case, full-pipeline mode |
 | e2e | e2e.determinism.in_process | identical_output_share | 1.0000 [1.0000, 1.0000] | 12 | synthetic-e2e-v1(cases=12) | ok | two runs in one process |
 | e2e | e2e.determinism.across_hash_seeds | identical_digest_across_PYTHONHASHSEED | 1.0000 | 2 | synthetic-e2e-v1(cases=12) | ok | two fresh interpreter processes with different PYTHONHASHSEED values; catches set-iteration-order n... |
 | e2e | e2e.degradation.graceful_share | graceful_share_of_expected_scenarios | 1.0000 [1.0000, 1.0000] | 11 | synthetic-degradation-scenarios | ok | graceful = returns schema-valid output without raising; scenarios marked informational are input-co... |
@@ -834,7 +834,7 @@ Value is the point estimate; `[lo, hi]` is a 95% percentile-bootstrap interval o
 | e2e | e2e.inference.strict_json_share | to_dict_strict_json_share | 1.0000 [1.0000, 1.0000] | 12 | synthetic-e2e-v1(cases=12) | ok | synthetic authored cases (12 in a full run, 5 in smoke) -- tiny n, wide CIs; not real resumes/posti... |
 | e2e | e2e.inference.profile_skill_recall | recall | 0.5194 [0.3667, 0.6792] | 12 | synthetic-e2e-v1(cases=12) | ok | synthetic authored cases (12 in a full run, 5 in smoke) -- tiny n, wide CIs; not real resumes/posti... |
 | e2e | e2e.inference.determinism_same_skills_twice | identical_share | 1.0000 [1.0000, 1.0000] | 12 | synthetic-e2e-v1(cases=12) | ok | synthetic authored cases (12 in a full run, 5 in smoke) -- tiny n, wide CIs; not real resumes/posti... |
-| e2e | e2e.inference.latency_after_warmup | mean_latency_ms | 23.0824 [21.3205, 24.7633] | 11 | synthetic-e2e-v1(cases=12) | ok | first call (lazy loading) excluded and reported in details |
+| e2e | e2e.inference.latency_after_warmup | mean_latency_ms | 21.4911 [20.0591, 22.9686] | 11 | synthetic-e2e-v1(cases=12) | ok | first call (lazy loading) excluded and reported in details |
 | e2e | e2e.control.oracle_wiring_reproduces_truth_gaps | exact_match_share | 1.0000 | 12 | synthetic-e2e-v1(cases=12) | ok |  |
 | e2e | e2e.control.schema_validator_rejects_corruption | rejected_share | 1.0000 | 7 | synthetic-e2e-v1(cases=12) | ok |  |
 | e2e | e2e.control.traceability_checker_flags_tampering | flagged_share | 1.0000 | 4 | synthetic-e2e-v1(cases=12) | ok |  |

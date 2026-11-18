@@ -198,14 +198,14 @@
  },
  {
   "date_utc": "2026-11-17T21:00:00+00:00",
-  "term": "SkillGraphLM",
+  "term": "SkillLLM",
   "source": "web_search",
-  "query": "\"SkillGraphLM\"",
+  "query": "\"SkillLLM\"",
   "status": "ok",
   "hit_count": 10,
   "screening_risk": "high",
   "final_risk": "high",
-  "rationale": "The unhyphenated string resolves to Skill-LLM (Herandi et al., 2024, same task); the internal name 'SkillGraphLM' is therefore not usable as a research name.",
+  "rationale": "The unhyphenated string resolves to Skill-LLM (Herandi et al., 2024, same task); the internal name 'SkillLLM' is therefore not usable as a research name.",
   "relevant_hits": [
    {
     "title": "Skill-LLM: Repurposing General-Purpose LLMs for Skill Extraction",
@@ -420,12 +420,12 @@
   "recorded_by": "B5",
   "term": "Skill-LLM",
   "source": "web_search",
-  "query": "\"Skill-LLM\" OR \"SkillGraphLM\" OR \"SkillGPT\" skill extraction job postings large language model",
+  "query": "\"Skill-LLM\" OR \"SkillLLM\" OR \"SkillGPT\" skill extraction job postings large language model",
   "status": "ok",
   "hit_count": 10,
   "screening_risk": "high",
   "final_risk": "high",
-  "rationale": "Skill-LLM (Herandi et al., arXiv 2410.12052, Oct 2024; fine-tuned LLM for skill extraction evaluated on SkillSpan, code github.com/herandy/Skill-LLM) is the same task and dataset as this thesis. No separate \"SkillGraphLM\" or \"SkillGPT\" project surfaced in this query (SkillGPT, arXiv 2304.11060, is found by the arXiv/GitHub API checks).",
+  "rationale": "Skill-LLM (Herandi et al., arXiv 2410.12052, Oct 2024; fine-tuned LLM for skill extraction evaluated on SkillSpan, code github.com/herandy/Skill-LLM) is the same task and dataset as this thesis. No separate \"SkillLLM\" or \"SkillGPT\" project surfaced in this query (SkillGPT, arXiv 2304.11060, is found by the arXiv/GitHub API checks).",
   "relevant_hits": [
    {
     "title": "Skill-LLM: Repurposing General-Purpose LLMs for Skill Extraction",

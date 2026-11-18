@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "label": "HARD_SKILL",
+   "metric": "error_capture",
+   "budget_pct": 10,
+   "value": 0.21293800539083557,
+   "ci_low": 0.18469627278994033,
+   "ci_high": 0.24458308365791137,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "HARD_SKILL",
+   "metric": "error_capture",
+   "budget_pct": 20,
+   "value": 0.40161725067385445,
+   "ci_low": 0.36043291651190623,
+   "ci_high": 0.44623655913978494,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "HARD_SKILL",
+   "metric": "error_capture",
+   "budget_pct": 30,
+   "value": 0.49865229110512127,
+   "ci_low": 0.4511267979731938,
+   "ci_high": 0.5476942675159235,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "HARD_SKILL",
+   "metric": "error_capture",
+   "budget_pct": 50,
+   "value": 0.6846361185983828,
+   "ci_low": 0.6455305467521374,
+   "ci_high": 0.7310938145750102,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "HARD_SKILL",
+   "metric": "f1_after_review",
+   "budget_pct": 10,
+   "value": 0.7534013605442177,
+   "ci_low": 0.722366734598954,
+   "ci_high": 0.782608695652174,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "HARD_SKILL",
+   "metric": "f1_after_review",
+   "budget_pct": 20,
+   "value": 0.7765118317265557,
+   "ci_low": 0.7469983303044071,
+   "ci_high": 0.8040781447092533,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "HARD_SKILL",
+   "metric": "f1_after_review",
+   "budget_pct": 30,
+   "value": 0.7889581478183437,
+   "ci_low": 0.7603513150987347,
+   "ci_high": 0.8152376260232688,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "HARD_SKILL",
+   "metric": "f1_after_review",
+   "budget_pct": 50,
+   "value": 0.8139641708773542,
+   "ci_low": 0.7873168434163271,
+   "ci_high": 0.8391364609277044,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "HARD_SKILL",
+   "metric": "gain_per_100",
+   "budget_pct": 10,
+   "value": 0.01943112687410408,
+   "ci_low": 0.016322928519302143,
+   "ci_high": 0.022826586358477115,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "HARD_SKILL",
+   "metric": "gain_per_100",
+   "budget_pct": 20,
+   "value": 0.018886385334805213,
+   "ci_low": 0.015898540117468083,
+   "ci_high": 0.022108931856162722,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "HARD_SKILL",
+   "metric": "gain_per_100",
+   "budget_pct": 30,
+   "value": 0.01588359977129555,
+   "ci_low": 0.013403707321326782,
+   "ci_high": 0.01872111269124674,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "HARD_SKILL",
+   "metric": "gain_per_100",
+   "budget_pct": 50,
+   "value": 0.013520831509460672,
+   "ci_low": 0.011589768320135264,
+   "ci_high": 0.015829410787331605,
+   "n_spans": 1257,
+   "error_rate": 0.2951471758154336
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "error_capture",
+   "budget_pct": 10,
+   "value": 0.15363128491620112,
+   "ci_low": 0.12807881773399016,
+   "ci_high": 0.18230563002680966,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "error_capture",
+   "budget_pct": 20,
+   "value": 0.2877094972067039,
+   "ci_low": 0.2521246458923513,
+   "ci_high": 0.32142857142857145,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "error_capture",
+   "budget_pct": 30,
+   "value": 0.3994413407821229,
+   "ci_low": 0.3564954682779456,
+   "ci_high": 0.4390276164666408,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "error_capture",
+   "budget_pct": 50,
+   "value": 0.611731843575419,
+   "ci_low": 0.5681801712779975,
+   "ci_high": 0.6491727581810454,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "f1_after_review",
+   "budget_pct": 10,
+   "value": 0.6204849084611579,
+   "ci_low": 0.5880494311356088,
+   "ci_high": 0.6521142813251766,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "f1_after_review",
+   "budget_pct": 20,
+   "value": 0.6355803345159655,
+   "ci_low": 0.6029631563918363,
+   "ci_high": 0.6666666666666666,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "f1_after_review",
+   "budget_pct": 30,
+   "value": 0.6487325400931195,
+   "ci_low": 0.6162411878339842,
+   "ci_high": 0.6794673298920695,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "f1_after_review",
+   "budget_pct": 50,
+   "value": 0.6752827140549273,
+   "ci_low": 0.6426983391268499,
+   "ci_high": 0.7055017895343096,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "gain_per_100",
+   "budget_pct": 10,
+   "value": 0.016604712814738857,
+   "ci_low": 0.013600316618882141,
+   "ci_high": 0.020047534826629156,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "gain_per_100",
+   "budget_pct": 20,
+   "value": 0.01600715316822289,
+   "ci_low": 0.013675502039415468,
+   "ci_high": 0.01836072383847495,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "gain_per_100",
+   "budget_pct": 30,
+   "value": 0.015096722067078756,
+   "ci_low": 0.013003655438242277,
+   "ci_high": 0.017278282177005028,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  },
+  {
+   "label": "SOFT_SKILL",
+   "metric": "gain_per_100",
+   "budget_pct": 50,
+   "value": 0.014449588495002217,
+   "ci_low": 0.012852931229013483,
+   "ci_high": 0.016109922330426657,
+   "n_spans": 985,
+   "error_rate": 0.3634517766497462
+  }
+ ],
+ "composition": {
+  "soft_share_of_reviewed_20": 0.5523385300668151,
+  "soft_share_of_all_spans": 0.43933987511150757,
+  "soft_error_rate": 0.3634517766497462,
+  "hard_error_rate": 0.2951471758154336
+ },
+ "wrapper_by_source": [
+  {
+   "source": "mistral",
+   "n_spans": 2112,
+   "n_errors": 710,
+   "error_rate": 0.33617424242424243,
+   "share_of_errors": 0.9833795013850416
+  },
+  {
+   "source": "dictionary+mistral",
+   "n_spans": 106,
+   "n_errors": 2,
+   "error_rate": 0.018867924528301886,
+   "share_of_errors": 0.002770083102493075
+  },
+  {
+   "source": "dictionary+gliner+mistral",
+   "n_spans": 10,
+   "n_errors": 5,
+   "error_rate": 0.5,
+   "share_of_errors": 0.006925207756232687
+  },
+  {
+   "source": "dictionary+gliner",
+   "n_spans": 5,
+   "n_errors": 5,
+   "error_rate": 1.0,
+   "share_of_errors": 0.006925207756232687
+  }
+ ]
+}

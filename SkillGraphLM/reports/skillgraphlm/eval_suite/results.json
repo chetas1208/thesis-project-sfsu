@@ -1,18 +1,18 @@
 {
  "meta": {
-  "git_commit": "a5acd1c72840cbdda76c7972089448db65d3b492",
+  "git_commit": "ad63ff02df63b295f759ee72d95c7f557d0605c1",
   "git_dirty": true,
   "seed": 42,
   "smoke": false,
   "n_boot": 2000,
-  "started_utc": "2026-11-18T08:43:25+00:00",
-  "finished_utc": "2026-11-18T08:50:15+00:00",
-  "duration_seconds": 409.5,
+  "started_utc": "2026-11-18T09:22:13+00:00",
+  "finished_utc": "2026-11-18T09:28:55+00:00",
+  "duration_seconds": 402.2,
   "python": "3.13.12",
   "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
   "modules_requested": "all",
   "git": {
-   "commit": "a5acd1c72840cbdda76c7972089448db65d3b492"
+   "commit": "ad63ff02df63b295f759ee72d95c7f557d0605c1"
   }
  },
  "modules": [
@@ -21,7 +21,7 @@
    "module_path": "skillgraphlm.evals.extraction_evals",
    "status": "ok",
    "reason": "",
-   "seconds": 13.79,
+   "seconds": 12.94,
    "n_results": 107,
    "traceback": ""
   },
@@ -30,7 +30,7 @@
    "module_path": "skillgraphlm.evals.verifier_evals",
    "status": "ok",
    "reason": "",
-   "seconds": 50.4,
+   "seconds": 49.22,
    "n_results": 173,
    "traceback": ""
   },
@@ -39,7 +39,7 @@
    "module_path": "skillgraphlm.evals.calibration_evals",
    "status": "ok",
    "reason": "",
-   "seconds": 108.5,
+   "seconds": 116.03,
    "n_results": 113,
    "traceback": ""
   },
@@ -48,7 +48,7 @@
    "module_path": "skillgraphlm.evals.linking_evals",
    "status": "ok",
    "reason": "",
-   "seconds": 154.44,
+   "seconds": 147.39,
    "n_results": 50,
    "traceback": ""
   },
@@ -57,7 +57,7 @@
    "module_path": "skillgraphlm.evals.context_evals",
    "status": "ok",
    "reason": "",
-   "seconds": 12.23,
+   "seconds": 10.44,
    "n_results": 38,
    "traceback": ""
   },
@@ -66,7 +66,7 @@
    "module_path": "skillgraphlm.evals.graph_evals",
    "status": "ok",
    "reason": "",
-   "seconds": 2.48,
+   "seconds": 2.17,
    "n_results": 42,
    "traceback": ""
   },
@@ -75,7 +75,7 @@
    "module_path": "skillgraphlm.evals.match_evals",
    "status": "ok",
    "reason": "",
-   "seconds": 24.92,
+   "seconds": 22.91,
    "n_results": 42,
    "traceback": ""
   },
@@ -84,7 +84,7 @@
    "module_path": "skillgraphlm.evals.gap_evals",
    "status": "ok",
    "reason": "",
-   "seconds": 12.05,
+   "seconds": 11.9,
    "n_results": 55,
    "traceback": ""
   },
@@ -93,7 +93,7 @@
    "module_path": "skillgraphlm.evals.explanation_evals",
    "status": "ok",
    "reason": "",
-   "seconds": 12.58,
+   "seconds": 12.05,
    "n_results": 44,
    "traceback": ""
   },
@@ -102,7 +102,7 @@
    "module_path": "skillgraphlm.evals.e2e_evals",
    "status": "ok",
    "reason": "",
-   "seconds": 17.95,
+   "seconds": 17.02,
    "n_results": 47,
    "traceback": ""
   }
@@ -27189,18 +27189,18 @@
    "eval_name": "e2e.latency.extract_profile",
    "module": "e2e",
    "metric": "mean_latency_ms",
-   "value": 27.540508890524507,
+   "value": 26.839427766390145,
    "n": 12,
    "dataset": "synthetic-e2e-v1(cases=12)",
    "ci": [
-    24.852706158223253,
-    31.85063786804676
+    24.160796427167952,
+    31.047362135723233
    ],
    "details": {
     "direction": "lower",
-    "median_ms": 26.259916368871927,
-    "p95_ms": 48.79926424473524,
-    "pipeline_init_ms": 2291.264954023063,
+    "median_ms": 25.292694568634033,
+    "p95_ms": 47.48726589605212,
+    "pipeline_init_ms": 2230.2650501951575,
     "hardware_dependent": true
    },
    "caveats": [
@@ -27215,18 +27215,18 @@
    "eval_name": "e2e.latency.extract_job",
    "module": "e2e",
    "metric": "mean_latency_ms",
-   "value": 26.913508966875572,
+   "value": 26.31459680075447,
    "n": 12,
    "dataset": "synthetic-e2e-v1(cases=12)",
    "ci": [
-    26.172184152528644,
-    27.658437262289226
+    25.518548403245706,
+    27.115066807406645
    ],
    "details": {
     "direction": "lower",
-    "median_ms": 27.22298027947545,
-    "p95_ms": 28.66294700652361,
-    "pipeline_init_ms": 2291.264954023063,
+    "median_ms": 26.565495878458023,
+    "p95_ms": 28.692754916846752,
+    "pipeline_init_ms": 2230.2650501951575,
     "hardware_dependent": true
    },
    "caveats": [
@@ -27241,18 +27241,18 @@
    "eval_name": "e2e.latency.match",
    "module": "e2e",
    "metric": "mean_latency_ms",
-   "value": 0.1595796396334966,
+   "value": 0.15084949942926565,
    "n": 12,
    "dataset": "synthetic-e2e-v1(cases=12)",
    "ci": [
-    0.141239531027774,
-    0.17844579027344784
+    0.13225401441256204,
+    0.16977486666291952
    ],
    "details": {
     "direction": "lower",
-    "median_ms": 0.15626801177859306,
-    "p95_ms": 0.2185502089560032,
-    "pipeline_init_ms": 2291.264954023063,
+    "median_ms": 0.15042582526803017,
+    "p95_ms": 0.2126181498169899,
+    "pipeline_init_ms": 2230.2650501951575,
     "hardware_dependent": true
    },
    "caveats": [
@@ -27267,18 +27267,18 @@
    "eval_name": "e2e.latency.gap_detect",
    "module": "e2e",
    "metric": "mean_latency_ms",
-   "value": 0.11826104794939359,
+   "value": 0.11511748501410086,
    "n": 12,
    "dataset": "synthetic-e2e-v1(cases=12)",
    "ci": [
-    0.09635610816379388,
-    0.14100425566236177
+    0.09366315013418595,
+    0.13775378465652466
    ],
    "details": {
     "direction": "lower",
-    "median_ms": 0.10715937241911888,
-    "p95_ms": 0.19055232405662537,
-    "pipeline_init_ms": 2291.264954023063,
+    "median_ms": 0.10751001536846161,
+    "p95_ms": 0.18731877207756042,
+    "pipeline_init_ms": 2230.2650501951575,
     "hardware_dependent": true
    },
    "caveats": [
@@ -27293,18 +27293,18 @@
    "eval_name": "e2e.latency.gap_vector",
    "module": "e2e",
    "metric": "mean_latency_ms",
-   "value": 0.1673970449094971,
+   "value": 0.15922414604574442,
    "n": 12,
    "dataset": "synthetic-e2e-v1(cases=12)",
    "ci": [
-    0.13150930559883514,
-    0.20190634919951359
+    0.12709157696614662,
+    0.19038200844079256
    ],
    "details": {
     "direction": "lower",
-    "median_ms": 0.15707267448306084,
-    "p95_ms": 0.260709784924984,
-    "pipeline_init_ms": 2291.264954023063,
+    "median_ms": 0.14781299978494644,
+    "p95_ms": 0.24585099890828133,
+    "pipeline_init_ms": 2230.2650501951575,
     "hardware_dependent": true
    },
    "caveats": [
@@ -27319,18 +27319,18 @@
    "eval_name": "e2e.latency.recommend",
    "module": "e2e",
    "metric": "mean_latency_ms",
-   "value": 0.5692392587661743,
+   "value": 0.5400350783020258,
    "n": 12,
    "dataset": "synthetic-e2e-v1(cases=12)",
    "ci": [
-    0.49725547432899475,
-    0.6487697052458922
+    0.4590528551489115,
+    0.6203447313358387
    ],
    "details": {
     "direction": "lower",
-    "median_ms": 0.5896189250051975,
-    "p95_ms": 0.8289390243589878,
-    "pipeline_init_ms": 2291.264954023063,
+    "median_ms": 0.5847178399562836,
+    "p95_ms": 0.7596481591463089,
+    "pipeline_init_ms": 2230.2650501951575,
     "hardware_dependent": true
    },
    "caveats": [
@@ -27345,12 +27345,12 @@
    "eval_name": "e2e.latency.total_per_case",
    "module": "e2e",
    "metric": "mean_latency_ms",
-   "value": 55.46849484865864,
+   "value": 54.11925077593575,
    "n": 12,
    "dataset": "synthetic-e2e-v1(cases=12)",
    "ci": [
-    52.33277834486216,
-    60.21359011841317
+    50.97345697383086,
+    58.921346169275544
    ],
    "details": {
     "direction": "lower",
@@ -27425,63 +27425,63 @@
       "expect_graceful": true,
       "graceful": true,
       "error": "",
-      "seconds": 0.05
+      "seconds": 0.043
      },
      {
       "name": "gliner_extractor_raises",
       "expect_graceful": true,
       "graceful": true,
       "error": "",
-      "seconds": 0.047
+      "seconds": 0.045
      },
      {
       "name": "dictionary_extractor_raises",
       "expect_graceful": true,
       "graceful": true,
       "error": "",
-      "seconds": 0.043
+      "seconds": 0.041
      },
      {
       "name": "empty_course_catalog",
       "expect_graceful": true,
       "graceful": true,
       "error": "",
-      "seconds": 0.046
+      "seconds": 0.044
      },
      {
       "name": "empty_profile_text",
       "expect_graceful": true,
       "graceful": true,
       "error": "",
-      "seconds": 0.044
+      "seconds": 0.042
      },
      {
       "name": "job_text_without_skills",
       "expect_graceful": true,
       "graceful": true,
       "error": "",
-      "seconds": 0.046
+      "seconds": 0.044
      },
      {
       "name": "unicode_and_emoji_text",
       "expect_graceful": true,
       "graceful": true,
       "error": "",
-      "seconds": 0.045
+      "seconds": 0.043
      },
      {
       "name": "catalog_row_missing_fields",
       "expect_graceful": true,
       "graceful": true,
       "error": "",
-      "seconds": 0.046
+      "seconds": 0.045
      },
      {
       "name": "very_long_text_20k_chars",
       "expect_graceful": true,
       "graceful": true,
       "error": "",
-      "seconds": 2.781
+      "seconds": 2.728
      },
      {
       "name": "user_profile_without_skills_key",
@@ -27675,17 +27675,17 @@
    "eval_name": "e2e.inference.latency_after_warmup",
    "module": "e2e",
    "metric": "mean_latency_ms",
-   "value": 23.082393179224297,
+   "value": 21.491089581765912,
    "n": 11,
    "dataset": "synthetic-e2e-v1(cases=12)",
    "ci": [
-    21.32046434350989,
-    24.763300803235985
+    20.059071989222005,
+    22.968640720302407
    ],
    "details": {
     "direction": "lower",
     "hardware_dependent": true,
-    "first_call_ms": 1089.3920422531664
+    "first_call_ms": 797.6629142649472
    },
    "caveats": [
     "first call (lazy loading) excluded and reported in details"

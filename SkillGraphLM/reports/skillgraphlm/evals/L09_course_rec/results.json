@@ -1,15 +1,15 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "utc": "2026-11-18T07:14:29+00:00",
+    "utc": "2026-11-18T23:53:51+00:00",
     "git": {
-      "commit": "54aab906d548d871ad855bdbb09b7eea18ddf0d5",
-      "branch": "main",
+      "commit": "ad63ff02df63b295f759ee72d95c7f557d0605c1",
+      "branch": "rename/skillgraphlm",
       "dirty": true
     },
     "seed": 42,
     "argv": [
-      "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/course_rec.py",
+      "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/course_rec.py",
       "--seed",
       "42",
       "--n-boot",
@@ -18,7 +18,7 @@
     "python": "3.13.12",
     "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
     "host": "srva",
-    "pid": 2473858,
+    "pid": 3696994,
     "layer": "L09_course_rec",
     "smoke": false,
     "n_boot": 2000,
@@ -6641,8 +6641,8 @@
         },
         {
           "path": "reports/skillgraphlm/course_recommendation_benchmark_v2.json",
-          "sha256": "38645fb7cd2382835e1d43f02e8b372b0a67bb4f97f9d84234726d2504ef5d04",
-          "bytes": 260448
+          "sha256": "7aadbac2bff32229346df9e3e6ee16859a445de70699763a16020b9605429f15",
+          "bytes": 260456
         }
       ],
       "caveats": [
@@ -12659,8 +12659,8 @@
       "provenance": [
         {
           "path": "src/skillgraphlm/eval/build_relevance_labels.py",
-          "sha256": "53804e54a577f33fa3a0a38444d25b2eb4d578250f0e33bae08f236521fbd857",
-          "bytes": 13041
+          "sha256": "d5f3488b407107d569d0a46fbc7435c74508e6a25a19f30a265c1cf6526b04ec",
+          "bytes": 13046
         }
       ],
       "caveats": [],

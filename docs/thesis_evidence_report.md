@@ -2,7 +2,7 @@
 
 This file is **not** part of the CSC 898 thesis PDF. It maps major claims to repository evidence for verification.
 
-Repository snapshot: `SkillGraphLM` commit `0627abf5170ccbe5fe01e5ab1238dc5ac340b880` (branch `skill-llm-v2`); Stage-2 audited from `SkillGraphLM/` file artifacts (no git commits at run manifest time).
+Repository snapshot: Stage 1 `SkillLLM_v2` commit `0627abf5170ccbe5fe01e5ab1238dc5ac340b880` (branch `skill-llm-v2`); Stage 2 (now `SkillGraphLM/`, audited as `SkillLLM_v2_stage2/` before the 2026-11-18 rename) audited from file artifacts (no git commits at run manifest time).
 
 | Research claim | Repository evidence | File / path | Confidence |
 |---|---|---|---|

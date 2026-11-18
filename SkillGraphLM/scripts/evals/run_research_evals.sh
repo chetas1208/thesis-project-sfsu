@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the layered research evaluation (L01-L12) in dependency order, then the leaderboard and the evaluation card.
+# Run the layered research evaluation (L01-L12 original, L13-L17 SGE) in dependency order, then the leaderboard and the evaluation card.
 #
 #   scripts/evals/run_research_evals.sh                  # full CPU run (GPU outputs are consumed if their DONE.json exists)
 #   scripts/evals/run_research_evals.sh --smoke          # tiny subsets -> <layer>/smoke/, never quoted as results
@@ -30,9 +30,21 @@ PLAN=(
   "L08:graph_retrieval"
   "L09:course_rec"
   "L12:systems"
+  "L13:decision_fidelity"
+  "L14:counterfactual_learning"
+  "L15:metamorphic"
+  "L16:contamination"
+  "L17:review_budget"
   "L11:human_eval_samples"
   "L10:significance"
 )
+
+# SGE GPU layers: GPU outputs are produced by the owner's scripts (not here). If the job's DONE.json is absent the layer degrades to
+# pending_gpu records (a module failure is then not fatal). Override with GPU_DONE_<layer>, e.g. GPU_DONE_L15="a/DONE.json b/DONE.json".
+GPU_DONE_L15="${GPU_DONE_L15:-artifacts/skillgraphlm/evals_gpu/l15_anchor/DONE.json}"
+GPU_DONE_L16="${GPU_DONE_L16:-artifacts/skillgraphlm/evals_gpu/l16_scores/DONE.json}"
+PENDING_MODULE="sge_pending"
+SGE_LAYER_NAME_L15="L15_metamorphic"; SGE_LAYER_NAME_L16="L16_contamination"
 
 SMOKE=0; SEED=42; NBOOT=""; ONLY=""; FROM=""; STRICT=0; USE_GR=1; SUMMARY=1; LIST=0
 while [ $# -gt 0 ]; do
@@ -60,7 +72,7 @@ SUMMARY_FILE="$LOGDIR/SUMMARY.txt"
 
 launch() {  # launch <logfile> <python args...>
   local log="$1"; shift
-  local cmd=(/usr/bin/env "PYTHONPATH=$ROOT/src" "$PYTHON" "$@")
+  local cmd=(/usr/bin/env "PYTHONPATH=$ROOT/src" "PYTHONHASHSEED=0" "$PYTHON" "$@")  # fixed hash seed: L09 ablation rows depended on it
   if [ $USE_GR = 1 ] && [ -x "$GUARDRAILS" ]; then
     "$GUARDRAILS" run cpu -- "${cmd[@]}" >"$log" 2>&1
   else
@@ -84,6 +96,17 @@ for entry in "${PLAN[@]}"; do
   [ "$layer" = "$FROM" ] && started=1
   [ $started = 1 ] || { echo "skip   $layer ($module): before --from $FROM" | tee -a "$SUMMARY_FILE"; continue; }
   selected "$layer" || continue
+  gpu_var="GPU_DONE_$layer"; gpu_done="${!gpu_var:-}"; gpu_missing=0
+  if [ -n "$gpu_done" ]; then
+    for d in $gpu_done; do [ -f "$ROOT/$d" ] || gpu_missing=1; done
+  fi
+  if [ ! -f "$RESEARCH/$module.py" ] && [ -n "$gpu_done" ] && [ $LIST = 0 ]; then
+    lname_var="SGE_LAYER_NAME_$layer"
+    echo "pending $layer ($module): module absent, writing pending_gpu records" | tee -a "$SUMMARY_FILE"
+    pa=(-m "skillgraphlm.evals.research.$PENDING_MODULE" --layer "${!lname_var}" --done $gpu_done --seed "$SEED"); [ $SMOKE = 1 ] && pa+=(--smoke)
+    launch "$LOGDIR/${layer}_pending.log" "${pa[@]}" || echo "warning: pending fallback for $layer failed" | tee -a "$SUMMARY_FILE"
+    continue
+  fi
   if [ ! -f "$RESEARCH/$module.py" ]; then
     msg="$layer ($module): module src/skillgraphlm/evals/research/$module.py not present"
     if [ $STRICT = 1 ]; then
@@ -105,6 +128,12 @@ for entry in "${PLAN[@]}"; do
   launch "$log" "${args[@]}"
   rc=$?
   dt=$(( $(date +%s) - t0 ))
+  if [ $rc -ne 0 ] && [ -n "$gpu_done" ] && [ $gpu_missing = 1 ]; then
+    lname_var="SGE_LAYER_NAME_$layer"
+    echo "pending $layer ($module): exit=$rc and GPU DONE.json absent -> pending_gpu records (log: $log)" | tee -a "$SUMMARY_FILE"
+    pa=(-m "skillgraphlm.evals.research.$PENDING_MODULE" --layer "${!lname_var}" --done $gpu_done --seed "$SEED"); [ $SMOKE = 1 ] && pa+=(--smoke)
+    launch "$LOGDIR/${layer}_pending.log" "${pa[@]}" && rc=0
+  fi
   if [ $rc -ne 0 ]; then
     {
       echo "FAILED $layer ($module) exit=$rc after ${dt}s"
@@ -115,12 +144,17 @@ for entry in "${PLAN[@]}"; do
     exit 1
   fi
   echo "ok     $layer (${dt}s)" | tee -a "$SUMMARY_FILE"
+  if [ -n "$gpu_done" ] && [ $gpu_missing = 1 ]; then  # module ran but GPU output absent: make sure a results.json exists
+    lname_var="SGE_LAYER_NAME_$layer"
+    pa=(-m "skillgraphlm.evals.research.$PENDING_MODULE" --layer "${!lname_var}" --done $gpu_done --seed "$SEED"); [ $SMOKE = 1 ] && pa+=(--smoke)
+    launch "$LOGDIR/${layer}_pending.log" "${pa[@]}"
+  fi
 done
 [ $LIST = 1 ] && exit 0
 
 if [ $SUMMARY = 1 ]; then
   lb_args=(-m skillgraphlm.evals.research.leaderboard)
-  [ $SMOKE = 1 ] && lb_args+=(--smoke) || lb_args+=(--chapter)
+  [ $SMOKE = 1 ] && lb_args+=(--smoke) || lb_args+=(--chapter --readme)
   echo "run    leaderboard: python ${lb_args[*]}" | tee -a "$SUMMARY_FILE"
   launch "$LOGDIR/leaderboard.log" "${lb_args[@]}" || { echo "FAILED leaderboard - log: $LOGDIR/leaderboard.log" | tee -a "$SUMMARY_FILE" >&2; tail -n 15 "$LOGDIR/leaderboard.log" >&2; exit 1; }
   tail -n 1 "$LOGDIR/leaderboard.log" | tee -a "$SUMMARY_FILE"

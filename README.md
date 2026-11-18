@@ -1,5 +1,7 @@
 # SkillGraphLM — Evidence-Preserving Skill Intelligence
 
+*SkillGraphLM: Non-Regressive Skill Extraction and Graph-Augmented Learning-Path Intelligence.* The Stage-2 system was called `SkillLLM_v2` until 2026-11-18; Stage 1 (`SkillLLM_v2/`) keeps its name. See [`SkillGraphLM/docs/NAMING.md`](SkillGraphLM/docs/NAMING.md) for what the name means, the naming-audit caveat (the stem "SkillGraph" is crowded; trademark search still open) and the old-to-new migration table.
+
 An end-to-end research repository for extracting skills from employment text, preserving source evidence, attaching canonical skill identities, and exposing explainable career-intelligence workflows.
 
 The project is deliberately evidence-first. A downstream module may enrich a prediction with taxonomy, profile, graph, or matching metadata, but it must not silently rewrite a reliable source span. Quantitative claims in this repository are tied to persisted artifacts and documented evaluation boundaries.
@@ -8,8 +10,8 @@ The project is deliberately evidence-first. A downstream module may enrich a pre
 
 | Area | Location | Purpose |
 | --- | --- | --- |
-| Stage-2 system | [`SkillGraphLM/`](SkillGraphLM/) | Primary implementation: extraction, guarded composition, normalization, context, graph, matching, recommendation, pipeline gates, and tests |
-| Earlier Skill-LLM implementation | [`SkillLLM_v2/`](SkillLLM_v2/) | Upstream-style Skill-LLM code, legacy baselines, evaluation utilities, and the job-description extraction companion |
+| Stage-2 system (SkillGraphLM, formerly `SkillLLM_v2_stage2`) | [`SkillGraphLM/`](SkillGraphLM/) | Primary implementation: extraction, guarded composition, normalization, context, graph, matching, recommendation, pipeline gates, and tests |
+| Stage 1: earlier Skill-LLM implementation (`SkillLLM_v2`) | [`SkillLLM_v2/`](SkillLLM_v2/) | Upstream-style Skill-LLM code, legacy baselines, evaluation utilities, and the job-description extraction companion |
 | Benchmark lab | [`Experiments/`](Experiments/) | Dataset preparation and comparison workflows for BERT/JobBERT, NNOSE, GLiNER, Skill-LLM, Gemma, GPT, and ConTeXT experiments |
 | Thesis report | [`docs/thesis/`](docs/thesis/) | Reproducible LaTeX source, figures, tables, bibliography, QA record, and compiled PDF |
 | Research notes | [`Project Desc.md`](Project%20Desc.md), [`skillExtract.md`](skillExtract.md), [`skillMatch.md`](skillMatch.md) | Early problem framing and research notes |

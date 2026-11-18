@@ -1,7 +1,7 @@
 # Master Merge Checklist
 
-- [ ] Original `SkillGraphLM` master repo remains untouched during Stage-2 implementation.
-- [ ] Stage-2 work is on `feature/skillgraphlm-cag-wrapper`.
+- [ ] Original Stage-1 `SkillLLM_v2` master repo remains untouched during Stage-2 implementation.
+- [ ] Stage-2 work is on `feature/skillllm-v2-cag-wrapper` (historical branch name).
 - [ ] No active Qwen/Gemma/Llama experiment configs remain in `configs/`, `scripts/`, or `src/skillgraphlm/`.
 - [ ] No old retry scripts remain active.
 - [ ] `docs/legacy_benchmark_summary.md` documents benchmark evidence.

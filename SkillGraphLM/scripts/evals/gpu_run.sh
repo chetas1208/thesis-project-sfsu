@@ -6,7 +6,7 @@
 #     bash "<ROOT>/scripts/evals/gpu_run.sh" 0 --job anchor_test_logprobs --split test --subset gold --logprobs \
 #     > "<ROOT>/logs/evals_gpu/anchor_test_logprobs.log" 2>&1 &
 set -euo pipefail
-REPO_ROOT="/home/923873155/Sem 4 Research/SkillGraphLM"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${REPO_ROOT}"
 GPU="$1"; shift
 PYTHON_BIN="/home/923873155/Sem 4 Research/SkillLLM_v2/.venv/bin/python"

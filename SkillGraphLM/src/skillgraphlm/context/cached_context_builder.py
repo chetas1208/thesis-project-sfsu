@@ -7,6 +7,11 @@ from typing import Any, Callable, Mapping
 from skillgraphlm.context.budget import json_tokens
 from skillgraphlm.context.context_compactor import compact_context
 
+#: Wire identifier of the packet. It is part of ``content_hash`` and of the token cost of every packet, so it is a
+#: frozen protocol value and was deliberately NOT renamed with the project (SkillLLM_v2 -> SkillGraphLM, D-R1-01):
+#: renaming it would change every stored content hash and shift budgeted-packet token counts (L07).
+PACKET_TYPE = "skillllm_v2_cached_context"
+
 #: wall-clock fields that describe *when* a packet was built, not *what* it contains. They are excluded from
 #: ``content_hash`` so the cache key is stable across seconds (it used to change every second).
 VOLATILE_KEYS = frozenset({"generated_at", "timestamp", "content_hash"})
@@ -63,7 +68,7 @@ def build_cached_context_packet(
     }
 
     def assemble(compacted: dict[str, Any]) -> dict[str, Any]:
-        packet = {"packet_type": "skillgraphlm_cached_context", "payload": compacted}
+        packet = {"packet_type": PACKET_TYPE, "payload": compacted}
         if budget_tokens is None:  # static policy boilerplate is identical in every packet: omitted under a budget
             packet["cache_policy"] = cache_policy
         packet["content_hash"] = compute_content_hash(packet)
@@ -74,7 +79,7 @@ def build_cached_context_packet(
 
     # Budgeted: reserve the tokens the wrapper itself costs (payload excluded), then verify the whole packet and
     # tighten the reservation if the additive estimate was off.
-    wrapper = json_tokens({"packet_type": "skillgraphlm_cached_context", "payload": {}, "content_hash": "0" * 64}) - 2
+    wrapper = json_tokens({"packet_type": PACKET_TYPE, "payload": {}, "content_hash": "0" * 64}) - 2
     reserve = wrapper
     packet: dict[str, Any] = {}
     for _ in range(6):

@@ -34,7 +34,7 @@ Optional fourth tab if asked later: `docs/thesis/main.tex` (abstract only)
 
 > The project has two phases.
 >
-> Phase A, in SkillGraphLM, was a controlled benchmark of five open-weight instruction-tuned models — same data, same QLoRA training setup, same evaluation code on two RTX 3090 GPUs. Mistral Small 3.1 24B won at zero point six six five exact span F1. Gemma 26B failed to run on our hardware, so it's documented as infeasible, not ranked.
+> Phase A, in Stage 1 (SkillLLM_v2), was a controlled benchmark of five open-weight instruction-tuned models — same data, same QLoRA training setup, same evaluation code on two RTX 3090 GPUs. Mistral Small 3.1 24B won at zero point six six five exact span F1. Gemma 26B failed to run on our hardware, so it's documented as infeasible, not ranked.
 >
 > Phase B, in SkillGraphLM, takes that winner and builds the full system: an eighty-epoch Mistral LoRA extractor as the anchor, plus GLiNER and dictionary matching for recall, taxonomy linking, a NetworkX graph over skills and jobs and courses, and modules for job matching, gap detection, and course recommendations. Everything passes through a non-regression gate so the wrapper can't silently degrade the anchor's span predictions.
 

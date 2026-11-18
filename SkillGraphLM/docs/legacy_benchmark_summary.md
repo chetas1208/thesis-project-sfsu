@@ -26,7 +26,7 @@ Qwen, Gemma, and Llama are no longer active Stage-2 training paths. Their role i
 
 ## Historical Artifact Locations
 
-The old raw benchmark artifacts existed in the original `SkillGraphLM` repo before Stage-2 cleanup:
+The old raw benchmark artifacts existed in the original Stage-1 `SkillLLM_v2` repo before Stage-2 cleanup:
 
 - `results/skillspan_baselines/`
 - `results/skillspan_baselines_smoke_limit_5/`

@@ -238,7 +238,9 @@ def label_audit(env: Env, scen: Mapping[str, Dict[str, Any]], labs: Mapping[str,
     src = (REPO_ROOT / "src/skillgraphlm/eval/build_relevance_labels.py").read_text()
     imports = sorted({(n.module if isinstance(n, ast.ImportFrom) else ",".join(a.name for a in n.names)) or ""
                       for n in ast.walk(ast.parse(src)) if isinstance(n, (ast.Import, ast.ImportFrom))})
-    shared_code = [m for m in imports if any(x in m for x in ("recommend", "match", "pipeline", "graph", "ranker", "gap"))]
+    # match on the module path below the top-level package: the package name itself ("skillgraphlm") contains "graph" (D-R1-06)
+    shared_code = [m for m in imports if any(x in m.split(".", 1)[-1] if "." in m else x in m
+                                             for x in ("recommend", "match", "pipeline", "graph", "ranker", "gap"))]
     v1, vc, vv, vt = [], [], [], []
     impl_share = []
     per_sc = {}

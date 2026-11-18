@@ -1,0 +1,185 @@
+{
+  "root": "/usr/data/models/skillgraphlm_wt/SkillGraphLM",
+  "totals": {
+    "files": 15,
+    "records": 8636,
+    "entries": 35401,
+    "unique": 172
+  },
+  "by_status_entries": {
+    "ok": 34837,
+    "mismatch": 564
+  },
+  "problems": [
+    {
+      "results": "reports/skillgraphlm/evals/L10_significance/results.json",
+      "path": ".",
+      "status": "mismatch",
+      "want": "7bd274cce53681a09591da7e2fbbb51351b3b5cec349b6d8e3d0060b1946be03",
+      "got": "a1832150e7c2285e07c1ab9b8cb8ec1d17f62e3f896e85e6a8db7a4fb6b276ea"
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L10_significance/results.json",
+      "path": "reports/skillgraphlm/evals/L09_course_rec/per_unit_scores.jsonl",
+      "status": "mismatch",
+      "want": "13eeab0fa609cdfc0e5efcecf3b9c629573075c8b43e994a9d6d8c7b9c542743",
+      "got": "c00d3a20b035b16973894d2d1468dbf618808e8845e7bfafc6a1d0267b9f8dfe"
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L17_review_budget/results.json",
+      "path": "reports/skillgraphlm/evals/L04_calibration/results.json",
+      "status": "mismatch",
+      "want": "26c885dc4846775757ad0bf999fea975bb0048f2750b7861721bdfd463d742df",
+      "got": "92017221728ac1fde24872f1ae464031465f18cb1486f76b055569c5112992d3",
+      "bytes_want": 2345136,
+      "bytes_got": 2345181
+    }
+  ],
+  "per_file": [
+    {
+      "results": "reports/skillgraphlm/evals/L01_extraction/results.json",
+      "records": 1553,
+      "counts": {
+        "ok": 3160
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L02_generalization/results.json",
+      "records": 846,
+      "counts": {
+        "ok": 5050
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L03_robustness/results.json",
+      "records": 329,
+      "counts": {
+        "ok": 851
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L04_calibration/results.json",
+      "records": 1409,
+      "counts": {
+        "ok": 4308
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L05_wrapper/results.json",
+      "records": 826,
+      "counts": {
+        "ok": 9415
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L06_linking/results.json",
+      "records": 828,
+      "counts": {
+        "ok": 3860
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L07_compaction/results.json",
+      "records": 560,
+      "counts": {
+        "ok": 3920
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L08_graph_retrieval/results.json",
+      "records": 174,
+      "counts": {
+        "ok": 558
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L09_course_rec/results.json",
+      "records": 385,
+      "counts": {
+        "ok": 1387
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L10_significance/results.json",
+      "records": 1080,
+      "counts": {
+        "ok": 955,
+        "mismatch": 230
+      },
+      "bad": [
+        {
+          "path": ".",
+          "status": "mismatch",
+          "want": "7bd274cce53681a09591da7e2fbbb51351b3b5cec349b6d8e3d0060b1946be03",
+          "got": "a1832150e7c2285e07c1ab9b8cb8ec1d17f62e3f896e85e6a8db7a4fb6b276ea"
+        },
+        {
+          "path": "reports/skillgraphlm/evals/L09_course_rec/per_unit_scores.jsonl",
+          "status": "mismatch",
+          "want": "13eeab0fa609cdfc0e5efcecf3b9c629573075c8b43e994a9d6d8c7b9c542743",
+          "got": "c00d3a20b035b16973894d2d1468dbf618808e8845e7bfafc6a1d0267b9f8dfe"
+        }
+      ]
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L11_human_eval/results.json",
+      "records": 57,
+      "counts": {
+        "ok": 8
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L12_systems/results.json",
+      "records": 48,
+      "counts": {
+        "ok": 73
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L15_metamorphic/results.json",
+      "records": 161,
+      "counts": {
+        "ok": 499
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L16_contamination/results.json",
+      "records": 42,
+      "counts": {
+        "ok": 117
+      },
+      "bad": []
+    },
+    {
+      "results": "reports/skillgraphlm/evals/L17_review_budget/results.json",
+      "records": 338,
+      "counts": {
+        "ok": 676,
+        "mismatch": 334
+      },
+      "bad": [
+        {
+          "path": "reports/skillgraphlm/evals/L04_calibration/results.json",
+          "status": "mismatch",
+          "want": "26c885dc4846775757ad0bf999fea975bb0048f2750b7861721bdfd463d742df",
+          "got": "92017221728ac1fde24872f1ae464031465f18cb1486f76b055569c5112992d3",
+          "bytes_want": 2345136,
+          "bytes_got": 2345181
+        }
+      ]
+    }
+  ],
+  "ok": false
+}

@@ -4,7 +4,7 @@
 # this script later fills them in (finished systems are skipped via their DONE.json).
 # Launch: setsid nohup /home/923873155/server-guardrails/bin/guardrails run --ram 6 cpu -- bash "<ROOT>/scripts/evals/gpu_cpu_baselines_inputs.sh" > "<ROOT>/logs/evals_gpu/a3_cpu_baselines_inputs.log" 2>&1 &
 set -uo pipefail
-REPO_ROOT="/home/923873155/Sem 4 Research/SkillGraphLM"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${REPO_ROOT}"
 PY="/home/923873155/Sem 4 Research/SkillLLM_v2/.venv/bin/python"
 export CUDA_VISIBLE_DEVICES="" HF_HOME=/usr/data/models/skillllm-v2-stage2/hf_cache_a3 TOKENIZERS_PARALLELISM=false PYTHONPATH="${REPO_ROOT}/src"

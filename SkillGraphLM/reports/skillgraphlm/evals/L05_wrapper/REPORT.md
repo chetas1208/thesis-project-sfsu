@@ -2,6 +2,14 @@
 
 Data: SkillSpan test (HF jjzha/skillspan), 974 docs with >=1 gold span (2,265 gold spans); n = 974 documents. Seed 42; bootstrap 2000 (headline F1/APR/H2: 10000); approximate randomization 10,000 shuffles (exact enumeration when ≤16 documents differ). Definitions: Decisions.md D-A2-02.
 
+## Key findings (computed)
+
+- Shipped safe wrapper vs raw anchor: exact F1 0.6719 vs 0.6701, Δ +0.0018 [-0.0006, +0.0041] (AR p 0.118); only 19 of 974 documents change. Token F1 Δ +0.0001.
+- Anchor preservation: APR 0.9987 (2 anchor TPs lost). The CandidateMerger's grouping / subsumption step is not anchor-protected: on the anchor alone it removes 2 TPs and 5 FPs.
+- Largest single-component effect: `alone_refiner` Δ +0.0013 [0.0000, 0.0031] (AR p 0.250, 3 docs).
+- Add-only merger: 42 gold-correct GLiNER/dictionary candidates are rejected; switching the policy off would add 29 TPs but 148 FPs (Δ F1 -0.0114).
+- New (non-anchor) spans in the shipped output by origin (n / gold): boundary_edit_of_anchor 3 / 3; dictionary+gliner 5 / 0. The measurable gain comes from the verifier removing offset-less spans and from `realign_word_boundary` repairing anchor offsets, i.e. from cleaning the anchor's offset reconstruction rather than from new skills.
+
 ## H2 verdict
 
 **NOT SUPPORTED.** Rule: APR(safe) − APR(legacy) CI > 0 vs BOTH legacy artefacts AND F1(safe) − F1(anchor) lower CI > −0.005.

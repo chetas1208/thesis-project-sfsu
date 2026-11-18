@@ -8,7 +8,7 @@
 #   setsid nohup /home/923873155/server-guardrails/bin/guardrails run --ram 16 gpu0 -- bash "<ROOT>/scripts/evals/gpu_queue.sh" 0 > "<ROOT>/logs/evals_gpu/queue_gpu0.log" 2>&1 &
 #   setsid nohup /home/923873155/server-guardrails/bin/guardrails run --ram 16 gpu1 -- bash "<ROOT>/scripts/evals/gpu_queue.sh" 1 > "<ROOT>/logs/evals_gpu/queue_gpu1.log" 2>&1 &
 set -uo pipefail
-REPO_ROOT="/home/923873155/Sem 4 Research/SkillGraphLM"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${REPO_ROOT}"
 GPU="$1"
 OUT="artifacts/skillgraphlm/evals_gpu"

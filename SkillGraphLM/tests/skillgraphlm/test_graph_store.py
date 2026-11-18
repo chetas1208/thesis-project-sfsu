@@ -333,6 +333,23 @@ def test_clear_refuses_foreign_namespaces():
     assert validate_project("skillgraphlm_test") and validate_project("skillgraphlm_test_ab12")
 
 
+def test_legacy_skillllm_v2_namespaces_stay_valid_and_default_is_new_name():
+    """D-R1-02: existing Neo4j data carries project='skillllm_v2'; renaming must not orphan or lock it."""
+    from skillgraphlm.graph.store import LEGACY_PROJECT, LEGACY_TEST_PROJECT, PROJECT, TEST_PROJECT
+
+    assert (PROJECT, TEST_PROJECT) == ("skillgraphlm", "skillgraphlm_test")
+    assert (LEGACY_PROJECT, LEGACY_TEST_PROJECT) == ("skillllm_v2", "skillllm_v2_test")
+    for ok in ("skillllm_v2", "skillllm_v2_test", "skillllm_v2_test_ab12", "skillgraphlm", "skillgraphlm_test_x1"):
+        assert validate_project(ok) == ok
+    for bad in ("skillllm", "skillllm_v2x", "skillllm_v2_prod", "skillgraphlm_prod", "skillllm_v2; MATCH (n) DETACH DELETE n"):
+        with pytest.raises(GraphStoreError):
+            validate_project(bad)
+    d = FakeDriver()
+    store = store_with(d)
+    assert store.clear_namespace("skillllm_v2_test_ab12").ok  # legacy test namespace can still be cleaned
+    assert d.log and all(p.get("project") == "skillllm_v2_test_ab12" for _q, p in d.log if isinstance(p, dict) and "project" in p)
+
+
 def test_writes_refuse_foreign_namespace():
     store = store_with(FakeDriver())
     with pytest.raises(GraphStoreError):

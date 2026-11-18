@@ -6,8 +6,8 @@ Offline mode runs anywhere (no model, no GPU):
 
 Model mode needs `pip install "skillgraphlm[model]"`, a CUDA GPU with ~16 GB free, the base model directory and adapters:
 
-    SKILLLM_BASE_MODEL=models/mistral-small-3.1-24b-instruct-2503 \
-    SKILLLM_ADAPTERS="artifacts/skillgraphlm/mistral_lora/model:artifacts/skillgraphlm/qlora_loop/best:artifacts/skillgraphlm/qlora_loop_v2/best" \
+    SKILLGRAPHLM_BASE_MODEL=models/mistral-small-3.1-24b-instruct-2503 \
+    SKILLGRAPHLM_ADAPTERS="artifacts/skillgraphlm/mistral_lora/model:artifacts/skillgraphlm/qlora_loop/best:artifacts/skillgraphlm/qlora_loop_v2/best" \
     python examples/quickstart.py --model
 """
 from __future__ import annotations
@@ -24,8 +24,8 @@ JOB = "We need a data engineer: Python, SQL, Kubernetes and Docker experience, p
 def build(use_model: bool) -> SkillGraphLM:
     if not use_model:
         return SkillGraphLM.offline()
-    base = os.environ["SKILLLM_BASE_MODEL"]
-    adapters = [p for p in os.environ.get("SKILLLM_ADAPTERS", "").split(os.pathsep) if p]
+    base = os.environ.get("SKILLGRAPHLM_BASE_MODEL") or os.environ["SKILLLM_BASE_MODEL"]  # legacy name still accepted
+    adapters = [p for p in os.environ.get("SKILLGRAPHLM_ADAPTERS") or os.environ.get("SKILLLM_ADAPTERS", "").split(os.pathsep) if p]
     return SkillGraphLM.from_pretrained(base, adapters=adapters, min_votes=2, quantization="4bit")
 
 

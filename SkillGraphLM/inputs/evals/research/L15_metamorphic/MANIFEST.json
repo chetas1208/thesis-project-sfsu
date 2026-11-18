@@ -1,0 +1,2003 @@
+{
+  "seed": 42,
+  "n_gold": 300,
+  "n_free": 300,
+  "n_rows": 3029,
+  "rows_by_stratum_kind": {
+    "free/MR1": 300,
+    "free/MR2": 300,
+    "free/MR3": 300,
+    "free/MR4": 236,
+    "free/orig": 300,
+    "gold/MR1": 300,
+    "gold/MR2": 300,
+    "gold/MR3": 300,
+    "gold/MR4": 115,
+    "gold/NC": 278,
+    "gold/orig": 300
+  },
+  "not_applicable": {
+    "MR4": 249,
+    "NC": 22
+  },
+  "not_applicable_rows": [
+    {
+      "base_id": "test-19",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-21",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-32",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-36",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-38",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-81",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-84",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-102",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-135",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-136",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-168",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-173",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-173",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-179",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-182",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-183",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-195",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-200",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-202",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-256",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-273",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-273",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-284",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-285",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-286",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-348",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-348",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-450",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-458",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-459",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-494",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-522",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-522",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-531",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-555",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-588",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-588",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-590",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-590",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-598",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-638",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-689",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-695",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-697",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-698",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-698",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-727",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-727",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-767",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-782",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-786",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-788",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-803",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-804",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-805",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-806",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-887",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-898",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-899",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-972",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-973",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-973",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-981",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-981",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-982",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1037",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1090",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1105",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1113",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1118",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1155",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1168",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1174",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1181",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1188",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1188",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-1194",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1196",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1196",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-1241",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1247",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1261",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1265",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1305",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1316",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1325",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1325",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-1401",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1406",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1407",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1408",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1453",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1481",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1481",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-1482",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1482",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-1560",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1564",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1566",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1601",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1615",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1620",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1624",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1627",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1652",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1681",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1717",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1735",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1777",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1791",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1800",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1801",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1857",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1863",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1868",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1869",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1872",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1917",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1917",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-1923",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1938",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1939",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1941",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1972",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2011",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2051",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2093",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2097",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2097",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-2098",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2189",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2200",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2201",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2208",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2246",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2261",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2301",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2361",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2400",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2430",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2436",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2447",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2483",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2521",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2549",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2550",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2571",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2575",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2575",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-2584",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2723",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2747",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2748",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2749",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2773",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2805",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2806",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2806",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-2817",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2839",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2861",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2865",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2879",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2909",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2915",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2940",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2962",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2964",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2994",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2995",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2999",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3034",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3038",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3038",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-3039",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3044",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3046",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3068",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3069",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3071",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3106",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3108",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3117",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3119",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3121",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3122",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3162",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3207",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3207",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-3210",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3211",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3211",
+      "kind": "NC",
+      "reason": "no deletable gold span"
+    },
+    {
+      "base_id": "test-3214",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3276",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3285",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3304",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3305",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3372",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3373",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3379",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3392",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3403",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3423",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3447",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3467",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3479",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3527",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-6",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-17",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-47",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-96",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-98",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-163",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-218",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-289",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-298",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-311",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-314",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-354",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-413",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-437",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-478",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-485",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-540",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-581",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-622",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-632",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-634",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-721",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-759",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-859",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-900",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-910",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-924",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-996",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1073",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1074",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1075",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1078",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1080",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1081",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1092",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1296",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1300",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1340",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1464",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1478",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1521",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1586",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1637",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1657",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1676",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1706",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1708",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1715",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1772",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1822",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1905",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1956",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1957",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-1966",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2041",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2172",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2232",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2279",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2291",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2298",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2366",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-2970",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3007",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    },
+    {
+      "base_id": "test-3061",
+      "kind": "MR4",
+      "reason": "no removable trailing word"
+    }
+  ],
+  "gold_base_ids": [
+    "test-19",
+    "test-21",
+    "test-31",
+    "test-32",
+    "test-36",
+    "test-38",
+    "test-75",
+    "test-81",
+    "test-84",
+    "test-102",
+    "test-127",
+    "test-135",
+    "test-136",
+    "test-140",
+    "test-168",
+    "test-173",
+    "test-179",
+    "test-182",
+    "test-183",
+    "test-189",
+    "test-191",
+    "test-195",
+    "test-200",
+    "test-202",
+    "test-203",
+    "test-256",
+    "test-273",
+    "test-277",
+    "test-284",
+    "test-285",
+    "test-286",
+    "test-348",
+    "test-404",
+    "test-450",
+    "test-458",
+    "test-459",
+    "test-460",
+    "test-461",
+    "test-494",
+    "test-506",
+    "test-507",
+    "test-513",
+    "test-522",
+    "test-531",
+    "test-555",
+    "test-573",
+    "test-588",
+    "test-590",
+    "test-598",
+    "test-638",
+    "test-667",
+    "test-675",
+    "test-689",
+    "test-692",
+    "test-695",
+    "test-697",
+    "test-698",
+    "test-727",
+    "test-767",
+    "test-782",
+    "test-786",
+    "test-788",
+    "test-789",
+    "test-803",
+    "test-804",
+    "test-805",
+    "test-806",
+    "test-878",
+    "test-881",
+    "test-887",
+    "test-891",
+    "test-896",
+    "test-898",
+    "test-899",
+    "test-970",
+    "test-972",
+    "test-973",
+    "test-976",
+    "test-981",
+    "test-982",
+    "test-1037",
+    "test-1043",
+    "test-1090",
+    "test-1099",
+    "test-1105",
+    "test-1113",
+    "test-1118",
+    "test-1155",
+    "test-1168",
+    "test-1174",
+    "test-1179",
+    "test-1181",
+    "test-1182",
+    "test-1187",
+    "test-1188",
+    "test-1194",
+    "test-1196",
+    "test-1241",
+    "test-1247",
+    "test-1261",
+    "test-1265",
+    "test-1268",
+    "test-1305",
+    "test-1316",
+    "test-1325",
+    "test-1333",
+    "test-1338",
+    "test-1401",
+    "test-1405",
+    "test-1406",
+    "test-1407",
+    "test-1408",
+    "test-1453",
+    "test-1481",
+    "test-1482",
+    "test-1486",
+    "test-1544",
+    "test-1555",
+    "test-1560",
+    "test-1561",
+    "test-1564",
+    "test-1566",
+    "test-1601",
+    "test-1614",
+    "test-1615",
+    "test-1617",
+    "test-1620",
+    "test-1623",
+    "test-1624",
+    "test-1627",
+    "test-1652",
+    "test-1681",
+    "test-1682",
+    "test-1717",
+    "test-1735",
+    "test-1747",
+    "test-1777",
+    "test-1791",
+    "test-1800",
+    "test-1801",
+    "test-1804",
+    "test-1849",
+    "test-1853",
+    "test-1857",
+    "test-1860",
+    "test-1861",
+    "test-1863",
+    "test-1868",
+    "test-1869",
+    "test-1872",
+    "test-1917",
+    "test-1923",
+    "test-1938",
+    "test-1939",
+    "test-1941",
+    "test-1972",
+    "test-2000",
+    "test-2011",
+    "test-2051",
+    "test-2087",
+    "test-2093",
+    "test-2097",
+    "test-2098",
+    "test-2101",
+    "test-2189",
+    "test-2200",
+    "test-2201",
+    "test-2208",
+    "test-2246",
+    "test-2253",
+    "test-2255",
+    "test-2261",
+    "test-2301",
+    "test-2316",
+    "test-2349",
+    "test-2361",
+    "test-2396",
+    "test-2399",
+    "test-2400",
+    "test-2402",
+    "test-2430",
+    "test-2435",
+    "test-2436",
+    "test-2444",
+    "test-2445",
+    "test-2447",
+    "test-2483",
+    "test-2506",
+    "test-2521",
+    "test-2523",
+    "test-2547",
+    "test-2549",
+    "test-2550",
+    "test-2571",
+    "test-2575",
+    "test-2578",
+    "test-2584",
+    "test-2723",
+    "test-2737",
+    "test-2747",
+    "test-2748",
+    "test-2749",
+    "test-2762",
+    "test-2773",
+    "test-2775",
+    "test-2782",
+    "test-2805",
+    "test-2806",
+    "test-2815",
+    "test-2817",
+    "test-2819",
+    "test-2839",
+    "test-2861",
+    "test-2865",
+    "test-2866",
+    "test-2874",
+    "test-2879",
+    "test-2884",
+    "test-2885",
+    "test-2889",
+    "test-2901",
+    "test-2909",
+    "test-2915",
+    "test-2940",
+    "test-2962",
+    "test-2964",
+    "test-2965",
+    "test-2967",
+    "test-2968",
+    "test-2989",
+    "test-2994",
+    "test-2995",
+    "test-2999",
+    "test-3027",
+    "test-3030",
+    "test-3033",
+    "test-3034",
+    "test-3036",
+    "test-3038",
+    "test-3039",
+    "test-3043",
+    "test-3044",
+    "test-3046",
+    "test-3068",
+    "test-3069",
+    "test-3071",
+    "test-3084",
+    "test-3096",
+    "test-3104",
+    "test-3106",
+    "test-3108",
+    "test-3117",
+    "test-3119",
+    "test-3121",
+    "test-3122",
+    "test-3162",
+    "test-3186",
+    "test-3187",
+    "test-3198",
+    "test-3200",
+    "test-3204",
+    "test-3207",
+    "test-3210",
+    "test-3211",
+    "test-3213",
+    "test-3214",
+    "test-3271",
+    "test-3273",
+    "test-3276",
+    "test-3285",
+    "test-3289",
+    "test-3293",
+    "test-3299",
+    "test-3302",
+    "test-3304",
+    "test-3305",
+    "test-3357",
+    "test-3361",
+    "test-3365",
+    "test-3372",
+    "test-3373",
+    "test-3379",
+    "test-3392",
+    "test-3403",
+    "test-3413",
+    "test-3415",
+    "test-3416",
+    "test-3423",
+    "test-3427",
+    "test-3428",
+    "test-3447",
+    "test-3467",
+    "test-3479",
+    "test-3518",
+    "test-3521",
+    "test-3522",
+    "test-3523",
+    "test-3524",
+    "test-3527",
+    "test-3543"
+  ],
+  "free_base_ids": [
+    "test-6",
+    "test-17",
+    "test-28",
+    "test-43",
+    "test-45",
+    "test-47",
+    "test-71",
+    "test-86",
+    "test-96",
+    "test-98",
+    "test-152",
+    "test-163",
+    "test-186",
+    "test-216",
+    "test-218",
+    "test-221",
+    "test-229",
+    "test-230",
+    "test-242",
+    "test-248",
+    "test-278",
+    "test-281",
+    "test-289",
+    "test-293",
+    "test-298",
+    "test-300",
+    "test-301",
+    "test-311",
+    "test-314",
+    "test-329",
+    "test-336",
+    "test-337",
+    "test-354",
+    "test-377",
+    "test-383",
+    "test-385",
+    "test-413",
+    "test-426",
+    "test-437",
+    "test-469",
+    "test-473",
+    "test-478",
+    "test-485",
+    "test-510",
+    "test-533",
+    "test-535",
+    "test-538",
+    "test-540",
+    "test-581",
+    "test-582",
+    "test-591",
+    "test-615",
+    "test-616",
+    "test-622",
+    "test-625",
+    "test-629",
+    "test-632",
+    "test-634",
+    "test-660",
+    "test-661",
+    "test-662",
+    "test-668",
+    "test-673",
+    "test-681",
+    "test-711",
+    "test-717",
+    "test-721",
+    "test-759",
+    "test-793",
+    "test-794",
+    "test-809",
+    "test-814",
+    "test-834",
+    "test-836",
+    "test-841",
+    "test-845",
+    "test-859",
+    "test-900",
+    "test-908",
+    "test-910",
+    "test-913",
+    "test-919",
+    "test-923",
+    "test-924",
+    "test-967",
+    "test-996",
+    "test-1038",
+    "test-1051",
+    "test-1053",
+    "test-1057",
+    "test-1071",
+    "test-1073",
+    "test-1074",
+    "test-1075",
+    "test-1078",
+    "test-1080",
+    "test-1081",
+    "test-1092",
+    "test-1106",
+    "test-1120",
+    "test-1139",
+    "test-1221",
+    "test-1266",
+    "test-1274",
+    "test-1282",
+    "test-1283",
+    "test-1288",
+    "test-1296",
+    "test-1300",
+    "test-1340",
+    "test-1392",
+    "test-1435",
+    "test-1437",
+    "test-1464",
+    "test-1478",
+    "test-1497",
+    "test-1521",
+    "test-1565",
+    "test-1572",
+    "test-1578",
+    "test-1586",
+    "test-1612",
+    "test-1635",
+    "test-1637",
+    "test-1657",
+    "test-1676",
+    "test-1706",
+    "test-1708",
+    "test-1715",
+    "test-1772",
+    "test-1812",
+    "test-1822",
+    "test-1884",
+    "test-1895",
+    "test-1905",
+    "test-1945",
+    "test-1947",
+    "test-1950",
+    "test-1953",
+    "test-1956",
+    "test-1957",
+    "test-1966",
+    "test-2015",
+    "test-2019",
+    "test-2022",
+    "test-2032",
+    "test-2038",
+    "test-2041",
+    "test-2066",
+    "test-2070",
+    "test-2077",
+    "test-2083",
+    "test-2105",
+    "test-2108",
+    "test-2111",
+    "test-2115",
+    "test-2122",
+    "test-2128",
+    "test-2142",
+    "test-2145",
+    "test-2146",
+    "test-2167",
+    "test-2169",
+    "test-2172",
+    "test-2203",
+    "test-2232",
+    "test-2277",
+    "test-2279",
+    "test-2291",
+    "test-2298",
+    "test-2307",
+    "test-2310",
+    "test-2338",
+    "test-2339",
+    "test-2341",
+    "test-2362",
+    "test-2366",
+    "test-2376",
+    "test-2378",
+    "test-2380",
+    "test-2383",
+    "test-2384",
+    "test-2385",
+    "test-2403",
+    "test-2419",
+    "test-2421",
+    "test-2427",
+    "test-2457",
+    "test-2461",
+    "test-2463",
+    "test-2471",
+    "test-2476",
+    "test-2491",
+    "test-2501",
+    "test-2507",
+    "test-2529",
+    "test-2534",
+    "test-2546",
+    "test-2567",
+    "test-2597",
+    "test-2601",
+    "test-2621",
+    "test-2626",
+    "test-2641",
+    "test-2644",
+    "test-2653",
+    "test-2660",
+    "test-2663",
+    "test-2669",
+    "test-2675",
+    "test-2680",
+    "test-2687",
+    "test-2699",
+    "test-2703",
+    "test-2713",
+    "test-2722",
+    "test-2725",
+    "test-2730",
+    "test-2733",
+    "test-2756",
+    "test-2758",
+    "test-2776",
+    "test-2786",
+    "test-2787",
+    "test-2789",
+    "test-2790",
+    "test-2795",
+    "test-2800",
+    "test-2809",
+    "test-2822",
+    "test-2829",
+    "test-2836",
+    "test-2846",
+    "test-2859",
+    "test-2869",
+    "test-2870",
+    "test-2924",
+    "test-2941",
+    "test-2950",
+    "test-2958",
+    "test-2970",
+    "test-2972",
+    "test-3007",
+    "test-3010",
+    "test-3023",
+    "test-3025",
+    "test-3040",
+    "test-3056",
+    "test-3058",
+    "test-3061",
+    "test-3079",
+    "test-3101",
+    "test-3113",
+    "test-3114",
+    "test-3124",
+    "test-3130",
+    "test-3146",
+    "test-3147",
+    "test-3149",
+    "test-3150",
+    "test-3155",
+    "test-3158",
+    "test-3163",
+    "test-3174",
+    "test-3193",
+    "test-3220",
+    "test-3222",
+    "test-3226",
+    "test-3228",
+    "test-3232",
+    "test-3254",
+    "test-3258",
+    "test-3261",
+    "test-3265",
+    "test-3270",
+    "test-3278",
+    "test-3280",
+    "test-3300",
+    "test-3315",
+    "test-3317",
+    "test-3341",
+    "test-3343",
+    "test-3350",
+    "test-3356",
+    "test-3384",
+    "test-3401",
+    "test-3429",
+    "test-3432",
+    "test-3433",
+    "test-3493",
+    "test-3503",
+    "test-3519",
+    "test-3525",
+    "test-3536",
+    "test-3546",
+    "test-3552",
+    "test-3554",
+    "test-3562",
+    "test-3563",
+    "test-3568"
+  ],
+  "transformed_docs_sha256": "ed40da24b8688a068c67f80a118c6f1aae2ce636f88eda0b8679fa28bb24cf0b",
+  "split_sha256": "8438eda34939a5877b984ea5daf9e6ff39b2d5c7e3d73cca0499d3de3784d24a",
+  "boilerplate_sentences": [
+    "Our offices are located close to public transport and have free parking .",
+    "Apply today through our careers page and we will get back to you within two weeks .",
+    "The position is full time and based in our main office .",
+    "We offer a pension scheme , a canteen and twenty five days of holiday .",
+    "Please include your earliest possible start date in your application .",
+    "The company was founded more than thirty years ago and has grown steadily since .",
+    "Interviews will be held on a rolling basis until the position is filled .",
+    "Questions about the application process can be sent by email .",
+    "Relocation support is available for candidates moving from abroad .",
+    "The salary will be agreed upon individually ."
+  ],
+  "max_truncated_words": 3,
+  "argv": [
+    "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/metamorphic.py",
+    "--build-inputs"
+  ]
+}

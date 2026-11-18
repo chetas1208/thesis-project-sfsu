@@ -1,0 +1,1930 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "utc": "2026-11-18T23:26:34+00:00",
+    "git": {
+      "commit": "ad63ff02df63b295f759ee72d95c7f557d0605c1",
+      "branch": "rename/skillgraphlm",
+      "dirty": true
+    },
+    "seed": 42,
+    "argv": [
+      "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/contamination.py",
+      "--seed",
+      "42",
+      "--n-boot",
+      "2000"
+    ],
+    "python": "3.13.12",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "host": "srva",
+    "pid": 3663342,
+    "layer": "L16_contamination",
+    "smoke": false
+  },
+  "records": [
+    {
+      "layer": "L16_contamination",
+      "system": "base_raw_test",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.5789100441830909,
+      "ci_low": 0.5694488935063293,
+      "ci_high": 0.5899679152512053,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=10000, seed=42",
+      "n_units": 65,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_raw.jsonl",
+          "sha256": "12a9280ac1053a3f3d22df9aef270408cbd265db08de66c157f986d70e705d3f",
+          "bytes": 3876237
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "base",
+        "mode": "raw",
+        "score": "Min-K% Prob (k=20%)",
+        "role": "audit target",
+        "n_pairs": 501,
+        "paired_prob_orig_gt_para": 0.7644710578842315,
+        "paired_ci": [
+          0.7319911827594849,
+          0.797775550102739
+        ],
+        "headline": true
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_raw_test",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.6238660403743411,
+      "ci_low": 0.610384150126357,
+      "ci_high": 0.6394408319937824,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=10000, seed=42",
+      "n_units": 65,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_raw.jsonl",
+          "sha256": "12a9280ac1053a3f3d22df9aef270408cbd265db08de66c157f986d70e705d3f",
+          "bytes": 3876237
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "base",
+        "mode": "raw",
+        "score": "zlib-normalised log-likelihood",
+        "role": "audit target",
+        "n_pairs": 501,
+        "paired_prob_orig_gt_para": 0.9021956087824351,
+        "paired_ci": [
+          0.8702923216103133,
+          0.9311740890688259
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_raw_dev",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.5747750220566611,
+      "ci_low": 0.5630515069282004,
+      "ci_high": 0.5886185746677661,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_raw.jsonl",
+          "sha256": "12a9280ac1053a3f3d22df9aef270408cbd265db08de66c157f986d70e705d3f",
+          "bytes": 3876237
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "base",
+        "mode": "raw",
+        "score": "Min-K% Prob (k=20%)",
+        "role": "reference (also not trained on)",
+        "n_pairs": 505,
+        "paired_prob_orig_gt_para": 0.7702970297029703,
+        "paired_ci": [
+          0.7242868824139123,
+          0.8128722620620924
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_raw_dev",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.6291932163513381,
+      "ci_low": 0.6165848967336883,
+      "ci_high": 0.6462689438605769,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_raw.jsonl",
+          "sha256": "12a9280ac1053a3f3d22df9aef270408cbd265db08de66c157f986d70e705d3f",
+          "bytes": 3876237
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "base",
+        "mode": "raw",
+        "score": "zlib-normalised log-likelihood",
+        "role": "reference (also not trained on)",
+        "n_pairs": 505,
+        "paired_prob_orig_gt_para": 0.9267326732673268,
+        "paired_ci": [
+          0.9062483342217484,
+          0.9467476797231398
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_raw_train",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.6966451471770296,
+      "ci_low": 0.6865860888947672,
+      "ci_high": 0.7073993570448264,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=10000, seed=42",
+      "n_units": 138,
+      "unit": "posting (cluster)",
+      "split": "train",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_raw.jsonl",
+          "sha256": "be0bac1f28385019e9bf3ef2bc0134230bea2a686b85ad605be04ecf262be8cd",
+          "bytes": 3618819
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "raw",
+        "score": "Min-K% Prob (k=20%)",
+        "role": "positive control (trained on)",
+        "n_pairs": 1086,
+        "paired_prob_orig_gt_para": 0.9792817679558011,
+        "paired_ci": [
+          0.9688081936685289,
+          0.9884169884169884
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_raw_train",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.7847042045250281,
+      "ci_low": 0.7727729985592179,
+      "ci_high": 0.7971754215153741,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=10000, seed=42",
+      "n_units": 138,
+      "unit": "posting (cluster)",
+      "split": "train",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_raw.jsonl",
+          "sha256": "be0bac1f28385019e9bf3ef2bc0134230bea2a686b85ad605be04ecf262be8cd",
+          "bytes": 3618819
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "raw",
+        "score": "zlib-normalised log-likelihood",
+        "role": "positive control (trained on)",
+        "n_pairs": 1086,
+        "paired_prob_orig_gt_para": 0.994475138121547,
+        "paired_ci": [
+          0.9897852818102076,
+          0.9981900452488688
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_raw_dev",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.5505224977943339,
+      "ci_low": 0.5392613647731297,
+      "ci_high": 0.5631862271668322,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_raw.jsonl",
+          "sha256": "be0bac1f28385019e9bf3ef2bc0134230bea2a686b85ad605be04ecf262be8cd",
+          "bytes": 3618819
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "raw",
+        "score": "Min-K% Prob (k=20%)",
+        "role": "specificity control (adapter, unseen sentences)",
+        "n_pairs": 505,
+        "paired_prob_orig_gt_para": 0.6534653465346535,
+        "paired_ci": [
+          0.6154712204654468,
+          0.6912961953700819
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_raw_dev",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.6056896382707577,
+      "ci_low": 0.592611946282427,
+      "ci_high": 0.6203528217818004,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_raw.jsonl",
+          "sha256": "be0bac1f28385019e9bf3ef2bc0134230bea2a686b85ad605be04ecf262be8cd",
+          "bytes": 3618819
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "raw",
+        "score": "zlib-normalised log-likelihood",
+        "role": "specificity control (adapter, unseen sentences)",
+        "n_pairs": 505,
+        "paired_prob_orig_gt_para": 0.801980198019802,
+        "paired_ci": [
+          0.7673508936506369,
+          0.8363636363636363
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_raw_test",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.5590216772044733,
+      "ci_low": 0.5459037940819846,
+      "ci_high": 0.5733162387024275,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 65,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_raw.jsonl",
+          "sha256": "be0bac1f28385019e9bf3ef2bc0134230bea2a686b85ad605be04ecf262be8cd",
+          "bytes": 3618819
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "raw",
+        "score": "Min-K% Prob (k=20%)",
+        "role": "specificity control (adapter, unseen sentences)",
+        "n_pairs": 501,
+        "paired_prob_orig_gt_para": 0.6986027944111777,
+        "paired_ci": [
+          0.6604156839622641,
+          0.7368421052631579
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_raw_test",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.5971848717734193,
+      "ci_low": 0.5807105156229769,
+      "ci_high": 0.6161497677124578,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 65,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_raw.jsonl",
+          "sha256": "be0bac1f28385019e9bf3ef2bc0134230bea2a686b85ad605be04ecf262be8cd",
+          "bytes": 3618819
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "raw",
+        "score": "zlib-normalised log-likelihood",
+        "role": "specificity control (adapter, unseen sentences)",
+        "n_pairs": 501,
+        "paired_prob_orig_gt_para": 0.8243512974051896,
+        "paired_ci": [
+          0.7938922927547877,
+          0.8568734457032329
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_templated_train",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.9898320835410668,
+      "ci_low": 0.9858744117010783,
+      "ci_high": 0.9931446609703832,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 138,
+      "unit": "posting (cluster)",
+      "split": "train",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_templated.jsonl",
+          "sha256": "7b7910d6b122e8ef9f83ad51968516bbff6cc58cfed2688c940bd64d86a9d9b0",
+          "bytes": 1770641
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "templated",
+        "score": "Min-K% Prob (k=20%)",
+        "role": "positive control (trained on)",
+        "n_pairs": 1086,
+        "paired_prob_orig_gt_para": 1.0,
+        "paired_ci": [
+          1.0,
+          1.0
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_templated_train",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.9938298925890879,
+      "ci_low": 0.9892519226919348,
+      "ci_high": 0.9974673249643543,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 138,
+      "unit": "posting (cluster)",
+      "split": "train",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_templated.jsonl",
+          "sha256": "7b7910d6b122e8ef9f83ad51968516bbff6cc58cfed2688c940bd64d86a9d9b0",
+          "bytes": 1770641
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "templated",
+        "score": "zlib-normalised log-likelihood",
+        "role": "positive control (trained on)",
+        "n_pairs": 1086,
+        "paired_prob_orig_gt_para": 1.0,
+        "paired_ci": [
+          1.0,
+          1.0
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_templated_dev",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.5900813645721008,
+      "ci_low": 0.5718094301492683,
+      "ci_high": 0.60746740012125,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_templated.jsonl",
+          "sha256": "7b7910d6b122e8ef9f83ad51968516bbff6cc58cfed2688c940bd64d86a9d9b0",
+          "bytes": 1770641
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "templated",
+        "score": "Min-K% Prob (k=20%)",
+        "role": "specificity control (adapter, unseen sentences)",
+        "n_pairs": 505,
+        "paired_prob_orig_gt_para": 0.692079207920792,
+        "paired_ci": [
+          0.6546811013478697,
+          0.7313692357358889
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_templated_dev",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.5982668365846485,
+      "ci_low": 0.5814289039807804,
+      "ci_high": 0.6182797149390598,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_templated.jsonl",
+          "sha256": "7b7910d6b122e8ef9f83ad51968516bbff6cc58cfed2688c940bd64d86a9d9b0",
+          "bytes": 1770641
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "templated",
+        "score": "zlib-normalised log-likelihood",
+        "role": "specificity control (adapter, unseen sentences)",
+        "n_pairs": 505,
+        "paired_prob_orig_gt_para": 0.80990099009901,
+        "paired_ci": [
+          0.7763365814901028,
+          0.8466461584633853
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_templated_test",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.5828841319357293,
+      "ci_low": 0.5677275300028015,
+      "ci_high": 0.6024239091152614,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 65,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_templated.jsonl",
+          "sha256": "7b7910d6b122e8ef9f83ad51968516bbff6cc58cfed2688c940bd64d86a9d9b0",
+          "bytes": 1770641
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "templated",
+        "score": "Min-K% Prob (k=20%)",
+        "role": "specificity control (adapter, unseen sentences)",
+        "n_pairs": 501,
+        "paired_prob_orig_gt_para": 0.7534930139720559,
+        "paired_ci": [
+          0.7183902181562279,
+          0.7886612722004297
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_templated_test",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.5931410631830152,
+      "ci_low": 0.5785601759917733,
+      "ci_high": 0.6118123706341803,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 65,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_templated.jsonl",
+          "sha256": "7b7910d6b122e8ef9f83ad51968516bbff6cc58cfed2688c940bd64d86a9d9b0",
+          "bytes": 1770641
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "templated",
+        "score": "zlib-normalised log-likelihood",
+        "role": "specificity control (adapter, unseen sentences)",
+        "n_pairs": 501,
+        "paired_prob_orig_gt_para": 0.8423153692614771,
+        "paired_ci": [
+          0.7985190865650694,
+          0.8822412977513181
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_templated_test",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.5960255138425743,
+      "ci_low": 0.5841445819143921,
+      "ci_high": 0.6101005154489039,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 65,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_templated.jsonl",
+          "sha256": "beba3e2dd9ec51ba100f424647523503069e6c9c96ed016d1701dfa9937a0e8f",
+          "bytes": 2099884
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "base",
+        "mode": "templated",
+        "score": "Min-K% Prob (k=20%)",
+        "role": "audit target",
+        "n_pairs": 501,
+        "paired_prob_orig_gt_para": 0.7944111776447106,
+        "paired_ci": [
+          0.7606565263675074,
+          0.8285485448764979
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_templated_test",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.6199417532201067,
+      "ci_low": 0.6049675059152062,
+      "ci_high": 0.6367768075209805,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 65,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_templated.jsonl",
+          "sha256": "beba3e2dd9ec51ba100f424647523503069e6c9c96ed016d1701dfa9937a0e8f",
+          "bytes": 2099884
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "base",
+        "mode": "templated",
+        "score": "zlib-normalised log-likelihood",
+        "role": "audit target",
+        "n_pairs": 501,
+        "paired_prob_orig_gt_para": 0.9041916167664671,
+        "paired_ci": [
+          0.8669104949025191,
+          0.9379730576441103
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_templated_dev",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.6028271738064895,
+      "ci_low": 0.5904694805325101,
+      "ci_high": 0.6175006547714471,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_templated.jsonl",
+          "sha256": "beba3e2dd9ec51ba100f424647523503069e6c9c96ed016d1701dfa9937a0e8f",
+          "bytes": 2099884
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "base",
+        "mode": "templated",
+        "score": "Min-K% Prob (k=20%)",
+        "role": "reference (also not trained on)",
+        "n_pairs": 505,
+        "paired_prob_orig_gt_para": 0.8277227722772277,
+        "paired_ci": [
+          0.798368791658952,
+          0.8574377485825505
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_templated_dev",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.6285697480639153,
+      "ci_low": 0.6145027731476513,
+      "ci_high": 0.6460761640405928,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_templated.jsonl",
+          "sha256": "beba3e2dd9ec51ba100f424647523503069e6c9c96ed016d1701dfa9937a0e8f",
+          "bytes": 2099884
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "base",
+        "mode": "templated",
+        "score": "zlib-normalised log-likelihood",
+        "role": "reference (also not trained on)",
+        "n_pairs": 505,
+        "paired_prob_orig_gt_para": 0.9386138613861386,
+        "paired_ci": [
+          0.9134427863530216,
+          0.9614644429124463
+        ],
+        "headline": false
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_raw_test_nodup",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.5531792486957431,
+      "ci_low": 0.5410826618967653,
+      "ci_high": 0.5671063140379456,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 62,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_raw.jsonl",
+          "sha256": "be0bac1f28385019e9bf3ef2bc0134230bea2a686b85ad605be04ecf262be8cd",
+          "bytes": 3618819
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "raw",
+        "score": "Min-K% Prob (k=20%)",
+        "n_pairs": 479,
+        "role": "specificity control: adapter on sentences never in its SFT train inputs",
+        "paired_prob_orig_gt_para": 0.6889352818371608,
+        "paired_ci": [
+          0.6500969184890656,
+          0.7306948042692691
+        ]
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_raw_test_nodup",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.5985024472522348,
+      "ci_low": 0.5808936124648039,
+      "ci_high": 0.6200426807800175,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 62,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_raw.jsonl",
+          "sha256": "be0bac1f28385019e9bf3ef2bc0134230bea2a686b85ad605be04ecf262be8cd",
+          "bytes": 3618819
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "raw",
+        "score": "zlib-normalised log-likelihood",
+        "n_pairs": 479,
+        "role": "specificity control: adapter on sentences never in its SFT train inputs",
+        "paired_prob_orig_gt_para": 0.8162839248434238,
+        "paired_ci": [
+          0.7853092025442112,
+          0.850357633075036
+        ]
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_raw_dev_nodup",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.5487235996326906,
+      "ci_low": 0.5363160071963273,
+      "ci_high": 0.5619820876822784,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_raw.jsonl",
+          "sha256": "be0bac1f28385019e9bf3ef2bc0134230bea2a686b85ad605be04ecf262be8cd",
+          "bytes": 3618819
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "raw",
+        "score": "Min-K% Prob (k=20%)",
+        "n_pairs": 495,
+        "role": "specificity control: adapter on sentences never in its SFT train inputs",
+        "paired_prob_orig_gt_para": 0.6484848484848484,
+        "paired_ci": [
+          0.6084471447433569,
+          0.6884069811499478
+        ]
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_raw_dev_nodup",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.6076073870013264,
+      "ci_low": 0.5938721587364189,
+      "ci_high": 0.623731186536218,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_raw.jsonl",
+          "sha256": "be0bac1f28385019e9bf3ef2bc0134230bea2a686b85ad605be04ecf262be8cd",
+          "bytes": 3618819
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "raw",
+        "score": "zlib-normalised log-likelihood",
+        "n_pairs": 495,
+        "role": "specificity control: adapter on sentences never in its SFT train inputs",
+        "paired_prob_orig_gt_para": 0.797979797979798,
+        "paired_ci": [
+          0.7647030212863355,
+          0.8315110132364125
+        ]
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_templated_test_nodup",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.5816288283262364,
+      "ci_low": 0.5662691707756232,
+      "ci_high": 0.6006766485151263,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 62,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_templated.jsonl",
+          "sha256": "7b7910d6b122e8ef9f83ad51968516bbff6cc58cfed2688c940bd64d86a9d9b0",
+          "bytes": 1770641
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "templated",
+        "score": "Min-K% Prob (k=20%)",
+        "n_pairs": 479,
+        "role": "specificity control: adapter on sentences never in its SFT train inputs",
+        "paired_prob_orig_gt_para": 0.7421711899791231,
+        "paired_ci": [
+          0.7098645480276117,
+          0.7759035906926034
+        ]
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_templated_test_nodup",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.5976699892347053,
+      "ci_low": 0.5806285311181806,
+      "ci_high": 0.6190776798896611,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 62,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_templated.jsonl",
+          "sha256": "7b7910d6b122e8ef9f83ad51968516bbff6cc58cfed2688c940bd64d86a9d9b0",
+          "bytes": 1770641
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "templated",
+        "score": "zlib-normalised log-likelihood",
+        "n_pairs": 479,
+        "role": "specificity control: adapter on sentences never in its SFT train inputs",
+        "paired_prob_orig_gt_para": 0.8350730688935282,
+        "paired_ci": [
+          0.791742262752241,
+          0.8790757818765036
+        ]
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_templated_dev_nodup",
+      "metric": "auroc_orig_vs_para_minK",
+      "value": 0.5906601367207428,
+      "ci_low": 0.5719456623833298,
+      "ci_high": 0.6085969927780919,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_templated.jsonl",
+          "sha256": "7b7910d6b122e8ef9f83ad51968516bbff6cc58cfed2688c940bd64d86a9d9b0",
+          "bytes": 1770641
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "templated",
+        "score": "Min-K% Prob (k=20%)",
+        "n_pairs": 495,
+        "role": "specificity control: adapter on sentences never in its SFT train inputs",
+        "paired_prob_orig_gt_para": 0.6858585858585858,
+        "paired_ci": [
+          0.6490131259115216,
+          0.7238525804544959
+        ]
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "adapter_templated_dev_nodup",
+      "metric": "auroc_orig_vs_para_zlib",
+      "value": 0.6011794714825018,
+      "ci_low": 0.5832001004764069,
+      "ci_high": 0.6223384428855577,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 58,
+      "unit": "posting (cluster)",
+      "split": "dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_templated.jsonl",
+          "sha256": "7b7910d6b122e8ef9f83ad51968516bbff6cc58cfed2688c940bd64d86a9d9b0",
+          "bytes": 1770641
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "model": "adapter",
+        "mode": "templated",
+        "score": "zlib-normalised log-likelihood",
+        "n_pairs": 495,
+        "role": "specificity control: adapter on sentences never in its SFT train inputs",
+        "paired_prob_orig_gt_para": 0.806060606060606,
+        "paired_ci": [
+          0.773090542039679,
+          0.8426777902847938
+        ]
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_vs_paraphrase",
+      "metric": "H11_verdict",
+      "value": 0.5789100441830909,
+      "ci_low": 0.5694488935063293,
+      "ci_high": 0.5899679152512053,
+      "ci_method": "posting-cluster percentile bootstrap, n_boot=10000, seed=42",
+      "n_units": 65,
+      "unit": "posting (cluster)",
+      "split": "test",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "lower",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_raw.jsonl",
+          "sha256": "12a9280ac1053a3f3d22df9aef270408cbd265db08de66c157f986d70e705d3f",
+          "bytes": 3876237
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/adapter_raw.jsonl",
+          "sha256": "be0bac1f28385019e9bf3ef2bc0134230bea2a686b85ad605be04ecf262be8cd",
+          "bytes": 3618819
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "verdict": "NOT SUPPORTED",
+        "rule": "H11: upper 95% CI bound of AUROC(test vs paraphrase) < 0.60 for the base model (per score with demonstrated power) AND positive control lower CI bound of AUROC(train vs paraphrase) under the adapter > 0.60; positive control fails -> INCONCLUSIVE; test lower bound >= 0.60 -> contamination flagged",
+        "family": "H11",
+        "per_score": {
+          "minK": {
+            "test_auroc": 0.5789100441830909,
+            "test_ci": [
+              0.5694488935063293,
+              0.5899679152512053
+            ],
+            "control_auroc": 0.6966451471770296,
+            "control_ci": [
+              0.6865860888947672,
+              0.7073993570448264
+            ],
+            "powered": true,
+            "test_ok": true,
+            "flagged": false
+          },
+          "zlib": {
+            "test_auroc": 0.6238660403743411,
+            "test_ci": [
+              0.610384150126357,
+              0.6394408319937824
+            ],
+            "control_auroc": 0.7847042045250281,
+            "control_ci": [
+              0.7727729985592179,
+              0.7971754215153741
+            ],
+            "powered": true,
+            "test_ok": false,
+            "flagged": true
+          }
+        },
+        "contamination_flagged": true,
+        "powered_scores": [
+          "minK",
+          "zlib"
+        ],
+        "paired_reading": {
+          "verdict": "NOT SUPPORTED",
+          "per_score": {
+            "minK": {
+              "test_auroc": 0.7644710578842315,
+              "test_ci": [
+                0.7319911827594849,
+                0.797775550102739
+              ],
+              "control_auroc": 0.9792817679558011,
+              "control_ci": [
+                0.9688081936685289,
+                0.9884169884169884
+              ],
+              "powered": true,
+              "test_ok": false,
+              "flagged": true
+            },
+            "zlib": {
+              "test_auroc": 0.9021956087824351,
+              "test_ci": [
+                0.8702923216103133,
+                0.9311740890688259
+              ],
+              "control_auroc": 0.994475138121547,
+              "control_ci": [
+                0.9897852818102076,
+                0.9981900452488688
+              ],
+              "powered": true,
+              "test_ok": false,
+              "flagged": true
+            }
+          },
+          "contamination_flagged": true,
+          "powered_scores": [
+            "minK",
+            "zlib"
+          ]
+        }
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_test_vs_dev",
+      "metric": "auroc_diff_test_minus_dev_minK",
+      "value": 0.004135022126429799,
+      "ci_low": -0.012357475368574986,
+      "ci_high": 0.020844946887680824,
+      "ci_method": "independent posting-cluster bootstrap per split, n_boot=10000, seed=42",
+      "n_units": 123,
+      "unit": "posting (cluster)",
+      "split": "test-vs-dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_raw.jsonl",
+          "sha256": "12a9280ac1053a3f3d22df9aef270408cbd265db08de66c157f986d70e705d3f",
+          "bytes": 3876237
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "score": "Min-K% Prob (k=20%)",
+        "paired_prob_diff": -0.005825971818738784,
+        "paired_ci": [
+          -0.05829975471710657,
+          0.04810459624754718
+        ],
+        "note": "descriptive; dev is the reference split for the paraphrase fluency floor. ~0 means the audit statistic is not higher on test than on dev, i.e. the test value is the floor, not memorisation"
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_test_vs_dev",
+      "metric": "auroc_diff_test_minus_dev_zlib",
+      "value": -0.005327175976996945,
+      "ci_low": -0.02558963027440911,
+      "ci_high": 0.013444054503189575,
+      "ci_method": "independent posting-cluster bootstrap per split, n_boot=2000, seed=42",
+      "n_units": 123,
+      "unit": "posting (cluster)",
+      "split": "test-vs-dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_raw.jsonl",
+          "sha256": "12a9280ac1053a3f3d22df9aef270408cbd265db08de66c157f986d70e705d3f",
+          "bytes": 3876237
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "score": "zlib-normalised log-likelihood",
+        "paired_prob_diff": -0.02453706448489168,
+        "paired_ci": [
+          -0.06065629655235872,
+          0.01108991916572063
+        ],
+        "note": "descriptive; dev is the reference split for the paraphrase fluency floor. ~0 means the audit statistic is not higher on test than on dev, i.e. the test value is the floor, not memorisation"
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "anchor_all",
+      "metric": "exact_span_f1_by_sft_overlap",
+      "value": 0.6714000443754161,
+      "ci_low": 0.6473228100117138,
+      "ci_high": 0.6958515782046056,
+      "ci_method": "sentence percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 974,
+      "unit": "sentence",
+      "split": "test",
+      "dataset": "SkillSpan(HF) test, 974 gold-bearing sentences",
+      "direction": "higher",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl",
+          "sha256": "b4c75aa87bc9ce70267af4ceebab06b831ca356ff3fe5c41740c8d348a5cf9c1",
+          "bytes": 1552402
+        },
+        {
+          "path": "data/skillgraphlm/mistral_sft/train.jsonl",
+          "sha256": "54dbe6156c7a5cf2e952d6d511f52581e1cf2ffeda0341bdb7d7280d2e157c81",
+          "bytes": 2034659
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "group": "all",
+        "note": "descriptive; overlap = sentence text occurs verbatim in the adapter's SFT train inputs"
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "anchor_overlap",
+      "metric": "exact_span_f1_by_sft_overlap",
+      "value": 0.6808510638297872,
+      "ci_low": 0.5745826966027978,
+      "ci_high": 0.7831418457334492,
+      "ci_method": "sentence percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 52,
+      "unit": "sentence",
+      "split": "test",
+      "dataset": "SkillSpan(HF) test, 974 gold-bearing sentences",
+      "direction": "higher",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl",
+          "sha256": "b4c75aa87bc9ce70267af4ceebab06b831ca356ff3fe5c41740c8d348a5cf9c1",
+          "bytes": 1552402
+        },
+        {
+          "path": "data/skillgraphlm/mistral_sft/train.jsonl",
+          "sha256": "54dbe6156c7a5cf2e952d6d511f52581e1cf2ffeda0341bdb7d7280d2e157c81",
+          "bytes": 2034659
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "group": "overlap",
+        "note": "descriptive; overlap = sentence text occurs verbatim in the adapter's SFT train inputs"
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "anchor_nonoverlap",
+      "metric": "exact_span_f1_by_sft_overlap",
+      "value": 0.6709886547811994,
+      "ci_low": 0.6455575838966054,
+      "ci_high": 0.6955723760045546,
+      "ci_method": "sentence percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 922,
+      "unit": "sentence",
+      "split": "test",
+      "dataset": "SkillSpan(HF) test, 974 gold-bearing sentences",
+      "direction": "higher",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl",
+          "sha256": "b4c75aa87bc9ce70267af4ceebab06b831ca356ff3fe5c41740c8d348a5cf9c1",
+          "bytes": 1552402
+        },
+        {
+          "path": "data/skillgraphlm/mistral_sft/train.jsonl",
+          "sha256": "54dbe6156c7a5cf2e952d6d511f52581e1cf2ffeda0341bdb7d7280d2e157c81",
+          "bytes": 2034659
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "group": "nonoverlap",
+        "note": "descriptive; overlap = sentence text occurs verbatim in the adapter's SFT train inputs"
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "anchor_nonoverlap_vs_overlap",
+      "metric": "exact_span_f1_diff_nonoverlap_minus_overlap",
+      "value": -0.009862409048587817,
+      "ci_low": -0.10387621394035829,
+      "ci_high": 0.0969181112238246,
+      "ci_method": "independent sentence bootstrap per group, n_boot=2000",
+      "n_units": 974,
+      "unit": "sentence",
+      "split": "test",
+      "dataset": "SkillSpan(HF) test, 974 gold-bearing sentences",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl",
+          "sha256": "b4c75aa87bc9ce70267af4ceebab06b831ca356ff3fe5c41740c8d348a5cf9c1",
+          "bytes": 1552402
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "all_minus_nonoverlap": 0.0004113895942167156,
+        "n_overlap": 52,
+        "n_nonoverlap": 922
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "anchor_all",
+      "metric": "token_f1_by_sft_overlap",
+      "value": 0.7879996261565781,
+      "ci_low": 0.7702116421004459,
+      "ci_high": 0.8051191938069459,
+      "ci_method": "sentence percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 974,
+      "unit": "sentence",
+      "split": "test",
+      "dataset": "SkillSpan(HF) test, 974 gold-bearing sentences",
+      "direction": "higher",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl",
+          "sha256": "b4c75aa87bc9ce70267af4ceebab06b831ca356ff3fe5c41740c8d348a5cf9c1",
+          "bytes": 1552402
+        },
+        {
+          "path": "data/skillgraphlm/mistral_sft/train.jsonl",
+          "sha256": "54dbe6156c7a5cf2e952d6d511f52581e1cf2ffeda0341bdb7d7280d2e157c81",
+          "bytes": 2034659
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "group": "all",
+        "note": "descriptive; overlap = sentence text occurs verbatim in the adapter's SFT train inputs"
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "anchor_overlap",
+      "metric": "token_f1_by_sft_overlap",
+      "value": 0.8089131805759934,
+      "ci_low": 0.7545995427342208,
+      "ci_high": 0.8599062162129328,
+      "ci_method": "sentence percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 52,
+      "unit": "sentence",
+      "split": "test",
+      "dataset": "SkillSpan(HF) test, 974 gold-bearing sentences",
+      "direction": "higher",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl",
+          "sha256": "b4c75aa87bc9ce70267af4ceebab06b831ca356ff3fe5c41740c8d348a5cf9c1",
+          "bytes": 1552402
+        },
+        {
+          "path": "data/skillgraphlm/mistral_sft/train.jsonl",
+          "sha256": "54dbe6156c7a5cf2e952d6d511f52581e1cf2ffeda0341bdb7d7280d2e157c81",
+          "bytes": 2034659
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "group": "overlap",
+        "note": "descriptive; overlap = sentence text occurs verbatim in the adapter's SFT train inputs"
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "anchor_nonoverlap",
+      "metric": "token_f1_by_sft_overlap",
+      "value": 0.786912824994538,
+      "ci_low": 0.7673662574515454,
+      "ci_high": 0.8052313544960931,
+      "ci_method": "sentence percentile bootstrap, n_boot=2000, seed=42",
+      "n_units": 922,
+      "unit": "sentence",
+      "split": "test",
+      "dataset": "SkillSpan(HF) test, 974 gold-bearing sentences",
+      "direction": "higher",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl",
+          "sha256": "b4c75aa87bc9ce70267af4ceebab06b831ca356ff3fe5c41740c8d348a5cf9c1",
+          "bytes": 1552402
+        },
+        {
+          "path": "data/skillgraphlm/mistral_sft/train.jsonl",
+          "sha256": "54dbe6156c7a5cf2e952d6d511f52581e1cf2ffeda0341bdb7d7280d2e157c81",
+          "bytes": 2034659
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "group": "nonoverlap",
+        "note": "descriptive; overlap = sentence text occurs verbatim in the adapter's SFT train inputs"
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "anchor_nonoverlap_vs_overlap",
+      "metric": "token_f1_diff_nonoverlap_minus_overlap",
+      "value": -0.02200035558145541,
+      "ci_low": -0.07931150643475908,
+      "ci_high": 0.03575312900151043,
+      "ci_method": "independent sentence bootstrap per group, n_boot=2000",
+      "n_units": 974,
+      "unit": "sentence",
+      "split": "test",
+      "dataset": "SkillSpan(HF) test, 974 gold-bearing sentences",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl",
+          "sha256": "b4c75aa87bc9ce70267af4ceebab06b831ca356ff3fe5c41740c8d348a5cf9c1",
+          "bytes": 1552402
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "all_minus_nonoverlap": 0.0010868011620401852,
+        "n_overlap": 52,
+        "n_nonoverlap": 922
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_test_vs_dev",
+      "metric": "mean_diff_mean_ll",
+      "value": 0.032018795293780045,
+      "ci_low": -0.08946558831613949,
+      "ci_high": 0.14522663849107662,
+      "ci_method": "independent posting-cluster bootstrap per split, n_boot=2000",
+      "n_units": 4283,
+      "unit": "sentence (posting-cluster CI)",
+      "split": "test-vs-dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_raw.jsonl",
+          "sha256": "12a9280ac1053a3f3d22df9aef270408cbd265db08de66c157f986d70e705d3f",
+          "bytes": 3876237
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "auroc_test_gt_dev": 0.5116700268846545,
+        "auroc_ci": [
+          0.48189676696118733,
+          0.5383266517721057
+        ],
+        "n_test": 2212,
+        "n_dev": 2071,
+        "note": "descriptive: positive = test sentences MORE likely than dev under the base model; confounded by sentence length/content"
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_test_vs_dev",
+      "metric": "mean_diff_minK",
+      "value": 0.04490229489443287,
+      "ci_low": -0.11509190050194089,
+      "ci_high": 0.19800564422586506,
+      "ci_method": "independent posting-cluster bootstrap per split, n_boot=2000",
+      "n_units": 4283,
+      "unit": "sentence (posting-cluster CI)",
+      "split": "test-vs-dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_raw.jsonl",
+          "sha256": "12a9280ac1053a3f3d22df9aef270408cbd265db08de66c157f986d70e705d3f",
+          "bytes": 3876237
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "auroc_test_gt_dev": 0.5141967390896239,
+        "auroc_ci": [
+          0.48604531818887076,
+          0.5411001938559037
+        ],
+        "n_test": 2212,
+        "n_dev": 2071,
+        "note": "descriptive: positive = test sentences MORE likely than dev under the base model; confounded by sentence length/content"
+      }
+    },
+    {
+      "layer": "L16_contamination",
+      "system": "base_test_vs_dev",
+      "metric": "mean_diff_zlib",
+      "value": 0.018197499622322755,
+      "ci_low": -0.0032854017161893954,
+      "ci_high": 0.04051592464757433,
+      "ci_method": "independent posting-cluster bootstrap per split, n_boot=2000",
+      "n_units": 4283,
+      "unit": "sentence (posting-cluster CI)",
+      "split": "test-vs-dev",
+      "dataset": "SkillSpan(HF) train/dev/test sentences (>= 6 tokens) vs rule-based paraphrases",
+      "direction": "none",
+      "status": "measured",
+      "reason": "",
+      "provenance": [
+        {
+          "path": "inputs/evals/research/L16_contamination/sentences.jsonl",
+          "sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+          "bytes": 3538075
+        },
+        {
+          "path": "inputs/evals/research/L16_contamination/MANIFEST.json",
+          "sha256": "763b7615342775d16dc794749d3b44738a22fcd1e9ceb91833c3875a0dd94bd6",
+          "bytes": 5391
+        },
+        {
+          "path": "artifacts/skillgraphlm/evals_gpu/l16_scores/base_raw.jsonl",
+          "sha256": "12a9280ac1053a3f3d22df9aef270408cbd265db08de66c157f986d70e705d3f",
+          "bytes": 3876237
+        }
+      ],
+      "caveats": [],
+      "details": {
+        "auroc_test_gt_dev": 0.5289350568384729,
+        "auroc_ci": [
+          0.4952419750454623,
+          0.5633712442408901
+        ],
+        "n_test": 2212,
+        "n_dev": 2071,
+        "note": "descriptive: positive = test sentences MORE likely than dev under the base model; confounded by sentence length/content"
+      }
+    }
+  ]
+}

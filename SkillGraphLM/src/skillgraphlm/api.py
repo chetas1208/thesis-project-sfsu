@@ -69,6 +69,8 @@ __all__ = [
 RESULT_SCHEMA = "skillgraphlm.extraction/1"
 ANALYSIS_SCHEMA = "skillgraphlm.analysis/1"
 CONFIG_SCHEMA = "skillgraphlm.config/1"
+#: schema ids written before the SkillLLM_v2 -> SkillGraphLM rename; configs saved with them still load (D-R1-04)
+LEGACY_CONFIG_SCHEMAS = ("skillllm.config/1",)
 
 #: Link methods attached by default. ``bm25`` is excluded because the BM25 fallback of the taxonomy linker
 #: returns *some* entry for almost any string (see docs/INFERENCE_AND_EVALS.md section 0, item 7); it can be
@@ -815,7 +817,7 @@ class SkillGraphLM:
             cfg = json.loads(p.read_text(encoding="utf-8"))
             base_dir = p.resolve().parent
         cfg.update(overrides)
-        if cfg.get("schema") != CONFIG_SCHEMA:
+        if cfg.get("schema") not in (CONFIG_SCHEMA, *LEGACY_CONFIG_SCHEMAS):
             raise ConfigError(f"Unsupported config schema {cfg.get('schema')!r}; expected {CONFIG_SCHEMA!r}.")
 
         def fix(raw: str | None) -> str | None:

@@ -1,11 +1,11 @@
 # Evaluation card — SkillGraphLM research evaluation (proposed name: SkillGraphLM)
 
-Generated 2026-11-18T08:53:24+00:00 by `python -m skillgraphlm.evals.research.repro_card` (re-runnable). Machine-readable twin: `eval_card.json` (complete lists; this page abbreviates long lists).
+Generated 2026-11-18T10:00:32+00:00 by `python -m skillgraphlm.evals.research.repro_card` (re-runnable). Machine-readable twin: `eval_card.json` (complete lists; this page abbreviates long lists).
 
 ## 1. Code version
 
-- Repository `/home/923873155/Sem 4 Research`, branch `main`, commit `a5acd1c72840cbdda76c7972089448db65d3b492` (2026-11-18T08:43:11+00:00).
-- Working tree dirty: **True** (35 entries under SkillGraphLM). The evaluation code is uncommitted, so the commit alone does not identify it. The file hashes below and in `intermediate_outputs` do.
+- Repository `/usr/data/models/skillgraphlm_wt`, branch `rename/skillgraphlm`, commit `ad63ff02df63b295f759ee72d95c7f557d0605c1` (2026-11-18T09:11:04+00:00).
+- Working tree dirty: **True** (130 entries under SkillGraphLM). The evaluation code is uncommitted, so the commit alone does not identify it. The file hashes below and in `intermediate_outputs` do.
 
 ## 2. Datasets
 
@@ -19,7 +19,7 @@ SkillSpan (HF export, CC-BY-4.0, Zhang et al. 2022):
 | data/source/skillspan_hf/test.json | 1116219 | 8438eda34939a5877b984ea5daf9e6ff39b2d5c7e3d73cca0499d3de3784d24a |
 | data/source/skillspan_hf/train.json | 2207996 | 5e884c3426087d14fc437d328eb72132082edbfe1e776292ae0e6e9b36c1e1f6 |
 
-Derived SkillGraphLM data: 11 files; course benchmark inputs: 5 files; eval inputs: 72 files (hashes in JSON).
+Derived SkillGraphLM data: 11 files; course benchmark inputs: 5 files; eval inputs: 81 files (hashes in JSON).
 
 | file | sha256 |
 |---|---|
@@ -59,7 +59,7 @@ External datasets (`data/external/MANIFEST.jsonl`, sha256 `6b5fe2f8f7895c9fa8bb5
 
 ## 3. Models and adapters
 
-- Base model: `mistralai/Mistral-Small-3.1-24B-Instruct-2503` (local `/home/923873155/Sem 4 Research/SkillGraphLM/models/mistral-small-3.1-24b-instruct-2503` -> `/usr/data/models/skillgraphlm/models/mistral-small-3.1-24b-instruct-2503`); revision: not recorded locally (plain snapshot directory, no HF cache metadata).
+- Base model: `mistralai/Mistral-Small-3.1-24B-Instruct-2503` (local `/usr/data/models/skillgraphlm_wt/SkillGraphLM/models/mistral-small-3.1-24b-instruct-2503` -> `/usr/data/models/skillllm-v2/models/mistral-small-3.1-24b-instruct-2503`); revision: not recorded locally (plain snapshot directory, no HF cache metadata).
 - Base config/tokenizer hashes: SYSTEM_PROMPT.txt=33a5139b633a, chat_template.json=d4b1a286509c, config.json=ce3ec410cac7, generation_config.json=8e8cb26b98a0, model.safetensors.index.json=664a049408e8, params.json=23febf6d98a7, preprocessor_config.json=0f1a312ed75c, processor_config.json=4ceef0d0cbf0, special_tokens_map.json=c98562eff7be, tekken.json=c604f35d1035, tokenizer.json=b76085f99233, tokenizer_config.json=85d2cc5ea2cd
 - Base weights: 11 safetensors files, not hashed in this run (pass --hash-base-weights; ~96 GB).
 
@@ -102,6 +102,10 @@ Hugging Face cache revisions used by the evaluation (models downloaded by agents
 | artifacts/skillgraphlm/evals_gpu/bert_fair/runs/jjzha__jobbert-base-cased_s43/predictions.jsonl | 3569 | 1693f04045f0ae2a | 2026-11-17T23:42:48+00:00 |
 | artifacts/skillgraphlm/evals_gpu/bert_fair/runs/jjzha__jobbert-base-cased_s44/predictions.jsonl | 3569 | 915542e7737d74d9 | 2026-11-17T23:49:20+00:00 |
 | artifacts/skillgraphlm/evals_gpu/bert_fair/smoke/runs/jjzha__jobbert-base-cased_s42/predictions.jsonl | 200 | d5ff44a50c7369f6 | 2026-11-17T21:03:13+00:00 |
+| artifacts/skillgraphlm/evals_gpu/l15_anchor/shards/shard0of2/predictions.jsonl | 423 | 42692c1cac2fdb70 | 2026-11-18T10:00:38+00:00 |
+| artifacts/skillgraphlm/evals_gpu/l15_anchor/shards/shard1of2/predictions.jsonl | 419 | b45f27c4685f386d | 2026-11-18T10:00:38+00:00 |
+| artifacts/skillgraphlm/evals_gpu/l15_bert_fair/predictions.jsonl | 3029 | eae57b032ad8addc | 2026-11-18T09:39:42+00:00 |
+| artifacts/skillgraphlm/evals_gpu/l15_token_lookup/predictions.jsonl | 3029 | 8888fe341e78db8e | 2026-11-18T09:19:33+00:00 |
 | artifacts/skillgraphlm/evals_gpu/robustness_anchor/predictions.jsonl | 1373 | dbdd5e09cbbbab13 | 2026-11-18T01:16:03+00:00 |
 | artifacts/skillgraphlm/evals_gpu/robustness_anchor/shards/shard0of2/predictions.jsonl | 687 | d5b604b17996deab | 2026-11-18T01:16:01+00:00 |
 | artifacts/skillgraphlm/evals_gpu/robustness_anchor/shards/shard1of2/predictions.jsonl | 686 | 4a2bb8054b6579c2 | 2026-11-18T01:12:20+00:00 |
@@ -166,15 +170,15 @@ The shipped anchor and loop-v1/v2 adapters were trained and evaluated with the `
 
 ## 7. Seeds
 
-- Layer seeds: {'L01_extraction': 42, 'L02_generalization': 42, 'L03_robustness': 42, 'L04_calibration': 42, 'L05_wrapper': 42, 'L06_linking': 42, 'L07_compaction': 42, 'L08_graph_retrieval': 42, 'L09_course_rec': 42, 'L10_significance': 42, 'L11_human_eval': 42, 'L12_systems': 42}
+- Layer seeds: {'L01_extraction': 42, 'L02_generalization': 42, 'L03_robustness': 42, 'L04_calibration': 42, 'L05_wrapper': 42, 'L06_linking': 42, 'L07_compaction': 42, 'L08_graph_retrieval': 42, 'L09_course_rec': 42, 'L10_significance': 42, 'L11_human_eval': 42, 'L12_systems': 42, 'L17_review_budget': 42}
 - Training config seeds: {'artifacts/skillgraphlm/mistral_lora/model/mistral_lora_train_config.yaml': 42}
 - Bootstrap: seed 42, 2,000 resamples (10,000 headline); recommender benchmark seed 20260101, split salt `skillllm-recsys-loop-v1`.
 
 ## 8. Software environment
 
 - **cpu_miniconda** `/opt/miniconda/bin/python` Python 3.13.12; pip freeze `reports/skillgraphlm/evals/repro/env_cpu_miniconda.txt` (sha256 adb2d7254e1a). Key packages: numpy 2.5.2; scipy 1.17.1; scikit-learn 1.8.0; torch 2.5.1+cu121; transformers 5.14.1; peft 0.19.1; accelerate 1.13.0; sentence-transformers 5.4.1; networkx 3.6.1; matplotlib 3.10.9; pytest 9.0.3
-- **gpu_venv** `/home/923873155/Sem 4 Research/SkillLLM_v2/.venv/bin/python` Python 3.12.3; pip freeze `reports/skillgraphlm/evals/repro/env_gpu_venv.txt` (sha256 05ed077eeaf9). Key packages: numpy 1.26.3; scipy 1.16.3; scikit-learn 1.8.0; torch 2.6.0; transformers 5.8.0.dev0; peft 0.11.1; bitsandbytes 0.49.2; accelerate 1.9.0; gliner 0.2.8; networkx 3.6.1; matplotlib 3.10.9
-- torch / CUDA / cuDNN / cuda_available (GPU venv; availability as seen by the card process, which the CPU launcher runs without GPUs): `2.6.0+cu124 12.4 91900 False`
+- **gpu_venv** `/usr/data/models/skillgraphlm_wt/SkillGraphLM/.venv/bin/python` Python ?; pip freeze `not captured` (sha256 ). Key packages: 
+- torch / CUDA / cuDNN / cuda_available (GPU venv; availability as seen by the card process, which the CPU launcher runs without GPUs): ``
 - nvidia-smi: `0, NVIDIA GeForce RTX 3090, 535.288.01, 24576 MiB, 00000000:1A:00.0
 1, NVIDIA GeForce RTX 3090, 535.288.01, 24576 MiB, 00000000:68:00.0`
 - nvcc: `Build cuda_12.2.r12.2/compiler.32965470_0`
@@ -182,7 +186,7 @@ The shipped anchor and loop-v1/v2 adapters were trained and evaluated with the `
 ## 9. Hardware
 
 - Host `srva`, Linux-6.8.0-147-generic-x86_64-with-glibc2.39
-- CPU: CPU(s):                                  20 | Model name:                              Intel(R) Core(TM) i9-10900X CPU @ 3.70GHz | Thread(s) per core:                      2 | Socket(s):                               1 | CPU(s) scaling MHz:                      89%
+- CPU: CPU(s):                                  20 | Model name:                              Intel(R) Core(TM) i9-10900X CPU @ 3.70GHz | Thread(s) per core:                      2 | Socket(s):                               1 | CPU(s) scaling MHz:                      91%
 - MemTotal:       131571780 kB
 - GPUs: 0, NVIDIA GeForce RTX 3090, 24576 MiB | 1, NVIDIA GeForce RTX 3090, 24576 MiB
 - /usr/data: /dev/mapper/data--vg-data--lv  2.7T  594G  2.2T  22% /usr/data
@@ -191,25 +195,65 @@ The shipped anchor and loop-v1/v2 adapters were trained and evaluated with the `
 
 | layer | command | utc | git | status |
 |---|---|---|---|---|
-| L01_extraction | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.extraction_full | 2026-11-18T06:54:54+00:00 | 54aab906d548 dirty | present |
-| L02_generalization | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.generalization | 2026-11-18T06:58:38+00:00 | 54aab906d548 dirty | present |
-| L03_robustness | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.robustness | 2026-11-18T07:35:14+00:00 | 54aab906d548 dirty | present |
-| L04_calibration | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.calibration_selective | 2026-11-18T07:08:45+00:00 | 54aab906d548 dirty | present |
-| L05_wrapper | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.wrapper_contribution | 2026-11-17T21:26:54+00:00 | 54aab906d548 dirty | present |
-| L06_linking | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.linking_eval --seed 42 --n-boot 2000 | 2026-11-18T08:23:32+00:00 | 54aab906d548 dirty | present |
-| L07_compaction | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.compaction --seed 42 --n-boot 2000 --n-profiles 120 | 2026-11-17T21:16:49+00:00 | 54aab906d548 dirty | present |
-| L08_graph_retrieval | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.graph_retrieval --seed 42 --n-boot 2000 | 2026-11-18T07:08:07+00:00 | 54aab906d548 dirty | present |
-| L09_course_rec | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.course_rec --seed 42 --n-boot 2000 | 2026-11-18T07:14:29+00:00 | 54aab906d548 dirty | present |
-| L10_significance | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.significance | 2026-11-18T08:53:17+00:00 | a5acd1c72840 dirty | present |
-| L11_human_eval | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.human_eval_samples --seed 42 --n-boot 2000 | 2026-11-18T08:25:23+00:00 | 54aab906d548 dirty | present |
-| L12_systems | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.systems | 2026-11-18T07:42:00+00:00 | 54aab906d548 dirty | present |
+| L01_extraction | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.extraction_full --seed 42 | 2026-11-18T09:16:18+00:00 | ad63ff02df63 dirty | present |
+| L02_generalization | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.generalization --seed 42 | 2026-11-18T09:16:29+00:00 | ad63ff02df63 dirty | present |
+| L03_robustness | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.robustness --seed 42 | 2026-11-18T09:16:56+00:00 | ad63ff02df63 dirty | present |
+| L04_calibration | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.calibration_selective --seed 42 | 2026-11-18T09:31:26+00:00 | ad63ff02df63 dirty | present |
+| L05_wrapper | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.wrapper_contribution --seed 42 | 2026-11-18T09:35:27+00:00 | ad63ff02df63 dirty | present |
+| L06_linking | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.linking_eval --seed 42 | 2026-11-18T09:46:38+00:00 | ad63ff02df63 dirty | present |
+| L07_compaction | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.compaction --seed 42 | 2026-11-18T09:47:50+00:00 | ad63ff02df63 dirty | present |
+| L08_graph_retrieval | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.graph_retrieval --seed 42 | 2026-11-18T09:52:55+00:00 | ad63ff02df63 dirty | present |
+| L09_course_rec | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.course_rec --seed 42 | 2026-11-18T09:57:05+00:00 | ad63ff02df63 dirty | present |
+| L10_significance | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.significance --seed 42 | 2026-11-18T10:00:26+00:00 | ad63ff02df63 dirty | present |
+| L11_human_eval | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.human_eval_samples --seed 42 | 2026-11-18T09:57:17+00:00 | ad63ff02df63 dirty | present |
+| L12_systems | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.systems --seed 42 | 2026-11-18T09:57:15+00:00 | ad63ff02df63 dirty | present |
+| L13_decision_fidelity |  |  |  | missing |
+| L14_counterfactual_learning |  |  |  | missing |
+| L15_metamorphic |  |  |  | missing |
+| L16_contamination |  |  |  | missing |
+| L17_review_budget | PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.review_budget | 2026-11-18T09:16:23+00:00 | ad63ff02df63 dirty | present |
 | (all) | bash scripts/evals/run_research_evals.sh [--smoke] | - | - | runner |
 
 Heavy jobs run through `/home/923873155/server-guardrails/bin/guardrails run cpu|--ram 16 gpu0|gpu1 -- <cmd>`; GPU jobs (anchor re-inference, fair BERT-family baselines, robustness) are listed with their logs in `Progress.md`.
 
+### 10b. SGE layers L13-L17: inputs, outputs, commands, GPU markers
+
+- **L13_decision_fidelity** (missing; records {}) command: `n/a`
+- **L14_counterfactual_learning** (missing; records {}) command: `n/a`
+- **L15_metamorphic** (missing; records {}) command: `n/a`
+- **L16_contamination** (missing; records {}) command: `n/a`
+- **L17_review_budget** (present; records {'measured': 337, 'not_available': 1}) command: `PYTHONPATH=src /opt/miniconda/bin/python -m skillgraphlm.evals.research.review_budget`
+  - inputs: `artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl`=b4c75aa87bc9; `artifacts/skillgraphlm/safe_wrapper/predictions.jsonl`=945e748c0ba0; `data/source/skillspan_hf/test.json`=8438eda34939; `reports/skillgraphlm/evals/L04_calibration/results.json`=26c885dc4846
+  - outputs: `REPORT.md`=fc1d1aaf79db; `by_label.json`=0f5f9062686d; `results.json`=449960e921c1; `review_budget.png`=b95839da57ac; `review_curve.csv`=c5866526ca48
+
+GPU/heavy job markers (DONE.json) and their hashes:
+
+| job | status | completed_utc | sha256 |
+|---|---|---|---|
+| anchor_dev_logprobs | complete | 2026-11-17T22:47:08+00:00 | 911a5a23c9dad666 |
+| anchor_test_logprobs | complete | 2026-11-17T22:53:28+00:00 | b6b7a064b85426c9 |
+| anchor_test_nospan | complete | 2026-11-17T23:24:15+00:00 | 710f995fdd56467a |
+| bert_fair | complete | 2026-11-18T06:56:26+00:00 | 7ac5f131f2bafb14 |
+| l15 | complete | 2026-11-18T09:39:42+00:00 | f9c7859bf2dfcdd1 |
+| l15 | complete | 2026-11-18T09:19:33+00:00 | b8d8186dba32fc74 |
+| robustness_anchor | complete | 2026-11-18T01:16:03+00:00 | 382d5e1f43c7cd15 |
+| robustness | complete | 2026-11-18T07:03:42+00:00 | d782ca9adcf8a787 |
+| robustness | complete | 2026-11-17T21:49:06+00:00 | bbcdc3c547e3945f |
+| robustness | complete | 2026-11-18T07:21:47+00:00 | 41ba73cd38574210 |
+| robustness | complete | 2026-11-17T21:25:44+00:00 | 3cd370dac79bd41d |
+| test974 | complete | 2026-11-18T07:31:34+00:00 | f8fc5ae6a9936b9f |
+| test974 | complete | 2026-11-17T21:38:23+00:00 | 609afd23a7eb6309 |
+| test974 | complete | 2026-11-17T21:52:54+00:00 | b2e6732b6a212fd3 |
+| test974 | complete | 2026-11-17T21:20:17+00:00 | 469b52a67d435780 |
+| xdata_anchor | complete | 2026-11-18T01:46:06+00:00 | 95832f3b789391f6 |
+| xdata | complete | 2026-11-18T07:07:02+00:00 | 78aa1ac0e22fadae |
+| xdata | complete | 2026-11-17T21:55:21+00:00 | 04046cd93fe7c614 |
+| xdata | complete | 2026-11-18T07:27:58+00:00 | 8f2b26ffed7c768b |
+| xdata | complete | 2026-11-17T21:49:08+00:00 | 8e4446e1b9828f0a |
+
 ## 11. Intermediate outputs
 
-463 files under `reports/skillgraphlm/evals/`, `inputs/evals/research/` and `artifacts/skillgraphlm/evals_gpu/`, each with sha256 in `eval_card.json` (`intermediate_outputs.files`). GPU jobs with DONE.json: ['artifacts/skillgraphlm/evals_gpu/anchor_dev_logprobs/DONE.json', 'artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/DONE.json', 'artifacts/skillgraphlm/evals_gpu/anchor_test_nospan/DONE.json', 'artifacts/skillgraphlm/evals_gpu/bert_fair/DONE.json', 'artifacts/skillgraphlm/evals_gpu/robustness_anchor/DONE.json', 'artifacts/skillgraphlm/evals_gpu/robustness_bert_fair/DONE.json', 'artifacts/skillgraphlm/evals_gpu/robustness_gliner_zeroshot/DONE.json', 'artifacts/skillgraphlm/evals_gpu/robustness_safe_wrapper/DONE.json', 'artifacts/skillgraphlm/evals_gpu/robustness_token_lookup/DONE.json', 'artifacts/skillgraphlm/evals_gpu/test974_bert_fair/DONE.json', 'artifacts/skillgraphlm/evals_gpu/test974_gliner_zeroshot/DONE.json', 'artifacts/skillgraphlm/evals_gpu/test974_safe_wrapper/DONE.json', 'artifacts/skillgraphlm/evals_gpu/test974_token_lookup/DONE.json', 'artifacts/skillgraphlm/evals_gpu/xdata_anchor/DONE.json', 'artifacts/skillgraphlm/evals_gpu/xdata_bert_fair/DONE.json', 'artifacts/skillgraphlm/evals_gpu/xdata_gliner_zeroshot/DONE.json', 'artifacts/skillgraphlm/evals_gpu/xdata_safe_wrapper/DONE.json', 'artifacts/skillgraphlm/evals_gpu/xdata_token_lookup/DONE.json'].
+389 files under `reports/skillgraphlm/evals/`, `inputs/evals/research/` and `artifacts/skillgraphlm/evals_gpu/`, each with sha256 in `eval_card.json` (`intermediate_outputs.files`). GPU jobs with DONE.json: ['artifacts/skillgraphlm/evals_gpu/anchor_dev_logprobs/DONE.json', 'artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/DONE.json', 'artifacts/skillgraphlm/evals_gpu/anchor_test_nospan/DONE.json', 'artifacts/skillgraphlm/evals_gpu/bert_fair/DONE.json', 'artifacts/skillgraphlm/evals_gpu/l15_bert_fair/DONE.json', 'artifacts/skillgraphlm/evals_gpu/l15_token_lookup/DONE.json', 'artifacts/skillgraphlm/evals_gpu/robustness_anchor/DONE.json', 'artifacts/skillgraphlm/evals_gpu/robustness_bert_fair/DONE.json', 'artifacts/skillgraphlm/evals_gpu/robustness_gliner_zeroshot/DONE.json', 'artifacts/skillgraphlm/evals_gpu/robustness_safe_wrapper/DONE.json', 'artifacts/skillgraphlm/evals_gpu/robustness_token_lookup/DONE.json', 'artifacts/skillgraphlm/evals_gpu/test974_bert_fair/DONE.json', 'artifacts/skillgraphlm/evals_gpu/test974_gliner_zeroshot/DONE.json', 'artifacts/skillgraphlm/evals_gpu/test974_safe_wrapper/DONE.json', 'artifacts/skillgraphlm/evals_gpu/test974_token_lookup/DONE.json', 'artifacts/skillgraphlm/evals_gpu/xdata_anchor/DONE.json', 'artifacts/skillgraphlm/evals_gpu/xdata_bert_fair/DONE.json', 'artifacts/skillgraphlm/evals_gpu/xdata_gliner_zeroshot/DONE.json', 'artifacts/skillgraphlm/evals_gpu/xdata_safe_wrapper/DONE.json', 'artifacts/skillgraphlm/evals_gpu/xdata_token_lookup/DONE.json'].
 
 ## 12. Known reproducibility limits
 

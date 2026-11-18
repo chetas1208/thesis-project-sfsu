@@ -37,7 +37,14 @@ LAYERS = [
     ("L10_significance", "Central significance testing", "A2"),
     ("L11_human_eval", "Human evaluation", "A6"),
     ("L12_systems", "Systems: latency, memory", "A3"),
+    # SGE layers (second pre-registration, hypotheses_preregistration_sge.md)
+    ("L13_decision_fidelity", "SGE: decision fidelity (extraction error -> recommendation change)", "N1"),
+    ("L14_counterfactual_learning", "SGE: counterfactual learning outcome (label-free simulation)", "N1"),
+    ("L15_metamorphic", "SGE: metamorphic consistency (label-free)", "N2"),
+    ("L16_contamination", "SGE: contamination and memorisation audit (GPU)", "N2"),
+    ("L17_review_budget", "SGE: human-review budget (exploratory)", "N3"),
 ]
+SGE_LAYER_IDS = ("L13_decision_fidelity", "L14_counterfactual_learning", "L15_metamorphic", "L16_contamination", "L17_review_budget")
 HYPOTHESES = {
     "H1": ("L01_extraction", "Anchor LoRA beats BERT/GLiNER/fair JobBERT by >= 0.10 exact F1, Holm p < 0.05 vs every baseline"),
     "H2": ("L05_wrapper", "Safe wrapper: APR higher than unconstrained post-processing (CI excl. 0) and exact F1 non-inferior (margin -0.005)"),
@@ -46,6 +53,18 @@ HYPOTHESES = {
     "H5": ("L08_graph_retrieval", "Hybrid+graph > hybrid nDCG@10 on multi-gap held-out queries, Holm p < 0.05"),
     "H6": ("L09_course_rec", "Prerequisite-aware ranker: lower violation rate (CI excl. 0), nDCG@10 non-inferior (margin -0.02)"),
     "H7": ("L07_compaction", "Compact profile: >= 50% token reduction, course/job nDCG@10 non-inferior (margin -0.02), gap Jaccard >= 0.9"),
+}
+# Second pre-registration (docs/thesis/evaluation/hypotheses_preregistration_sge.md). H8c is descriptive (no verdict rule);
+# H12 is exploratory. Verdict labels are always the owning layer's.
+SGE_HYPOTHESES = {
+    "H8a": ("L13_decision_fidelity", "Anchor fidelity: lower 95% CI bound of mean overlap@5 of top-5 courses (gold- vs predicted-derived profile) >= 0.70"),
+    "H8b": ("L13_decision_fidelity", "Anchor fidelity > fair JobBERT, GLiNER zero-shot and token-lookup (paired by posting, Holm over the three, p < 0.05)"),
+    "H8c": ("L13_decision_fidelity", "DESCRIPTIVE (no verdict): error asymmetry, change in overlap@5 per injected false negative vs false positive"),
+    "H9": ("L14_counterfactual_learning", "Full's simulated gain@5 exceeds random, BM25, dense and skill-overlap on the 24 held-out scenarios (paired, Holm over four, p < 0.05); INCONCLUSIVE if primary and sensitivity variants disagree in sign"),
+    "H10a": ("L15_metamorphic", "Anchor: lower 95% CI bound of mean consistency >= 0.90 for each of MR1-MR4"),
+    "H10b": ("L15_metamorphic", "Anchor mean consistency >= fair JobBERT (paired by sentence, p < 0.05 for superiority; otherwise NOT SUPPORTED)"),
+    "H11": ("L16_contamination", "No detectable base-model contamination: upper CI bound of AUROC(test vs paraphrase) < 0.60 AND positive control lower CI bound > 0.60"),
+    "H12": ("L17_review_budget", "EXPLORATORY: lower 95% CI bound of error_capture@20 >= 0.35 (oracle review of lowest-confidence 20% of anchor spans)"),
 }
 TABLES_DIR = REPO_ROOT / "docs" / "thesis" / "tables"
 CHAPTER = REPO_ROOT / "docs" / "thesis" / "evaluation" / "chapter_evaluation.md"
@@ -126,15 +145,17 @@ def headline_rows(all_data: Dict[str, Optional[Dict[str, Any]]]) -> List[Dict[st
     return rows
 
 
-def verdict_rows(all_data: Dict[str, Optional[Dict[str, Any]]]) -> List[Dict[str, Any]]:
-    found: Dict[str, List[Dict[str, Any]]] = {h: [] for h in HYPOTHESES}
+def verdict_rows(all_data: Dict[str, Optional[Dict[str, Any]]],
+                 hypotheses: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+    hypotheses = HYPOTHESES if hypotheses is None else hypotheses
+    found: Dict[str, List[Dict[str, Any]]] = {h: [] for h in hypotheses}
     for layer, _, _ in LAYERS:
         for r in (all_data.get(layer) or {}).get("records", []):
-            m = re.fullmatch(r"(H[1-7])_verdict", r.get("metric", ""))
-            if m:
+            m = re.fullmatch(r"(H\d+[a-z]?)_verdict", r.get("metric", ""))
+            if m and m.group(1) in found:
                 found[m.group(1)].append({**r, "_layer": layer})
     rows = []
-    for h, (owner, rule) in HYPOTHESES.items():
+    for h, (owner, rule) in hypotheses.items():
         if not found[h]:
             rows.append({"hypothesis": h, "owner_layer": owner, "verdict": "NOT YET REPORTED", "delta": None, "ci": "-",
                          "p_raw": None, "p_holm": None, "family": "", "status": "missing",
@@ -147,7 +168,8 @@ def verdict_rows(all_data: Dict[str, Optional[Dict[str, Any]]]) -> List[Dict[str
             rows.append({"hypothesis": h, "owner_layer": r["_layer"], "verdict": verdict, "delta": r.get("value"), "ci": fmt_ci(r),
                          "p_raw": d.get("p_raw"), "p_holm": d.get("p_holm"), "family": d.get("family", ""),
                          "status": r.get("status"), "reason": r.get("reason", ""), "rule": d.get("rule") or rule,
-                         "system": r.get("system", ""), "caveat": "; ".join(r.get("caveats") or [])[:220]})
+                         "system": r.get("system", ""), "caveat": "; ".join(r.get("caveats") or [])[:220],
+                         "exploratory": bool(d.get("exploratory"))})
     return rows
 
 
@@ -166,6 +188,7 @@ def build(smoke: bool = False, root: Path = EVALS_ROOT) -> Dict[str, Any]:
         status.append({"layer": layer, "title": title, "owner": owner, **s})
     return {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "git": git_info(), "smoke": smoke,
             "layers": status, "headline": headline_rows(data), "hypotheses": verdict_rows(data),
+            "sge_hypotheses": verdict_rows(data, SGE_HYPOTHESES),
             "integrity_flags": integrity_flags(), "data": data}
 
 
@@ -186,17 +209,17 @@ def _headline_table(lb: Dict[str, Any]) -> str:
     return md_table(rows, ["layer", "system", "metric", "value", "ci", "n", "unit", "split", "provenance"])
 
 
-def _verdict_table(lb: Dict[str, Any]) -> str:
-    rows = [{**r, "delta": fmt_num(r["delta"]), "p_raw": fmt_num(r["p_raw"]) if isinstance(r["p_raw"], (int, float)) else "-",
+def _verdict_table(lb: Dict[str, Any], key: str = "hypotheses") -> str:
+    rows = [{**r, "hypothesis": r["hypothesis"] + (" (exploratory)" if r.get("exploratory") else ""), "delta": fmt_num(r["delta"]), "p_raw": fmt_num(r["p_raw"]) if isinstance(r["p_raw"], (int, float)) else "-",
              "p_holm": fmt_num(r["p_holm"]) if isinstance(r["p_holm"], (int, float)) else "-",
-             "note": " ".join(x for x in (r["reason"] or r["family"], r.get("caveat", "")) if x)} for r in lb["hypotheses"]]
+             "note": " ".join(x for x in (r["reason"] or r["family"], r.get("caveat", "")) if x)} for r in lb[key]]
     return md_table(rows, ["hypothesis", "owner_layer", "verdict", "delta", "ci", "p_raw", "p_holm", "status", "note"])
 
 
-def _verdict_statements(lb: Dict[str, Any]) -> str:
+def _verdict_statements(lb: Dict[str, Any], key: str = "hypotheses") -> str:
     """One bullet per H#_verdict record, in the owning layer's own words (verdict, effect, CI, p, rule, caveat)."""
     out = []
-    for r in lb["hypotheses"]:
+    for r in lb[key]:
         eff = (f"primary effect = {fmt_num(r['delta'])} {r['ci']}" if r["delta"] is not None else "no effect reported")
         ps = []
         if isinstance(r["p_raw"], (int, float)):
@@ -206,7 +229,7 @@ def _verdict_statements(lb: Dict[str, Any]) -> str:
         arm = f" [{r['system']}]" if r.get("system") else ""
         extra = f" Reason: {r['reason']}" if r.get("reason") else ""
         cav = f" Caveat recorded by the layer: {r['caveat']}" if r.get("caveat") else ""
-        out.append(f"- **{r['hypothesis']}: {r['verdict']}**{arm} (layer {r['owner_layer']}, {r['status']}). {eff}"
+        out.append(f"- **{r['hypothesis']}{' (exploratory)' if r.get('exploratory') else ''}: {r['verdict']}**{arm} (layer {r['owner_layer']}, {r['status']}). {eff}"
                    + (f"; {', '.join(ps)}" if ps else "") + f". Pre-registered rule: {str(r['rule']).rstrip('. ')}.{extra}{cav}")
     return "\n".join(out)
 
@@ -248,6 +271,10 @@ def render_md(lb: Dict[str, Any]) -> str:
         "## Pre-registered hypotheses H1–H7", "",
         "Rules: `docs/thesis/evaluation/hypotheses_preregistration.md`. Verdicts are emitted by the owning layer.", "",
         _verdict_table(lb), "",
+        "## SGE hypotheses H8–H12", "",
+        "Second pre-registration: `docs/thesis/evaluation/hypotheses_preregistration_sge.md` (L13–L17). H8c is descriptive "
+        "(no verdict rule); H12 is exploratory. Verdicts are emitted by the owning layer.", "",
+        _verdict_table(lb, "sge_hypotheses"), "",
         "## Integrity flags raised in Progress.md", "",
     ]
     lines += [f"- {f}" for f in lb["integrity_flags"]] or ["_None._"]
@@ -288,9 +315,14 @@ def render_tex(lb: Dict[str, Any]) -> Dict[str, str]:
     hyp_rows = [(r["hypothesis"], r["verdict"], fmt_num(r["delta"]), r["ci"],
                  fmt_num(r["p_holm"]) if isinstance(r["p_holm"], (int, float)) else "-", r["status"]) for r in lb["hypotheses"]]
     smoke = " SMOKE RUN, not results." if lb["smoke"] else ""
+    sge_rows = [(r["hypothesis"] + (" (exploratory)" if r.get("exploratory") else ""), r["verdict"], fmt_num(r["delta"]), r["ci"],
+                 fmt_num(r["p_holm"]) if isinstance(r["p_holm"], (int, float)) else "-", r["status"]) for r in lb["sge_hypotheses"]]
     return {
+        "evaluation_sge_hypotheses.tex": _tabular(
+            "Verdicts for the second pre-registered family H8--H12 (SGE layers L13--L17); H8c is descriptive and H12 exploratory." + smoke,
+            "tab:evaluation-sge-hypotheses", "llrlrl", ["Hyp.", "Verdict", "$\\Delta$", "95\\% CI", "Holm $p$", "Status"], sge_rows, gen),
         "evaluation_layer_status.tex": _tabular(
-            "Status of the twelve evaluation layers. Pending counts are records that await GPU inference or human annotation."
+            "Status of the evaluation layers (L01--L12 original, L13--L17 SGE). Pending counts are records that await GPU inference or human annotation."
             + smoke, "tab:evaluation-layer-status", "llp{0.16\\textwidth}rrr",
             ["Layer", "Scope", "Status", "Measured", "Pending", "N/A"], status_rows, gen),
         "evaluation_headline.tex": _tabular(
@@ -308,8 +340,12 @@ AUTO_RE = re.compile(r"(<!-- BEGIN AUTO:(?P<name>[\w:.-]+) -->)(?P<body>.*?)(<!-
 
 def chapter_blocks(lb: Dict[str, Any]) -> Dict[str, str]:
     stamp = f"_Auto-generated {lb['generated_utc']} from `reports/skillgraphlm/evals/LEADERBOARD.md` — do not edit inside this block._"
+    sge_head = {**lb, "headline": [r for r in lb["headline"] if r["layer"] in SGE_LAYER_IDS]}
     blocks = {"layer_status": _status_table(lb), "headline": _headline_table(lb), "hypotheses": _verdict_table(lb),
-              "verdict_statements": _verdict_statements(lb)}
+              "verdict_statements": _verdict_statements(lb),
+              "sge_hypotheses": _verdict_table(lb, "sge_hypotheses"),
+              "sge_verdict_statements": _verdict_statements(lb, "sge_hypotheses"),
+              "sge_headline": _headline_table(sge_head)}
     for layer, _, _ in LAYERS:
         blocks[f"layer:{layer}"] = _layer_table(layer, lb)
     return {k: f"\n{stamp}\n\n{v}\n" for k, v in blocks.items()}
@@ -322,11 +358,51 @@ def fill_chapter(text: str, blocks: Dict[str, str]) -> str:
     return AUTO_RE.sub(sub, text)
 
 
+def readme_block(lb: Dict[str, Any]) -> str:
+    """Short honest results block for README.md (generated; every number is copied from layer records)."""
+    def rec(layer: str, system: str, metric: str) -> Optional[Dict[str, Any]]:
+        for r in (lb["data"].get(layer) or {}).get("records", []):
+            if r["system"] == system and r["metric"] == metric and r.get("status") == "measured":
+                return r
+        return None
+    lines = [f"_Generated {lb['generated_utc']} by `python -m skillgraphlm.evals.research.leaderboard --readme`; "
+             "numbers are copied from `reports/skillgraphlm/evals/*/results.json`._", "",
+             "| Hypothesis | Verdict (as emitted by the layer) | Effect [95% CI] |", "|---|---|---|"]
+    for r in lb["sge_hypotheses"]:
+        eff = f"{fmt_num(r['delta'])} {r['ci']}" if r["delta"] is not None else (r["reason"][:80] or "-")
+        tag = " (exploratory)" if r.get("exploratory") else ""
+        sysn = f" [{r['system']}]" if r.get("system") else ""
+        lines.append(f"| {r['hypothesis']}{tag}{sysn} ({r['owner_layer'].split('_')[0]}) | {r['verdict']} | {eff} |")
+    lines += ["", "Read these as what they are: L13 and L14 use a testbed in which profiles are derived from job-posting text and "
+              "recommendations are scored by a simulation built from the same authored scenario data the recommender reads; "
+              "L15 and L16 need GPU runs and show `pending_gpu` until those finish; L17 is exploratory and uses an oracle reviewer. "
+              "Negative and inconclusive verdicts are reported as plainly as positive ones. Methods and limits: "
+              "`docs/thesis/evaluation/chapter_evaluation.md` (SGE section) and `hypotheses_preregistration_sge.md`."]
+    return "\n".join(lines)
+
+
+def fill_readme(text: str, block: str) -> str:
+    """Fill the SGE results block. Accepts a bare ``<!-- SGE-RESULTS -->`` marker, the pair ``<!-- SGE-RESULTS -->`` ...
+    ``<!-- /SGE-RESULTS -->`` (anything between them is replaced), or an already generated AUTO block (refreshed in place)."""
+    body = f"\n{block}\n"
+    wrapped = f"<!-- BEGIN AUTO:sge_results -->{body}<!-- END AUTO:sge_results -->"
+    pair = re.compile(r"<!-- SGE-RESULTS -->.*?<!-- /SGE-RESULTS -->", re.S)
+    if pair.search(text):
+        return pair.sub(lambda m: wrapped, text, count=1)
+    if "AUTO:sge_results" in text:
+        return fill_chapter(text, {"sge_results": body})
+    return text.replace("<!-- SGE-RESULTS -->", wrapped)
+
+
+README = REPO_ROOT / "README.md"
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--chapter", action="store_true", help="refresh the AUTO blocks of chapter_evaluation.md")
     ap.add_argument("--smoke", action="store_true", help="aggregate <layer>/smoke/ outputs; writes to evals/smoke/")
     ap.add_argument("--no-tex", action="store_true")
+    ap.add_argument("--readme", action="store_true", help="fill the SGE results block (<!-- SGE-RESULTS -->) of README.md")
     a = ap.parse_args(argv)
     lb = build(a.smoke)
     out = EVALS_ROOT / ("smoke" if a.smoke else "")
@@ -343,9 +419,14 @@ def main(argv: Optional[List[str]] = None) -> int:
             CHAPTER.write_text(fill_chapter(CHAPTER.read_text(), chapter_blocks(lb)))
         else:
             print(f"warning: {CHAPTER} not found; chapter not refreshed")
+    if a.readme and not a.smoke:
+        if README.exists() and ("<!-- SGE-RESULTS -->" in README.read_text() or "AUTO:sge_results" in README.read_text()):
+            README.write_text(fill_readme(README.read_text(), readme_block(lb)))
+        else:
+            print("warning: README.md has no <!-- SGE-RESULTS --> placeholder; README not refreshed")
     st = Counter(s["status"].split(" ")[0] for s in lb["layers"])
     print(f"leaderboard: layers {dict(st)}; headline rows {len(lb['headline'])}; verdicts "
-          + ", ".join(f"{r['hypothesis']}={r['verdict']}" for r in lb["hypotheses"]))
+          + ", ".join(f"{r['hypothesis']}={r['verdict']}" for r in lb["hypotheses"] + lb["sge_hypotheses"]))
     return 0
 
 

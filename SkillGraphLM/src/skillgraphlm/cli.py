@@ -6,7 +6,8 @@
     skillgraphlm doctor [--base-model PATH] [--adapters PATH ...]
     skillgraphlm version
 
-Environment defaults: ``SKILLLM_BASE_MODEL`` and ``SKILLLM_ADAPTERS`` (paths separated by ``os.pathsep``).
+Environment defaults: ``SKILLGRAPHLM_BASE_MODEL`` and ``SKILLGRAPHLM_ADAPTERS`` (paths separated by ``os.pathsep``); the
+pre-rename ``SKILLLM_BASE_MODEL`` / ``SKILLLM_ADAPTERS`` are still read, with a DeprecationWarning.
 Exit codes: 0 ok, 1 runtime error (missing weights/extras/CUDA/OOM), 2 usage error.
 """
 from __future__ import annotations
@@ -23,6 +24,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from . import __version__, _lazy
+from ._env import env
 from .errors import ConfigError, SkillGraphLMError
 
 EXIT_OK, EXIT_ERROR, EXIT_USAGE = 0, 1, 2
@@ -33,7 +35,7 @@ def _dump(obj: Any, pretty: bool) -> str:
 
 
 def _env_adapters() -> list[str]:
-    raw = os.environ.get("SKILLLM_ADAPTERS", "")
+    raw = env("SKILLGRAPHLM_ADAPTERS", default="") or ""
     return [p for p in raw.split(os.pathsep) if p]
 
 
@@ -59,8 +61,8 @@ def _build_parser() -> argparse.ArgumentParser:
     src.add_argument("--file", action="append", help="text file to read, '-' for stdin (repeatable)")
     ex.add_argument("--offline", action="store_true", help="dictionary/alias extractor: no model, no GPU")
     ex.add_argument("--config", help="JSON config written by SkillGraphLM.save_config()")
-    ex.add_argument("--base-model", default=None, help="base model directory (default: $SKILLLM_BASE_MODEL)")
-    ex.add_argument("--adapters", nargs="+", help="adapter directories (PATH ... or NAME=PATH ...; default: $SKILLLM_ADAPTERS)")
+    ex.add_argument("--base-model", default=None, help="base model directory (default: $SKILLGRAPHLM_BASE_MODEL)")
+    ex.add_argument("--adapters", nargs="+", help="adapter directories (PATH ... or NAME=PATH ...; default: $SKILLGRAPHLM_ADAPTERS)")
     ex.add_argument("--vote", default="majority", help="majority | unanimous | union | N (used with several adapters)")
     ex.add_argument("--min-votes", type=int, default=None,
                     help="precision/recall dial with 3 adapters: 3 = high precision (P 0.80 R 0.51), 2 = balanced default "
@@ -112,11 +114,11 @@ def _build_model(args: argparse.Namespace) -> Any:
     verify = not args.no_verify
     if args.offline:
         return SkillGraphLM.offline(link=link, verify=verify, alias_paths=[args.alias_table] if args.alias_table else None)
-    base = args.base_model or os.environ.get("SKILLLM_BASE_MODEL")
+    base = args.base_model or env("SKILLGRAPHLM_BASE_MODEL")
     if not base:
         raise ConfigError(
             "No model selected. Pass --offline for the model-free dictionary extractor, or --base-model PATH "
-            "(and --adapters ...), or set SKILLLM_BASE_MODEL / SKILLLM_ADAPTERS."
+            "(and --adapters ...), or set SKILLGRAPHLM_BASE_MODEL / SKILLGRAPHLM_ADAPTERS."
         )
     adapters = _parse_adapters(args.adapters) or _env_adapters() or None
     vote: str | int | None = int(args.vote) if str(args.vote).isdigit() else args.vote
@@ -194,7 +196,7 @@ def _path_check(label: str, raw: str | None, kind: str) -> dict[str, Any]:
 
 
 def _cmd_doctor(args: argparse.Namespace) -> int:
-    base = args.base_model or os.environ.get("SKILLLM_BASE_MODEL")
+    base = args.base_model or env("SKILLGRAPHLM_BASE_MODEL")
     adapters = _parse_adapters(args.adapters) or _env_adapters()
     if args.config and Path(args.config).exists():
         cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
@@ -227,7 +229,7 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
     elif free < 16:
         problems.append(f"only {free:.1f} GiB GPU memory free; the 24B model at 4-bit needs about 16 GiB")
     if not paths_ok:
-        problems.append("base model/adapter paths not configured or invalid (--base-model, --adapters, or SKILLLM_BASE_MODEL/SKILLLM_ADAPTERS)")
+        problems.append("base model/adapter paths not configured or invalid (--base-model, --adapters, or SKILLGRAPHLM_BASE_MODEL/SKILLGRAPHLM_ADAPTERS)")
     report["problems_for_model_mode"] = problems
     print(_dump(report, args.pretty))
     return EXIT_OK

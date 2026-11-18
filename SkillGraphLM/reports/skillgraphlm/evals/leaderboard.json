@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-11-18T08:53:24+00:00",
+  "generated_utc": "2026-11-18T10:00:32+00:00",
   "git": {
-    "commit": "a5acd1c72840cbdda76c7972089448db65d3b492",
-    "branch": "main",
+    "commit": "ad63ff02df63b295f759ee72d95c7f557d0605c1",
+    "branch": "rename/skillgraphlm",
     "dirty": true
   },
   "smoke": false,
@@ -11,32 +11,38 @@
       "layer": "L01_extraction",
       "title": "Span extraction (SkillSpan test)",
       "owner": "A1",
-      "status": "measured",
+      "status": "measured + not_available",
       "counts": {
-        "measured": 1370
+        "measured": 1550,
+        "not_available": 3
       },
-      "n_records": 1370,
-      "utc": "2026-11-18T06:54:54+00:00",
+      "n_records": 1553,
+      "utc": "2026-11-18T09:16:18+00:00",
       "smoke": false,
-      "git": "54aab906d548",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/extraction_full.py"
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/extraction_full.py",
+        "--seed",
+        "42"
       ]
     },
     {
       "layer": "L02_generalization",
       "title": "Unseen-skill generalization",
       "owner": "A1",
-      "status": "measured",
+      "status": "measured + not_available",
       "counts": {
-        "measured": 747
+        "measured": 818,
+        "not_available": 28
       },
-      "n_records": 747,
-      "utc": "2026-11-18T06:58:38+00:00",
+      "n_records": 846,
+      "utc": "2026-11-18T09:16:29+00:00",
       "smoke": false,
-      "git": "54aab906d548",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/generalization.py"
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/generalization.py",
+        "--seed",
+        "42"
       ]
     },
     {
@@ -49,11 +55,13 @@
         "not_available": 5
       },
       "n_records": 329,
-      "utc": "2026-11-18T07:35:14+00:00",
+      "utc": "2026-11-18T09:16:56+00:00",
       "smoke": false,
-      "git": "54aab906d548",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/robustness.py"
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/robustness.py",
+        "--seed",
+        "42"
       ]
     },
     {
@@ -65,11 +73,13 @@
         "measured": 1409
       },
       "n_records": 1409,
-      "utc": "2026-11-18T07:08:45+00:00",
+      "utc": "2026-11-18T09:31:26+00:00",
       "smoke": false,
-      "git": "54aab906d548",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/calibration_selective.py"
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/calibration_selective.py",
+        "--seed",
+        "42"
       ]
     },
     {
@@ -81,11 +91,13 @@
         "measured": 826
       },
       "n_records": 826,
-      "utc": "2026-11-17T21:26:54+00:00",
+      "utc": "2026-11-18T09:35:27+00:00",
       "smoke": false,
-      "git": "54aab906d548",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/wrapper_contribution.py"
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/wrapper_contribution.py",
+        "--seed",
+        "42"
       ]
     },
     {
@@ -98,15 +110,13 @@
         "pending_human": 1
       },
       "n_records": 828,
-      "utc": "2026-11-18T08:23:32+00:00",
+      "utc": "2026-11-18T09:46:38+00:00",
       "smoke": false,
-      "git": "54aab906d548",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/linking_eval.py",
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/linking_eval.py",
         "--seed",
-        "42",
-        "--n-boot",
-        "2000"
+        "42"
       ]
     },
     {
@@ -118,17 +128,13 @@
         "measured": 560
       },
       "n_records": 560,
-      "utc": "2026-11-17T21:16:49+00:00",
+      "utc": "2026-11-18T09:47:50+00:00",
       "smoke": false,
-      "git": "54aab906d548",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/compaction.py",
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/compaction.py",
         "--seed",
-        "42",
-        "--n-boot",
-        "2000",
-        "--n-profiles",
-        "120"
+        "42"
       ]
     },
     {
@@ -141,15 +147,13 @@
         "not_available": 5
       },
       "n_records": 174,
-      "utc": "2026-11-18T07:08:07+00:00",
+      "utc": "2026-11-18T09:52:55+00:00",
       "smoke": false,
-      "git": "54aab906d548",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/graph_retrieval.py",
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/graph_retrieval.py",
         "--seed",
-        "42",
-        "--n-boot",
-        "2000"
+        "42"
       ]
     },
     {
@@ -161,15 +165,13 @@
         "measured": 385
       },
       "n_records": 385,
-      "utc": "2026-11-18T07:14:29+00:00",
+      "utc": "2026-11-18T09:57:05+00:00",
       "smoke": false,
-      "git": "54aab906d548",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/course_rec.py",
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/course_rec.py",
         "--seed",
-        "42",
-        "--n-boot",
-        "2000"
+        "42"
       ]
     },
     {
@@ -178,14 +180,16 @@
       "owner": "A2",
       "status": "measured",
       "counts": {
-        "measured": 1056
+        "measured": 1080
       },
-      "n_records": 1056,
-      "utc": "2026-11-18T08:53:17+00:00",
+      "n_records": 1080,
+      "utc": "2026-11-18T10:00:26+00:00",
       "smoke": false,
-      "git": "a5acd1c72840",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/significance.py"
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/significance.py",
+        "--seed",
+        "42"
       ]
     },
     {
@@ -198,15 +202,13 @@
         "pending_human": 49
       },
       "n_records": 57,
-      "utc": "2026-11-18T08:25:23+00:00",
+      "utc": "2026-11-18T09:57:17+00:00",
       "smoke": false,
-      "git": "54aab906d548",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/human_eval_samples.py",
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/human_eval_samples.py",
         "--seed",
-        "42",
-        "--n-boot",
-        "2000"
+        "42"
       ]
     },
     {
@@ -219,11 +221,70 @@
         "not_available": 3
       },
       "n_records": 48,
-      "utc": "2026-11-18T07:42:00+00:00",
+      "utc": "2026-11-18T09:57:15+00:00",
       "smoke": false,
-      "git": "54aab906d548",
+      "git": "ad63ff02df63",
       "argv": [
-        "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/systems.py"
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/systems.py",
+        "--seed",
+        "42"
+      ]
+    },
+    {
+      "layer": "L13_decision_fidelity",
+      "title": "SGE: decision fidelity (extraction error -> recommendation change)",
+      "owner": "N1",
+      "status": "missing",
+      "counts": {},
+      "n_records": 0,
+      "utc": "",
+      "smoke": null
+    },
+    {
+      "layer": "L14_counterfactual_learning",
+      "title": "SGE: counterfactual learning outcome (label-free simulation)",
+      "owner": "N1",
+      "status": "missing",
+      "counts": {},
+      "n_records": 0,
+      "utc": "",
+      "smoke": null
+    },
+    {
+      "layer": "L15_metamorphic",
+      "title": "SGE: metamorphic consistency (label-free)",
+      "owner": "N2",
+      "status": "missing",
+      "counts": {},
+      "n_records": 0,
+      "utc": "",
+      "smoke": null
+    },
+    {
+      "layer": "L16_contamination",
+      "title": "SGE: contamination and memorisation audit (GPU)",
+      "owner": "N2",
+      "status": "missing",
+      "counts": {},
+      "n_records": 0,
+      "utc": "",
+      "smoke": null
+    },
+    {
+      "layer": "L17_review_budget",
+      "title": "SGE: human-review budget (exploratory)",
+      "owner": "N3",
+      "status": "measured + not_available",
+      "counts": {
+        "measured": 337,
+        "not_available": 1
+      },
+      "n_records": 338,
+      "utc": "2026-11-18T09:16:23+00:00",
+      "smoke": false,
+      "git": "ad63ff02df63",
+      "argv": [
+        "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/review_budget.py"
       ]
     }
   ],
@@ -605,6 +666,20 @@
       "status": "measured",
       "reason": "",
       "provenance": "artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl@b4c75aa87b (+1)"
+    },
+    {
+      "layer": "L17_review_budget",
+      "system": "confidence_review",
+      "metric": "error_capture@20",
+      "value": 0.3443072702331962,
+      "ci": "[0.3154, 0.3724]",
+      "n": 974,
+      "unit": "document",
+      "split": "test",
+      "direction": "higher",
+      "status": "measured",
+      "reason": "",
+      "provenance": "artifacts/skillgraphlm/evals_gpu/anchor_test_logprobs/predictions.jsonl@b4c75aa87b (+2)"
     }
   ],
   "hypotheses": [
@@ -615,13 +690,14 @@
       "delta": 0.03695331348524411,
       "ci": "[0.0165, 0.0573]",
       "p_raw": 0.00039996000399960006,
-      "p_holm": 0.00039996000399960006,
+      "p_holm": 0.0007999200079992001,
       "family": "H1_anchor_vs_baselines",
       "status": "measured",
       "reason": "",
       "rule": "H1 SUPPORTED iff anchor exact-span F1 minus baseline >= 0.10 AND Holm-adjusted p < 0.05 against EVERY baseline in family H1_anchor_vs_baselines (paired, 974 test sentences; p = approximate randomization, 10,000 shuffles; CI = paired bootstrap, 10,000 resamples).",
       "system": "mistral_lora",
-      "caveat": ""
+      "caveat": "",
+      "exploratory": false
     },
     {
       "hypothesis": "H2",
@@ -636,7 +712,8 @@
       "reason": "",
       "rule": "H2: APR(safe) - APR(legacy) 95% CI lower bound > 0 against BOTH legacy full_cag_graph and legacy mistral_gliner_taxonomy, AND exact-F1(safe) - exact-F1(anchor) lower 95% CI bound > -0.005 (D-A2-02).",
       "system": "R7_safe_wrapper_stored",
-      "caveat": "Single training run of the anchor and one test split: CIs reflect document sampling only.; SOFT_SKILL = SkillSpan 'skill' component (tags_skill), HARD_SKILL = 'knowledge' (tags_knowledge).; 974-doc subset with >=1 gold s"
+      "caveat": "Single training run of the anchor and one test split: CIs reflect document sampling only.; SOFT_SKILL = SkillSpan 'skill' component (tags_skill), HARD_SKILL = 'knowledge' (tags_knowledge).; 974-doc subset with >=1 gold s",
+      "exploratory": false
     },
     {
       "hypothesis": "H3",
@@ -651,7 +728,8 @@
       "reason": "",
       "rule": "H3 SUPPORTED iff, for the anchor, exact F1 on seen mentions (S1 exact_seen + S2 normalized_seen) minus exact F1 on fully unseen mentions (S4) is >= 0.05 AND its 95% paired sentence-bootstrap CI (10,000) excludes 0. S3 is reported separately.",
       "system": "mistral_lora",
-      "caveat": "Single SkillSpan test split and one training run per system: CIs reflect sentence sampling only, not seed/training variance.; Primary population = the 974 test sentences that contain gold spans; false positives on the 2,"
+      "caveat": "Single SkillSpan test split and one training run per system: CIs reflect sentence sampling only, not seed/training variance.; Primary population = the 974 test sentences that contain gold spans; false positives on the 2,",
+      "exploratory": false
     },
     {
       "hypothesis": "H4",
@@ -666,7 +744,8 @@
       "reason": "",
       "rule": "H4: selective precision@80% and @50% minus precision@100% > 0 (CI excl. 0) AND AURC(primary) - AURC(constant 0.86) < 0 (CI excl. 0); score + calibrator selected/fit on dev only (D-A2-03).",
       "system": "anchor_logprob",
-      "caveat": "Primary effect = selective precision@80% minus precision@100% under the dev-selected score."
+      "caveat": "Primary effect = selective precision@80% minus precision@100% under the dev-selected score.",
+      "exploratory": false
     },
     {
       "hypothesis": "H5",
@@ -681,7 +760,8 @@
       "reason": "",
       "rule": "H5: hybrid+graph vs hybrid (no graph) nDCG@10 on multi-gap (\u22652 gaps) held-out queries: \u0394 > 0 with Holm p < 0.05",
       "system": "hybrid+graph vs hybrid(bm25+dense)",
-      "caveat": "All 24 test scenarios have \u22654 system-visible gaps: the 1-gap stratum is empty on the original benchmark.; Graph hop 1 equals flat skill overlap here because the KG's TEACHES edges are a 1:1 projection of the catalogue fi"
+      "caveat": "All 24 test scenarios have \u22654 system-visible gaps: the 1-gap stratum is empty on the original benchmark.; Graph hop 1 equals flat skill overlap here because the KG's TEACHES edges are a 1:1 projection of the catalogue fi",
+      "exploratory": false
     },
     {
       "hypothesis": "H6",
@@ -696,7 +776,8 @@
       "reason": "",
       "rule": "H6: prerequisite-aware vs same ranker without prerequisite constraints: violation rate lower with CI excluding 0, AND nDCG@10 non-inferior (lower CI bound of \u0394 > \u22120.02)",
       "system": "SkillGraphLM Full vs Full-noPrereq (ablation)",
-      "caveat": "The violation criterion is satisfied by construction when the strict mode enforces the same rule the metric checks; nDCG non-inferiority is the informative half."
+      "caveat": "The violation criterion is satisfied by construction when the strict mode enforces the same rule the metric checks; nDCG non-inferiority is the informative half.",
+      "exploratory": false
     },
     {
       "hypothesis": "H7",
@@ -711,7 +792,8 @@
       "reason": "",
       "rule": "token reduction (mean, Mistral tokens) >= 0.50 AND job nDCG@10 and course nDCG@10 non-inferior to full (lower 95% CI of delta > -0.02, Holm over the two) AND mean gap Jaccard vs full >= 0.9",
       "system": "compact@0.5[informative]",
-      "caveat": ""
+      "caveat": "",
+      "exploratory": false
     },
     {
       "hypothesis": "H7",
@@ -726,7 +808,8 @@
       "reason": "",
       "rule": "token reduction (mean, Mistral tokens) >= 0.50 AND job nDCG@10 and course nDCG@10 non-inferior to full (lower 95% CI of delta > -0.02, Holm over the two) AND mean gap Jaccard vs full >= 0.9",
       "system": "compact@shipped[informative]",
-      "caveat": ""
+      "caveat": "",
+      "exploratory": false
     },
     {
       "hypothesis": "H7",
@@ -741,7 +824,8 @@
       "reason": "",
       "rule": "token reduction (mean, Mistral tokens) >= 0.50 AND job nDCG@10 and course nDCG@10 non-inferior to full (lower 95% CI of delta > -0.02, Holm over the two) AND mean gap Jaccard vs full >= 0.9",
       "system": "compact@0.5[uninformative]",
-      "caveat": ""
+      "caveat": "",
+      "exploratory": false
     },
     {
       "hypothesis": "H7",
@@ -756,7 +840,131 @@
       "reason": "",
       "rule": "token reduction (mean, Mistral tokens) >= 0.50 AND job nDCG@10 and course nDCG@10 non-inferior to full (lower 95% CI of delta > -0.02, Holm over the two) AND mean gap Jaccard vs full >= 0.9",
       "system": "compact@shipped[uninformative]",
+      "caveat": "",
+      "exploratory": false
+    }
+  ],
+  "sge_hypotheses": [
+    {
+      "hypothesis": "H8a",
+      "owner_layer": "L13_decision_fidelity",
+      "verdict": "NOT YET REPORTED",
+      "delta": null,
+      "ci": "-",
+      "p_raw": null,
+      "p_holm": null,
+      "family": "",
+      "status": "missing",
+      "reason": "no H8a_verdict record in L13_decision_fidelity/results.json yet",
+      "rule": "Anchor fidelity: lower 95% CI bound of mean overlap@5 of top-5 courses (gold- vs predicted-derived profile) >= 0.70",
+      "system": "",
       "caveat": ""
+    },
+    {
+      "hypothesis": "H8b",
+      "owner_layer": "L13_decision_fidelity",
+      "verdict": "NOT YET REPORTED",
+      "delta": null,
+      "ci": "-",
+      "p_raw": null,
+      "p_holm": null,
+      "family": "",
+      "status": "missing",
+      "reason": "no H8b_verdict record in L13_decision_fidelity/results.json yet",
+      "rule": "Anchor fidelity > fair JobBERT, GLiNER zero-shot and token-lookup (paired by posting, Holm over the three, p < 0.05)",
+      "system": "",
+      "caveat": ""
+    },
+    {
+      "hypothesis": "H8c",
+      "owner_layer": "L13_decision_fidelity",
+      "verdict": "NOT YET REPORTED",
+      "delta": null,
+      "ci": "-",
+      "p_raw": null,
+      "p_holm": null,
+      "family": "",
+      "status": "missing",
+      "reason": "no H8c_verdict record in L13_decision_fidelity/results.json yet",
+      "rule": "DESCRIPTIVE (no verdict): error asymmetry, change in overlap@5 per injected false negative vs false positive",
+      "system": "",
+      "caveat": ""
+    },
+    {
+      "hypothesis": "H9",
+      "owner_layer": "L14_counterfactual_learning",
+      "verdict": "NOT YET REPORTED",
+      "delta": null,
+      "ci": "-",
+      "p_raw": null,
+      "p_holm": null,
+      "family": "",
+      "status": "missing",
+      "reason": "no H9_verdict record in L14_counterfactual_learning/results.json yet",
+      "rule": "Full's simulated gain@5 exceeds random, BM25, dense and skill-overlap on the 24 held-out scenarios (paired, Holm over four, p < 0.05); INCONCLUSIVE if primary and sensitivity variants disagree in sign",
+      "system": "",
+      "caveat": ""
+    },
+    {
+      "hypothesis": "H10a",
+      "owner_layer": "L15_metamorphic",
+      "verdict": "NOT YET REPORTED",
+      "delta": null,
+      "ci": "-",
+      "p_raw": null,
+      "p_holm": null,
+      "family": "",
+      "status": "missing",
+      "reason": "no H10a_verdict record in L15_metamorphic/results.json yet",
+      "rule": "Anchor: lower 95% CI bound of mean consistency >= 0.90 for each of MR1-MR4",
+      "system": "",
+      "caveat": ""
+    },
+    {
+      "hypothesis": "H10b",
+      "owner_layer": "L15_metamorphic",
+      "verdict": "NOT YET REPORTED",
+      "delta": null,
+      "ci": "-",
+      "p_raw": null,
+      "p_holm": null,
+      "family": "",
+      "status": "missing",
+      "reason": "no H10b_verdict record in L15_metamorphic/results.json yet",
+      "rule": "Anchor mean consistency >= fair JobBERT (paired by sentence, p < 0.05 for superiority; otherwise NOT SUPPORTED)",
+      "system": "",
+      "caveat": ""
+    },
+    {
+      "hypothesis": "H11",
+      "owner_layer": "L16_contamination",
+      "verdict": "NOT YET REPORTED",
+      "delta": null,
+      "ci": "-",
+      "p_raw": null,
+      "p_holm": null,
+      "family": "",
+      "status": "missing",
+      "reason": "no H11_verdict record in L16_contamination/results.json yet",
+      "rule": "No detectable base-model contamination: upper CI bound of AUROC(test vs paraphrase) < 0.60 AND positive control lower CI bound > 0.60",
+      "system": "",
+      "caveat": ""
+    },
+    {
+      "hypothesis": "H12",
+      "owner_layer": "L17_review_budget",
+      "verdict": "NOT SUPPORTED",
+      "delta": 0.3443072702331962,
+      "ci": "[0.3154, 0.3724]",
+      "p_raw": null,
+      "p_holm": null,
+      "family": "H12",
+      "status": "measured",
+      "reason": "",
+      "rule": "H12 (EXPLORATORY, descriptive): lower 95% CI bound of error_capture@20 >= 0.35 (oracle review of the lowest-confidence 20% of anchor spans by the L04 dev-selected sum_lp + Platt confidence)",
+      "system": "confidence_review",
+      "caveat": "Oracle reviewer: removes every wrong span it reads and never errs; real reviewers err and cost time.; EXPLORATORY: L04 results were known before H12 was registered; descriptive evidence only.; Review cannot create spans ",
+      "exploratory": true
     }
   ],
   "integrity_flags": [
@@ -771,6 +979,8 @@
     "2026-11-17T21:18Z | A2 | integrity-flag | wrapper tuning provenance (confirms docs/INFERENCE_AND_EVALS.md I10/I12): candidate_merger/tuned_config.yaml values are outside the tuner grid, boundary YAML == DEFAULT_CONFIG, no dev predictions/tuning CSVs on disk, calibrator untuned -> NO wrapper component is verifiably dev-tuned; the non-regression gate that chose the shipped variant ran on the TEST subset (test-set selection); anchor-protection/realign designs followed a TEST-split error analysis; 76 alias rows come from TEST predictions (measured effect on spans: 0). Wrapper gains are therefore not clean held-out improvements (they are also not significant).",
     "2026-11-18T07:15Z | B3 | integrity-flag | L06 circularity audit (label-free diagnostics): legacy 0.890374 reproduced exactly from full_cag_graph/linked_skills.jsonl = coverage. Coverage on predicted spans that match a gold span 0.895 vs 0.879 on non-gold spans (no discrimination); 52% of links come from the BM25 fallback; 76% of linked spans carry taxonomy tag SKILLSPAN_GOLD; shipped linker links 66% of random non-gold n-grams; 67/76 'mistral_high_confidence' alias rows (mined from anchor test predictions) are test gold surfaces (152 test gold mentions match them). Verdict: not an accuracy, circular (dictionary-derived score), test-contaminated.",
     "2026-11-18T07:16Z | B4 | integrity-flag | L09: existing Explanation Completeness@5 = 1.000 for Full, for random courses with placeholder fields and for Full packets attached to the WRONG courses -> tautological (field presence only). Claim-level faithfulness of Full 0.925 lenient (145 unsupported of 1922 claims, ALL are 'quoted learning outcome does not mention the skill': 119/264 supported), strict-field covers_gap_skill 230/300; wrong-course probe 0.650.",
-    "2026-11-18T07:16Z | B4 | integrity-flag | L09 label independence: label builder imports no system code, but labels' need/coverage and prerequisite-feasibility rules are the same catalogue-field logic skill-aware systems and the strict prereq mode implement: an oracle applying the v1 rule to system-VISIBLE inputs scores nDCG@10 0.958 [0.929,0.979] vs gold (kappa v1 vs v_visible 0.898); text-only labels kappa 0.586. Violation-rate zeros for Full/filter systems are by construction. System ordering Kendall tau v1 vs content_only 0.462, vs v_text 0.487."
+    "2026-11-18T07:16Z | B4 | integrity-flag | L09 label independence: label builder imports no system code, but labels' need/coverage and prerequisite-feasibility rules are the same catalogue-field logic skill-aware systems and the strict prereq mode implement: an oracle applying the v1 rule to system-VISIBLE inputs scores nDCG@10 0.958 [0.929,0.979] vs gold (kappa v1 vs v_visible 0.898); text-only labels kappa 0.586. Violation-rate zeros for Full/filter systems are by construction. System ordering Kendall tau v1 vs content_only 0.462, vs v_text 0.487.",
+    "2026-11-18T10:31Z | R2 | integrity-flag | the mechanical sed corrupted historical EVIDENCE in reports/skillgraphlm/evals/naming_audit/*: queries that really searched \"SkillLLM\" (the old internal name) were rewritten to \"SkillGraphLM\" (REPORT.md, naming_audit.json, assessment.json, manual_queries.json, naming_audit_raw.json). RESTORED all 5 files verbatim from aaf6f69 and added a historical-record banner to REPORT.md. COORD: eval_card.json (reports/skillgraphlm/evals/repro) hashes these files -> regenerate the card; also src/.../naming_audit.py docstring/candidate list and tests/evals/research/test_repro_card_naming.py now say SkillGraphLM where the audited internal term was SkillLLM (R1 to check); CONTRACT.md line 3 (\"Internal name stays ... SkillGraphLM is a proposed name\") now reads nonsensically (left untouched, frozen contract); reports/.../research_refresh/{codebase_audit.*,run_manifest.json,refresh_actions.json} had the historical branch name feature/skillllm-v2-research-refresh-20260709 rewritten (frozen snapshots; R1/COORD decide).",
+    "2026-11-18T09:30Z | N2 | integrity-flag | 812/3569 SkillSpan test sentences (52/974 gold-bearing; mostly short boilerplate lines) and 659/3174 dev sentences appear VERBATIM in the anchor's SFT train inputs (data/skillgraphlm/mistral_sft/train.jsonl, exact string match). Train/test text overlap for the anchor, independent of base-model contamination; flagged per sentence in inputs/evals/research/L16_contamination/sentences.jsonl (in_sft_train)."
   ]
 }

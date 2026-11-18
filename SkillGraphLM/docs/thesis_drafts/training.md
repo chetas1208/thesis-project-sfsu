@@ -284,7 +284,7 @@ Recommended thesis wording for the compute result: "At about 1 to 2% of the trai
 
 ## 7. Reproduction commands
 
-Run from `/home/923873155/Sem 4 Research/SkillGraphLM`. These are the commands named in the repository's scripts and reports; I did not execute any of them for this draft (the sandbox has no GPU use, and the 24B model is not run).
+Run from the repository root (`SkillGraphLM/`). These are the commands named in the repository's scripts and reports; I did not execute any of them for this draft (the sandbox has no GPU use, and the 24B model is not run).
 
 ```bash
 # data

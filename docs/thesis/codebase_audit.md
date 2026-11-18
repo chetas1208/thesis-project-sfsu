@@ -4,11 +4,11 @@ Generated on 2026-09-02 from the local working tree. This audit is the claim bou
 
 ## 1. Repository state and scope
 
-The primary implementation is `SkillGraphLM/`. At audit time it is on branch `feature/skillgraphlm-research-refresh-20260709`, which has **no commits**: all project files are untracked. Consequently, the thesis can identify the branch name and the artifact snapshot, but cannot claim that a particular committed revision is reproducible from Git alone.
+The primary implementation is `SkillGraphLM/`. At audit time it is on branch `feature/skillllm-v2-research-refresh-20260709` (branch name kept as it was at audit time), which has **no commits**: all project files are untracked. Consequently, the thesis can identify the branch name and the artifact snapshot, but cannot claim that a particular committed revision is reproducible from Git alone.
 
 The audited Stage-2 tree contains 87 Python modules under `src/skillgraphlm/`, 8 YAML configurations, 38 shell scripts, 23 focused test files under `tests/skillgraphlm/`, and one legacy aggregate test file. The project also includes earlier, differently scoped experiments under `Experiments/`; they are not folded into the Stage-2 SkillSpan result table because their data and metric protocols differ.
 
-The original upstream-style `SkillGraphLM/README.md` still describes an older Skill-LLM layout and LLaMA-oriented commands. It is not a reliable description of the audited Mistral-focused Stage-2 system. The source, configuration, persisted artifacts, and reports cited below take precedence.
+At audit time the original upstream-style `SkillLLM_v2_stage2/README.md` (since rewritten for SkillGraphLM) still described an older Skill-LLM layout and LLaMA-oriented commands. It is not a reliable description of the audited Mistral-focused Stage-2 system. The source, configuration, persisted artifacts, and reports cited below take precedence.
 
 ## 2. Data and preparation
 

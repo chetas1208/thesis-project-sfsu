@@ -13,6 +13,6 @@ def test_cached_context_builder_has_stable_hash() -> None:
     }
     first = build_cached_context_packet("Experience with AWS.", [skill])
     second = build_cached_context_packet("Experience with AWS.", [skill])
-    assert first["packet_type"] == "skillgraphlm_cached_context"
+    assert first["packet_type"] == "skillllm_v2_cached_context"  # frozen wire id (D-R1-01): part of content_hash
     assert first["content_hash"] == second["content_hash"]
     assert first["cache_policy"]["rag"] == ["job_postings", "scraped_descriptions"]

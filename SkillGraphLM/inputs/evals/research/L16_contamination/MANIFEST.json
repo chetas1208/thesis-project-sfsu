@@ -1,0 +1,240 @@
+{
+  "min_tokens": 6,
+  "min_substitutions": 2,
+  "coverage": {
+    "test": {
+      "n_sentences": 3569,
+      "n_eligible_tokens_ge_6": 2212,
+      "n_paraphrasable": 501,
+      "coverage": 0.22649186256781192
+    },
+    "dev": {
+      "n_sentences": 3174,
+      "n_eligible_tokens_ge_6": 2071,
+      "n_paraphrasable": 505,
+      "coverage": 0.24384355383872525
+    },
+    "train": {
+      "n_sentences": 4800,
+      "n_eligible_tokens_ge_6": 3592,
+      "n_paraphrasable": 1086,
+      "coverage": 0.30233853006681516
+    }
+  },
+  "n_rows": 9967,
+  "sentences_sha256": "a6fecfdc9e1b6747049b8b07fda0297560c805dbf988881f969976f89c7e22f6",
+  "sft_overlap_check": {
+    "n_train_split": 4800,
+    "n_in_sft_train_inputs": 4800,
+    "n_dev_texts_in_sft_train": 659,
+    "n_test_texts_in_sft_train": 812
+  },
+  "phrase_rules": {
+    "ability to": "capacity to",
+    "responsible for": "in charge of",
+    "looking for": "searching for",
+    "such as": "for example",
+    "as well as": "along with",
+    "in order to": "so as to",
+    "a variety of": "a range of",
+    "a range of": "a variety of",
+    "work with": "collaborate with",
+    "working with": "collaborating with",
+    "knowledge of": "understanding of",
+    "experience with": "familiarity with",
+    "experience in": "background in",
+    "familiarity with": "experience with",
+    "proficiency in": "competence in",
+    "must have": "need to have",
+    "be able to": "be capable of",
+    "is required": "is necessary",
+    "are required": "are necessary",
+    "is preferred": "is desirable",
+    "a plus": "a bonus"
+  },
+  "word_rules": {
+    "strong": "solid",
+    "excellent": "outstanding",
+    "great": "superb",
+    "candidate": "applicant",
+    "candidates": "applicants",
+    "company": "firm",
+    "companies": "firms",
+    "job": "position",
+    "jobs": "positions",
+    "role": "position",
+    "roles": "positions",
+    "ability": "capability",
+    "preferred": "desirable",
+    "responsible": "accountable",
+    "responsibilities": "duties",
+    "duties": "responsibilities",
+    "ensure": "make sure",
+    "ensuring": "making sure",
+    "including": "such as",
+    "highly": "very",
+    "various": "different",
+    "many": "numerous",
+    "several": "multiple",
+    "provide": "offer",
+    "providing": "offering",
+    "provides": "offers",
+    "deliver": "provide",
+    "delivering": "providing",
+    "utilize": "use",
+    "utilizing": "using",
+    "assist": "help",
+    "employees": "staff members",
+    "employee": "staff member",
+    "customers": "clients",
+    "customer": "client",
+    "clients": "customers",
+    "client": "customer",
+    "tasks": "assignments",
+    "task": "assignment",
+    "equivalent": "comparable",
+    "proven": "demonstrated",
+    "demonstrated": "proven",
+    "understanding": "comprehension",
+    "knowledge": "understanding",
+    "across": "throughout",
+    "currently": "presently",
+    "also": "additionally",
+    "develop": "build",
+    "developing": "building",
+    "develops": "builds",
+    "improve": "enhance",
+    "improving": "enhancing",
+    "collaborate": "cooperate",
+    "collaborating": "cooperating",
+    "effectively": "successfully",
+    "qualified": "suitable",
+    "skilled": "capable",
+    "motivated": "driven",
+    "passionate": "enthusiastic",
+    "seeking": "looking for",
+    "looking": "searching",
+    "skills": "abilities",
+    "skill": "ability",
+    "benefits": "perks",
+    "opportunities": "openings",
+    "team": "group",
+    "teams": "groups",
+    "&": "and",
+    "must": "need to",
+    "join": "become part of",
+    "joining": "becoming part of",
+    "required": "needed"
+  },
+  "most_used_substitutions": [
+    [
+      "team -> group",
+      555
+    ],
+    [
+      "job -> position",
+      308
+    ],
+    [
+      "company -> firm",
+      277
+    ],
+    [
+      "skills -> abilities",
+      251
+    ],
+    [
+      "strong -> solid",
+      174
+    ],
+    [
+      "& -> and",
+      171
+    ],
+    [
+      "as well as -> along with",
+      157
+    ],
+    [
+      "teams -> groups",
+      150
+    ],
+    [
+      "experience with -> familiarity with",
+      149
+    ],
+    [
+      "across -> throughout",
+      143
+    ],
+    [
+      "develop -> build",
+      135
+    ],
+    [
+      "also -> additionally",
+      135
+    ],
+    [
+      "including -> such as",
+      127
+    ],
+    [
+      "role -> position",
+      125
+    ],
+    [
+      "experience in -> background in",
+      121
+    ],
+    [
+      "customers -> clients",
+      120
+    ],
+    [
+      "looking for -> searching for",
+      119
+    ],
+    [
+      "ability to -> capacity to",
+      114
+    ],
+    [
+      "join -> become part of",
+      104
+    ],
+    [
+      "employees -> staff members",
+      102
+    ],
+    [
+      "developing -> building",
+      99
+    ],
+    [
+      "understanding -> comprehension",
+      98
+    ],
+    [
+      "knowledge -> understanding",
+      97
+    ],
+    [
+      "customer -> client",
+      96
+    ],
+    [
+      "great -> superb",
+      95
+    ]
+  ],
+  "splits_sha256": {
+    "test": "8438eda34939a5877b984ea5daf9e6ff39b2d5c7e3d73cca0499d3de3784d24a",
+    "dev": "3732937c6869fe191c749b4efe7ffd597ce84eea1192f09b7fe3bd1eb459e2b4",
+    "train": "5e884c3426087d14fc437d328eb72132082edbfe1e776292ae0e6e9b36c1e1f6"
+  },
+  "argv": [
+    "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/contamination.py",
+    "--build-inputs"
+  ]
+}

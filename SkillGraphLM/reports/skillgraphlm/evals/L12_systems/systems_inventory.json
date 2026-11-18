@@ -504,7 +504,7 @@
       "done": {
         "n_params": null,
         "device": null,
-        "model": "artifacts/skillgraphlm/bert_baseline/model/model.json (token-lookup baseline, memorised BIO tags)",
+        "model": "artifacts/skillllm_v2/bert_baseline/model/model.json (token-lookup baseline, memorised BIO tags)",
         "process_peak_rss_gb_so_far": 0.04182016,
         "load_seconds": null
       }

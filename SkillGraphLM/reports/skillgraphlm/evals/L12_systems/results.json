@@ -1,20 +1,22 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "utc": "2026-11-18T07:42:00+00:00",
+    "utc": "2026-11-18T09:57:15+00:00",
     "git": {
-      "commit": "54aab906d548d871ad855bdbb09b7eea18ddf0d5",
-      "branch": "main",
+      "commit": "ad63ff02df63b295f759ee72d95c7f557d0605c1",
+      "branch": "rename/skillgraphlm",
       "dirty": true
     },
     "seed": 42,
     "argv": [
-      "/home/923873155/Sem 4 Research/SkillGraphLM/src/skillgraphlm/evals/research/systems.py"
+      "/usr/data/models/skillgraphlm_wt/SkillGraphLM/src/skillgraphlm/evals/research/systems.py",
+      "--seed",
+      "42"
     ],
     "python": "3.13.12",
     "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
     "host": "srva",
-    "pid": 2516996,
+    "pid": 2705332,
     "layer": "L12_systems",
     "smoke": false,
     "n_boot": 2000

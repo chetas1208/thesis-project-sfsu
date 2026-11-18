@@ -180,7 +180,7 @@ skillgraphlm extract --base-model models/mistral-small-3.1-24b-instruct-2503 \
     --min-votes 2 --file resume.txt
 ```
 
-`--text`/`--file` can be repeated (a list is printed); `--file -` reads stdin. Defaults come from `SKILLLM_BASE_MODEL` and `SKILLLM_ADAPTERS` (paths separated by `os.pathsep`). Other flags: `--vote`, `--min-votes`, `--quantization 4bit|8bit|none`, `--device`, `--max-new-tokens`, `--no-link`, `--no-verify`, `--alias-table`, `--calibration`, `--no-calibration`, `--config`. Exit codes: 0 ok, 1 runtime error, 2 usage error.
+`--text`/`--file` can be repeated (a list is printed); `--file -` reads stdin. Defaults come from `SKILLGRAPHLM_BASE_MODEL` and `SKILLGRAPHLM_ADAPTERS` (paths separated by `os.pathsep`); the pre-rename `SKILLLM_BASE_MODEL` / `SKILLLM_ADAPTERS` still work but emit a DeprecationWarning. Other flags: `--vote`, `--min-votes`, `--quantization 4bit|8bit|none`, `--device`, `--max-new-tokens`, `--no-link`, `--no-verify`, `--alias-table`, `--calibration`, `--no-calibration`, `--config`. Exit codes: 0 ok, 1 runtime error, 2 usage error.
 
 ## 11. Publishing adapters to the Hugging Face Hub later (description only; nothing has been uploaded)
 
