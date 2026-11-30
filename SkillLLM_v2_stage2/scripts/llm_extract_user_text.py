@@ -6,6 +6,7 @@ The user-side twin of llm_extract_syllabi.py:
     user text     -> llm_extract_user_text.py -> inputs/users_parsed/<name>.json   -> course recommender
 
     python scripts/llm_extract_user_text.py --text "I have 3 years of Java and know some Python." --name alex
+    python scripts/llm_extract_user_text.py --resume path/to/resume.pdf     # or .docx; name = file name
     python scripts/llm_extract_user_text.py                     # every .txt in inputs/users_text/
 
 Each saved file keeps the original text, the skills (with level, confidence and the quote they came
@@ -58,12 +59,21 @@ def to_profile(record):
 
 def main():
     parser = argparse.ArgumentParser(description="Extract a user's skills and competence levels from free text with an LLM.")
-    parser.add_argument("--text", help="the user's description; without it, every .txt in inputs/users_text/ is read")
+    source = parser.add_mutually_exclusive_group()  # a user either types it OR uploads a resume
+    source.add_argument("--text", help="the user's description; without it, every .txt in inputs/users_text/ is read")
+    source.add_argument("--resume", help="a .pdf or .docx resume, used instead of --text")
     parser.add_argument("--name", help="name for the output file when using --text (default: user)")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--overwrite", action="store_true", help="redo users that already have output")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    if args.resume:
+        from extract_resume_text import resume_to_text
+        args.text = resume_to_text(args.resume)
+        if not args.text.strip():
+            sys.exit(f"No text found in {args.resume} (scanned image PDF?)")
+        args.name = args.name or Path(args.resume).stem
 
     inputs = read_inputs(args.text, args.name, TEXT_DIR)
     if not inputs:
