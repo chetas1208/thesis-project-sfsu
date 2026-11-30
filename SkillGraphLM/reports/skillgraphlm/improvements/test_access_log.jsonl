@@ -1,0 +1,13 @@
+{"utc": "2026-11-19T00:30:07Z", "track": "T4-G_calibration", "config_id": "gbt[depth=2,iters=100]", "purpose": "final report: learned correctness estimator vs old L04 Platt (frozen on dev, selection.json)"}
+{"utc": "2026-11-30T07:17:43Z", "track": "T4-G_calibration", "config_id": "conformal:gbt[depth=2,iters=100]", "purpose": "final report: span-level split conformal coverage on test (calibration from dev postings)"}
+{"utc": "2026-11-30T00:00:00Z", "track": "T4-H_uncertainty", "config_id": "conformal rerun", "purpose": "RERUN after bug fix (LEVELS were passed as alpha=0.8/0.9/0.95 instead of 0.2/0.1/0.05); configuration unchanged, not used for selection"}
+{"utc": "2026-11-30T07:18:44Z", "track": "T4-G_calibration", "config_id": "conformal:gbt[depth=2,iters=100]", "purpose": "final report: span-level split conformal coverage on test (calibration from dev postings)"}
+{"utc": "2026-11-30T07:23:19+00:00", "track": "T1/A", "config_id": "bert_base_tuned:lr3e-05_bs8_ep30_wd0.01_wu0.2_cw1", "purpose": "final baseline matrix scoring (A_baseline_fairness)"}
+{"utc": "2026-11-30T07:23:19+00:00", "track": "T1/A", "config_id": "gliner_dev_tuned:stored", "purpose": "final baseline matrix scoring (A_baseline_fairness)"}
+{"utc": "2026-11-30T07:23:19+00:00", "track": "T1/A", "config_id": "gliner_zeroshot:stored", "purpose": "final baseline matrix scoring (A_baseline_fairness)"}
+{"utc": "2026-11-30T07:23:19+00:00", "track": "T1/A", "config_id": "jobbert_prior:stored", "purpose": "final baseline matrix scoring (A_baseline_fairness)"}
+{"utc": "2026-11-30T07:23:19+00:00", "track": "T1/A", "config_id": "jobbert_tuned:lr5e-05_bs16_ep30_wd0.01_wu0.1_cw1", "purpose": "final baseline matrix scoring (A_baseline_fairness)"}
+{"utc": "2026-11-30T07:23:41+00:00", "track": "T1/B", "config_id": "SkillSpan-U partition scoring", "purpose": "per-bucket exact F1 of all A systems (B_generalization)"}
+{"utc": "2026-11-30T07:24:51+00:00", "track": "T1/audit", "config_id": "data_audit", "purpose": "contaminated vs clean subset scoring of A systems"}
+{"utc": "2026-11-30T08:28:19Z", "track": "T3/D_boundary_learning", "config_id": "d_boundary_v2_disabled", "purpose": "final C2 report; rule frozen on dev OOF"}
+{"utc": "2026-11-30T08:32:46Z", "track": "T3/E_linking", "config_id": "e_linking_bge_v1", "purpose": "final report L0-L4 on Decorte TECH+HOUSE test (config frozen on validation)"}
