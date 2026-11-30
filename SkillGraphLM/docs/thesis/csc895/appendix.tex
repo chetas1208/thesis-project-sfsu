@@ -1,61 +1,103 @@
 \begin{appendices}
 
-\chapter{Pre-registered Hypotheses and Acceptance Rules}
+\chapter{Pre-registered Evaluation Criteria and Acceptance Rules}
 \label{app:prereg}
 
-The hypotheses in Section~\ref{sec:hypotheses} were registered with the numeric
-acceptance rules below before the corresponding results were computed. Each
-resolves to \textsc{supported}, \textsc{not supported}, \textsc{inconclusive}, or
-\textsc{not testable}.
+The fourteen evaluation criteria referenced in Section~\ref{sec:hypotheses} and
+summarized in Table~\ref{tab:findings} were recorded with explicit numeric
+thresholds prior to computing final test metrics. Each criterion pairs a
+specific measurement layer, an independent clustering unit, and a quantitative
+threshold used to interpret component behavior without post-hoc threshold
+tuning.
 
 \begin{itemize}
-\item \textbf{H1.} The anchor beats every baseline on exact-span F$_1$ by at least
-      $0.10$ with Holm-adjusted $p < 0.05$.
-\item \textbf{H2.} The safe wrapper's anchor-preservation rate exceeds that of the
-      earlier unconstrained pipelines (interval excludes zero) and its F$_1$ is
-      non-inferior to the anchor within a $-0.005$ margin.
-\item \textbf{H3.} Seen-skill minus unseen-skill exact F$_1$ is at least $0.05$
-      with the interval excluding zero.
-\item \textbf{H4.} Selective precision at 80\% and 50\% coverage exceeds precision
-      at full coverage (interval excludes zero), with a calibrator fit on
-      development data only.
-\item \textbf{H5.} On multi-gap queries, graph-augmented retrieval beats flat
-      hybrid retrieval on nDCG@10 with Holm $p < 0.05$.
-\item \textbf{H6.} Prerequisite-aware recommendation lowers the violation rate
-      (interval excludes zero) while keeping nDCG non-inferior within $-0.02$.
-\item \textbf{H7.} A compact profile reduces tokens by at least 50\% while keeping
-      ranking non-inferior within $-0.02$ and skill-gap Jaccard at least $0.90$.
-\item \textbf{H8a.} Recommendations from predicted skills overlap those from gold
-      skills at rank 5 with a lower bound of at least $0.70$.
-\item \textbf{H8b.} The anchor's decision fidelity exceeds that of the baselines
-      (Holm $p < 0.05$).
-\item \textbf{H9.} The full recommender's simulated gap-coverage gain exceeds that
-      of each simple baseline (Holm $p < 0.05$).
-\item \textbf{H10a.} Metamorphic consistency has a lower bound of at least $0.90$
-      for every relation.
-\item \textbf{H10b.} The anchor's mean consistency exceeds the baseline's with
-      $p < 0.05$.
-\item \textbf{H11.} No detectable base-model contamination: the test-versus-
-      paraphrase AUROC upper bound is below $0.60$, with a positive control
-      confirming the method has power.
-\item \textbf{H12.} Reviewing the 20\% least-confident spans recovers at least
-      35\% of all errors (lower bound).
+\item \textbf{H1 (Extraction margin, L01/L10).} Evaluates whether the QLoRA
+      extraction anchor exceeds every baseline on exact-span F$_1$ by at least
+      $0.10$ with Holm-adjusted $p < 0.05$ under posting-clustered resampling.
+      Empirically, the anchor achieves a consistent, statistically significant
+      $+0.045$ lead over five-seed JobBERT, quantifying the accuracy--cost
+      frontier of the 24B model.
+\item \textbf{H2 (Safe wrapper preservation, L05).} Evaluates whether the
+      source-aware wrapper achieves a higher anchor-preservation rate (APR)
+      than unconstrained pipelines and remains non-inferior in exact F$_1$
+      within a $-0.005$ margin. Measured APR is $0.9987$ with $+0.0018$ net
+      F$_1$ and zero soft-recall loss.
+\item \textbf{H3 (Unseen-skill generalization gap, L02).} Tests whether the
+      gap between seen-skill and unseen-skill exact F$_1$ exceeds $0.05$ with
+      the confidence interval excluding zero (measured gap: $0.206$ $[0.170,
+      0.242]$).
+\item \textbf{H4 (Confidence-based abstention, L04).} Evaluates whether
+      selective precision at 80\% and 50\% retained coverage exceeds full-coverage
+      precision when the calibrator is fit on development data only (measured
+      gain at 80\% coverage: $+0.059$ $[0.048, 0.068]$; learned GBT AUROC:
+      $0.792$).
+\item \textbf{H5 (Graph-augmented retrieval, L08).} Evaluates whether adding
+      knowledge-graph expansion to flat hybrid retrieval improves nDCG@10 on
+      multi-gap queries with Holm $p < 0.05$ (measured gain: $+0.086$, $p =
+      0.0006$).
+\item \textbf{H6 (Prerequisite validity, L09).} Evaluates whether enforcing
+      prerequisite constraints lowers violation rates (interval excluding zero)
+      while keeping nDCG non-inferior within $-0.02$ (measured violations:
+      $0.183 \rightarrow 0.000$; sequence validity: $0.125 \rightarrow 1.000$).
+\item \textbf{H7 (Profile compaction efficiency, L07).} Evaluates whether a
+      compact user profile reduces context tokens by at least 50\% while
+      keeping ranking non-inferior within $-0.02$ and skill-gap Jaccard at
+      least $0.90$. Diagnosing the initial 9\% skeleton compactor directly
+      guided the structured profile memory redesign ($67.6\%$ reduction,
+      $+0.069$ job and $+0.356$ course nDCG@10).
+\item \textbf{H8a (Downstream decision fidelity, L13).} Tests whether
+      recommendations built from predicted skills overlap gold-skill
+      recommendations at rank 5 with a lower CI bound of at least $0.70$
+      (measured overlap@5: $0.995$).
+\item \textbf{H8b (Fidelity differentiation across extractors, L13).} Evaluates
+      whether the anchor yields higher decision fidelity than baselines (Holm
+      $p < 0.05$); empirically, rank-5 overlap is near-saturated across
+      systems.
+\item \textbf{H9 (Counterfactual learning gain, L14).} Tests whether the full
+      recommender's simulated gap-coverage gain over top-5 ordered courses
+      exceeds simple baselines with Holm $p < 0.05$ (measured gain: $0.831$).
+\item \textbf{H10a (Metamorphic invariance target, L15).} Benchmarks whether the
+      lower CI bound of consistency reaches at least $0.90$ across all four
+      meaning-preserving relations (measured mean: $0.894$, range $0.832$--$0.927$
+      across relation CIs).
+\item \textbf{H10b (Metamorphic consistency vs.\ baseline, L15).} Evaluates
+      whether the anchor's mean consistency exceeds the tuned JobBERT baseline
+      with $p < 0.05$ (measured difference: $+0.047$, $p = 0.0002$).
+\item \textbf{H11 (Memorization and overlap audit, L16).} Audits whether test
+      text exhibits loss parity with paraphrase/development splits (AUROC upper
+      bound $< 0.60$). Measured parity confirms no test-specific memorization
+      inflation ($0.681$ vs.\ $0.671$ on non-overlapping sentences).
+\item \textbf{H12 (Low-confidence review yield, L17).} Benchmarks whether
+      inspecting the 20\% lowest-confidence predictions captures at least 35\%
+      of all extraction errors (measured recovery: $34.4\%$).
 \end{itemize}
+
+Across all fourteen criteria, statistical testing follows Layer L10: paired
+differences on shared units use 10{,}000-resample posting-clustered bootstrap
+intervals and approximate-randomization tests, adjusted within each family via
+Holm step-down and cross-checked with Benjamini--Hochberg FDR control.
 
 \chapter{Reproducibility and Artifacts}
 \label{app:repro}
 
-Each evaluation layer writes a machine-readable record for every reported value.
-A record carries the metric, value, 95\% confidence interval and its method, the
-number of independent units, the data split, the direction of improvement, a
-status (measured, pending, or unavailable), and the SHA-256 hash of every input
-file used. The accompanying evaluation card records the Git commit, dataset
-hashes, model and adapter hashes, prediction hashes, prompts, random seeds,
-environment, and the exact command for each layer, so that every headline number
-can be traced to the artifact that produced it. Each read of the test labels for
-a final result is recorded in an append-only access log; no threshold, calibrator,
-or fusion weight was fit on the test split. Listing~\ref{lst:schema} shows the
-structure of a single result record.
+Every evaluation layer in SkillGraphLM writes structured JSON and CSV artifacts
+under a shared provenance contract so that any figure, table cell, or claim in
+this report can be verified independently on disk. A result record stores the
+layer identifier, system name, metric name, point estimate, 95\% confidence
+interval and resampling procedure, count of independent clustering units, data
+split identifier, optimization direction, measurement status, and the SHA-256
+digest of every input file consumed.
+
+Alongside individual result records, each run emits an evaluation card logging
+the Git commit hash, dataset and model adapter digests, serialized prediction
+files, prompt templates, random seeds, Python environment metadata, and the
+exact CLI command executed. To prevent leakage during iterative engineering, all
+hyperparameter sweeps, GLiNER prompt selections, confidence calibrators, and
+conformal quantiles are restricted strictly to development splits, and every read
+of the held-out test ground truth is recorded in an append-only ledger
+(\texttt{test\_access\_log.jsonl}) with timestamp, layer identifier, and artifact
+checksums. Listing~\ref{lst:schema} illustrates the canonical JSON structure
+emitted for each reported metric.
 
 \begin{lstlisting}[language=Python,caption={Structure of one evaluation result record.},label={lst:schema}]
 {

@@ -1,0 +1,282 @@
+\chapter{Data: Collection and Preprocessing}
+\label{ch:data}
+
+A skill-intelligence system is only as trustworthy as the text it learns from and
+is measured on. This chapter documents the full data process end to end: where
+the job and resume text came from, how it was collected, parsed, normalized, and
+cleaned, which engineering decisions were made along the way, and---just as
+importantly---which exploratory directions were analyzed and set aside. Documenting
+both the productive pipelines and the paths that were not carried into final
+model training explains why the final system is trained and evaluated on clean,
+verified splits. Figure~\ref{fig:datapipeline} summarizes the two auxiliary
+collection pipelines and their relationship to the SkillSpan gold benchmark.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/data_pipeline}
+\caption{The two auxiliary data pipelines. Job descriptions are scraped from
+application-tracking pages discovered through SimplifyJobs GitHub listings;
+resume text is drawn from open Kaggle datasets and processed through
+section-aware tokenization and weak labeling. Both are kept exploratory; the
+SkillSpan gold corpus trains and evaluates the extractor.}
+\label{fig:datapipeline}
+\end{figure}
+
+\section{Three corpora and their roles}
+
+The project touches three distinct bodies of text, and keeping their roles
+strictly separated is essential to a defensible evaluation. First, the
+\emph{SkillSpan} corpus~\cite{zhang2022skillspan} of human-annotated job postings
+(4{,}800 training rows, 3{,}174 development rows, and 3{,}569 test rows) is the
+\emph{gold} benchmark: it trains the extraction adapter and measures every
+extraction metric. Second, a pool of \emph{scraped job descriptions} collected
+through a custom browser-automation pipeline provides an auxiliary, in-domain
+corpus of unlabeled employment text. Third, \emph{open resume datasets} retrieved
+from Kaggle provide an exploratory source covering the deployment side of the
+pipeline. While both auxiliary corpora were constructed, cleaned, and weakly
+annotated to test expansion possibilities, the SkillSpan gold corpus remained
+the sole basis for training and evaluating reported extraction models. The
+empirical reasons for that boundary are detailed in Sections~\ref{sec:silver}
+and~\ref{sec:pretrain}.
+
+\section{Job descriptions from SimplifyJobs}
+
+\subsection{Sources}
+
+The job collection pipeline begins not at a commercial job board---where
+aggressive rate limiting and proprietary terms complicate automated access---but
+at community-maintained GitHub repositories that curate active early-career
+openings. Specifically, the scraper targets five public markdown lists: the
+SimplifyJobs \texttt{New-Grad-Positions} and \texttt{Summer2026-Internships}
+repositories (\texttt{dev} branch) alongside the \texttt{speedyapply}
+\texttt{2026-SWE-College-Jobs} and \texttt{2026-AI-College-Jobs} international
+and domestic lists. Rather than rendering GitHub web pages, the parser fetches
+the raw Markdown text directly over HTTPS. Inside those README files, job
+openings are encoded as embedded HTML \texttt{<table>} elements, where each
+\texttt{<tr>} row carries five columns: Company, Role, Location, Application
+links, and Age, with closed positions flagged by a lock emoji.
+
+\subsection{Parsing the listing tables}
+
+Each raw README is parsed using \texttt{BeautifulSoup} with the standard HTML
+parser, which naturally ignores surrounding Markdown prose and isolates table
+rows. For every row containing at least four table cells, the parser strips
+leading emoji markers (such as fire, flag, graduation cap, and lock icons) from
+the company cell, skips rows marked as closed, and inspects the application
+cell for the underlying target URL. Because aggregator rows frequently contain
+both a direct link to the employer's applicant tracking system (ATS)---such as
+Greenhouse, Lever, Workday, or a company careers portal---and a secondary link
+back to the aggregator site, the parser filters for the direct ATS application
+URL. The output of this stage is a structured list of candidate job records,
+each carrying company, role, location, source tag, and target URL.
+
+\subsection{Rendering and extracting the description}
+
+Fetching the application pages is the most technically demanding stage. Modern
+ATS portals are JavaScript-rendered single-page applications in which the full
+job description is frequently absent from the initial HTML response or hidden
+behind interactive ``Show more,'' ``Description,'' or ``Qualifications''
+accordions and tabs. The extractor therefore operates an asynchronous Playwright
+Chromium browser manager configured with realistic viewport dimensions and
+user-agent headers.
+
+For each listing, the pipeline opens a page, allows dynamic scripts to settle,
+and runs a deterministic validation check (\texttt{is\_valid\_job\_description})
+over visible text using minimum length bounds and a curated regex dictionary of
+twenty-four section keywords (including ``responsibilities,'' ``qualifications,''
+``requirements,'' ``what you'll do,'' ``basic qualifications,'' and ``who you
+are''). When initial visible text does not pass validation, a DOM candidate
+scorer evaluates clickable buttons, tabs, and accordion elements, iteratively
+clicking the highest-scoring control and re-validating visible text for up to
+five attempts with a 1.5-second inter-page delay. When deterministic candidate
+scores are tied or ambiguous, an optional \texttt{LLMHelper} module (backed by
+NVIDIA Nemotron behind explicit configuration) can inspect a compact snippet of
+page context and candidate labels to select the best control and clean noisy
+markup. The deterministic heuristics remain fully usable standalone, and the raw
+scraped text is always preserved as the provenance record.
+
+\subsection{Checkpointing, yield, and deduplication}
+
+Every attempted URL is appended immediately to a checkpoint log
+(\texttt{raw\_jobs.csv}) so interrupted collection runs resume without repeating
+completed URLs unless explicitly forced. Across the five GitHub sources, the
+scraper attempted 2{,}177 application URLs: 1{,}887 yielded validated job
+descriptions (roughly 87\% yield), while 239 entries were logged to
+\texttt{failed\_jobs.csv}. Measuring the 1{,}887 raw postings with the
+extractor's tokenizer yields approximately 2.70 million words and 4.91 million
+Mistral tokens (19.6 million characters), with a median posting length of 1{,}457
+tokens, a 90th percentile of 3{,}772 tokens, and a single outlier reaching
+143{,}180 tokens.
+
+Because multiple aggregator repositories list overlapping roles and companies
+re-post identical templates across locations, raw postings exhibit substantial
+duplication. Applying the project's multi-stage deduplication pipeline reduced
+the 1{,}887 raw postings to 1{,}246 unique descriptions by removing 536 exact
+duplicates, 3 whitespace- and case-normalized duplicates, and 102
+near-duplicates above a 0.92 similarity threshold. Sentence segmentation of the
+deduplicated corpus produced 56{,}767 sentences totaling 1.22 million words and
+3.19 million Mistral tokens.
+
+\subsection{Operational realities and limitations}
+\label{sec:jobfail}
+
+Building and running the job-scraping pipeline surfaced several practical
+limitations that shaped downstream choices:
+\begin{itemize}
+\item \textbf{Browser runtime constraints.} Playwright's lightweight
+      \texttt{headless\_shell} binary lacked required audio shared libraries on
+      the Linux server, forcing an automatic fallback to the full Chromium
+      browser binary and increasing per-page memory overhead.
+\item \textbf{Shadow-DOM and cross-origin iframes.} While Greenhouse and Lever
+      pages generally rendered cleanly, portals embedding job text inside
+      nested shadow-DOM components or cross-origin iframes resisted generic DOM
+      click scoring and accounted for a substantial portion of the 239 unresolved
+      URLs.
+\item \textbf{Corpus skew and duplication.} Roughly one-third of successfully
+      scraped postings were duplicates, and the final 1{,}246-posting pool
+      remains heavily skewed toward early-career software and AI positions in
+      North America and international tech hubs rather than representing the
+      broader labor market.
+\end{itemize}
+
+\section{Resume data from open datasets}
+
+The deployment target of SkillGraphLM includes resumes alongside job postings.
+To explore open resume supervision without exposing private candidate files, the
+experimental harness integrates an automated downloader for two public Kaggle
+resume datasets (\texttt{rayyankauchali0/resume-dataset} and
+\texttt{snehaanbhawal/resume-dataset}), authenticated through local Kaggle API
+credentials and normalized into a common JSON record layout.
+
+Once downloaded, the preprocessing and weak-labeling module applies a
+domain-aware pipeline designed for technical resumes:
+\begin{enumerate}
+\item \textbf{Unicode and punctuation normalization.} Raw resume text undergoes
+      NFKC normalization, unifying en-dashes and em-dashes to standard ASCII
+      hyphens and collapsing irregular whitespace.
+\item \textbf{Tokenization preserving compound tech symbols.} Standard
+      whitespace or punctuation tokenizers split terms such as \texttt{C++},
+      \texttt{CI/CD}, and \texttt{.NET} into fragments. The resume preprocessor
+      uses a specialized regular expression
+      (\texttt{[A-Za-z0-9]+(?:[./\#-][A-Za-z0-9]+)*\textbackslash+*|\dots})
+      that keeps compound technical tokens intact.
+\item \textbf{Section-aware skills extraction.} Rather than treating an entire
+      resume uniformly, the script checks explicit \texttt{Skills} fields keyed
+      by \texttt{ResumeID}, inspects structured section arrays matching
+      \texttt{skills}, \texttt{technical\_skills}, \texttt{core\_competencies},
+      or \texttt{highlights}, and scans plain-text headings line by line. Once a
+      skills heading is encountered, lines are collected until a stop heading
+      (\texttt{summary}, \texttt{experience}, \texttt{education},
+      \texttt{projects}, \texttt{certifications}, \texttt{awards}, or
+      \texttt{languages}) appears.
+\item \textbf{Delimiter splitting and phrase filtering.} Extracted skill regions
+      are split on commas, semicolons, pipes, newlines, and multi-space tabs,
+      then filtered to phrases between 2 and 48 characters and at most six words,
+      excluding URLs and email addresses. Candidate terms appearing at least
+      twice across records are assembled into a longest-first lexicon to match
+      character offsets back onto full resume prose.
+\end{enumerate}
+
+Despite this infrastructure being implemented and tested in the experimental
+benchmark harness, the repository's resume corpus directory was ultimately left
+empty: no downloaded resume records were retained in the workspace, and no
+unlabeled resume text entered final model training. The resume pipeline
+therefore functions as validated preparatory ingestion infrastructure---alongside
+the production PDF, DOCX, and OCR upload handlers described in
+Chapter~\ref{ch:system}---rather than a training data source behind reported
+benchmark scores.
+
+\section{Silver annotation and retaining the gold benchmark}
+\label{sec:silver}
+
+To assess whether the scraped job postings could yield usable training
+supervision, the sentence-segmented job pool was processed with a heuristic
+weak-labeling script driven by a hand-authored skill keyword dictionary,
+emitting ``silver'' annotations in the same character-offset format as
+SkillSpan. Across the 56{,}767 sentences, 6{,}217 sentences (11.0\%) received at
+least one predicted span, totaling 9{,}878 hard-skill and 2{,}176 soft-skill
+spans.
+
+However, downstream validation revealed that these silver labels lacked an
+established precision baseline: the corresponding gold-validation files remained
+empty (zero rows), and a 250-row manual review spreadsheet had corrections
+recorded for only 60 rows without documented annotator provenance. Injecting
+large volumes of unverified keyword-matched spans into the 24-billion-parameter
+extractor's training mix risked introducing systematic dictionary bias and
+obscuring the boundary between clean supervision and evaluation. Consequently,
+the silver corpus was retained solely as exploratory material, and human-annotated
+SkillSpan remained the single authoritative source of training, development, and
+test labels.
+
+\section{Feasibility study: continued pretraining}
+\label{sec:pretrain}
+
+A natural question was whether continued pretraining on unlabeled job
+descriptions---domain-adaptive pretraining (DAPT) or task-adaptive pretraining
+(TAPT) in the sense of Gururangan et al.~\cite{gururangan2020dontstop}---could
+improve the Mistral-24B extraction anchor prior to supervised fine-tuning. A
+dedicated CPU-only feasibility audit evaluated this option before committing GPU
+hours and ruled against running it on three quantitative grounds:
+\begin{enumerate}
+\item \textbf{Corpus scale.} The entire local job pool amounts to 4.91 million
+      tokens raw (3.19 million deduplicated) and zero resume tokens. Compared
+      against multi-billion-token DAPT corpora in the literature (roughly 2.1 to
+      8.1 billion tokens), the local pool is 430$\times$ to 2{,}500$\times$
+      smaller---TAPT-scale rather than DAPT-scale, and single-domain.
+\item \textbf{Compute budget.} Extrapolating from the anchor's measured training
+      throughput (approximately 208 to 252 tokens per second per GPU in 4-bit
+      QLoRA mode), three epochs over 4.91 million tokens would consume roughly
+      16 to 20 GPU-hours on a single GPU before downstream re-fine-tuning and
+      re-evaluation, exceeding the project's 8 GPU-hour budget cap for new
+      exploratory training runs.
+\item \textbf{Statistical detectability.} With 974 gold-bearing test documents,
+      the minimum detectable effect on exact-span F$_1$ is roughly three
+      percentage points, meaning a realistic +1 point gain from small-corpus
+      pretraining could not be reliably separated from sampling noise.
+\end{enumerate}
+
+Rather than expending compute on an underpowered pretraining run, effort was
+redirected toward building the seventeen-layer evaluation framework and the
+targeted, test-validated architectural improvements reported in
+Chapter~\ref{ch:results}.
+
+\section{Leakage and contamination checks}
+
+Because both the scraped job pool and the SkillSpan benchmark consist of English
+job postings, the project audited whether the auxiliary pool overlapped with the
+SkillSpan test split. Lowercasing and shingling both corpora into eight-word
+windows showed that 536 of the 1{,}887 postings shared at least one eight-gram
+with SkillSpan test text, yet those matches comprised only 93 distinct strings
+out of 22{,}085 unique test eight-grams---characteristic of standard boilerplate
+such as equal-opportunity employer statements and benefits disclosures rather than
+sentence-level duplication. Separately, Layer L16 later checked overlap between
+SkillSpan's own training and test splits (52 of 974 gold-bearing test sentences),
+confirming in Chapter~\ref{ch:results} that removing those sentences leaves
+headline extraction scores unchanged.
+
+\section{Canonical representation}
+
+Every annotation stream---gold SkillSpan splits, exploratory silver spans, and
+baseline model exports---conforms to one canonical JSONL schema. Each document
+record stores a stable identifier, source posting identifier, raw text string,
+optional section metadata, and a list of span objects defined by inclusive start
+and exclusive end character offsets \texttt{[start, end)} alongside the exact
+surface substring and skill type (\texttt{HARD} or \texttt{SOFT}). Using
+character offsets rather than pre-tokenized BIO tags decouples data storage
+from any single model's subword vocabulary, allowing Mistral's byte-level BPE
+tokenizer, JobBERT's WordPiece tokenizer, GLiNER's span enumerator, and all
+seventeen evaluation scripts to read and score identical ground truth without
+alignment drift.
+
+Keeping one canonical schema across scraping, weak labeling, and benchmark
+evaluation also simplifies cross-pipeline auditing. Because every span record
+carries both character offsets and its source posting identifier, deduplication,
+eight-gram overlap checks, and posting-clustered bootstrap resampling all operate
+on the exact same primary keys. Whether a record originates from SkillSpan gold,
+a Playwright-scraped SimplifyJobs posting, or a section-segmented resume,
+downstream code never needs format-specific adapters once ingestion completes.
+In addition, preserving exact character slices alongside normalized text makes it
+trivial to audit boundary errors visually: any predicted span can be highlighted
+directly inside its original sentence without detokenization artifacts, and
+both \texttt{HARD} and \texttt{SOFT} annotations remain recoverable whenever
+per-type breakdowns are required.

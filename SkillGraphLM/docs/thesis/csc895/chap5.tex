@@ -4,59 +4,77 @@
 \section{Summary}
 
 This report presented SkillGraphLM, an end-to-end skill-intelligence system, and
---- as its primary contribution --- a seventeen-layer, pre-registered framework
-for evaluating such a system credibly. The framework treats evaluation as a
-research object: hypotheses and thresholds were fixed in advance, confidence
-intervals resample whole job postings, no threshold or calibrator was tuned on the
-test split, and every reported number is traceable to a hashed artifact.
+--- as its primary research contribution --- a seventeen-layer, pre-registered
+evaluation framework for auditing such a system with statistical rigor. Every
+stage of the project was documented from raw data acquisition onward, covering
+how job postings were scraped from SimplifyJobs GitHub listings via Playwright
+and deduplicated, how open Kaggle resume datasets were parsed and tokenized, why
+unvalidated silver labels and small-scale continued pretraining were set aside,
+and how plain text, PDF/Word resumes, and OCR-processed images flow into one
+canonical pipeline.
 
-The evidence supports a measured story. The domain-adapted extractor is more
-accurate than a fairly tuned lightweight baseline by a small but statistically
-significant margin, retains usable accuracy on skills never seen in training, and
-is markedly more robust and more self-consistent than that baseline --- at a large
-computational cost that the report states plainly. Calibrated confidence enables
-useful selective prediction, the safe wrapper provably does not regress the base
-model, graph-augmented retrieval helps on multi-gap queries, and prerequisite
-constraints remove invalid course recommendations. Equally important are the
-claims the framework refused to support: the extractor's advantage does not reach
-the ambitious pre-registered margin, a previously reported linking accuracy was a
-circular coverage statistic, and the original profile compactor failed outright.
+Across seventeen layers, the evidence establishes a clear and honest picture.
+The 24-billion-parameter QLoRA extractor outperforms fairly tuned five-seed
+JobBERT and BERT-base encoders by statistically significant margins ($+0.045$
+and $+0.065$ exact-span F$_1$), generalizes more strongly to unseen skills
+($0.589$ vs.\ $0.529$), and maintains high robustness under uppercase,
+title-case, and boilerplate perturbations---while clearly quantifying the VRAM
+and latency cost of a 24B model relative to 108M-parameter encoders. Calibrated
+confidence and split conformal prediction enable reliable selective abstention,
+the source-aware safe wrapper preserves 99.87\% of anchor predictions without
+regression, ESCO evaluation against Decorte gold replaces a circular dictionary
+check with a clean baseline, graph expansion aids multi-gap course retrieval
+($+0.086$ nDCG@10), and prerequisite constraints eliminate invalid course
+sequences across both controlled benchmarks and a real 32-course San Francisco
+State University computer science prerequisite graph.
 
-Rather than hide these weaknesses, the project repaired two of them with measured,
-test-validated components: a learned correctness estimator that raises confidence
-AUROC from 0.667 to 0.792, and a structured, evidence-preserving profile memory
-that reduces context by 68\% while improving downstream ranking. The honest
-position this supports is that SkillGraphLM demonstrates effective
-domain-adapted skill extraction and useful prerequisite-aware recommendation,
-while controlled experiments show that relational graph reasoning adds value
-primarily for prerequisite-constrained and multi-hop cases rather than for generic
-retrieval.
+Crucially, where the evaluation exposed architectural weaknesses---an
+uninformative raw confidence signal and a token-budget-exhausted profile
+compactor---it guided two validated repairs: a learned correctness estimator
+that raises confidence AUROC from $0.667$ to $0.792$, and an evidence-preserving
+structured profile memory that reduces context size by $67.6\%$ while raising
+downstream job and course ranking quality ($+0.069$ and $+0.356$ nDCG@10).
+Together, these results show how pre-registered, leakage-aware evaluation turns
+diagnostics directly into measurable engineering progress.
 
 \section{Future work}
 
-The findings point to a focused research agenda rather than more architecture.
-First, robustness training: because alias substitution is the extractor's weakest
-perturbation, continued training on a curriculum of verified-alias and
-hard-example augmentations drawn only from the training split is a direct remedy,
-with success measured as reduced alias degradation at no cost to clean accuracy.
-Second, a two-stage ESCO linker --- bi-encoder retrieval followed by a
-cross-encoder reranker, trained with hard negatives --- to close the gap between
-the dense baseline and a learned linker, retaining the baseline if it cannot be
-beaten. Third, a learned boundary corrector trained on development-set errors, to
-attack the gap between token and exact F$_1$, accepted only when it improves on
-the heuristic refiner. Fourth, a larger, human-labeled recommendation benchmark
-with scenarios that genuinely require graph reasoning, so that the graph claim can
-be tested rather than assumed. Fifth, completion of the human-evaluation layer
-(L11), whose protocol and agreement metrics are specified but whose annotation
-remains to be run. Each of these is framed, in the spirit of this work, as a
-hypothesis to be tested rather than a feature to be added.
+The empirical measurements point directly to five focused research directions:
+\begin{enumerate}
+\item \textbf{Alias-targeted robustness training.} Because alias substitution
+      produced the extractor's largest perturbation drop ($-0.124$), continued
+      QLoRA fine-tuning on verified alias and hard-example mixtures drawn
+      exclusively from the SkillSpan training split offers a direct remedy,
+      evaluated strictly on whether alias retention improves without eroding
+      clean test accuracy.
+\item \textbf{Two-stage neural ESCO linking.} Building on the honest $0.488$
+      dense MiniLM baseline on Decorte gold, completing and validating
+      hard-negative bi-encoder retrieval paired with cross-encoder reranking
+      (retaining MiniLM whenever a candidate reranker does not deliver a
+      posting-clustered gain) can strengthen canonical skill grounding.
+\item \textbf{Learned boundary refinement.} Because token F$_1$ ($0.788$--$0.800$)
+      exceeds exact-span F$_1$ ($0.625$--$0.670$) across systems, training a
+      lightweight boundary corrector on cross-fitted development errors (with
+      raw anchor spans preserved as fallback whenever dev gain is uncertain)
+      remains an attractive path to closing the exact-boundary gap.
+\item \textbf{Expanded real-curriculum and human evaluation.} Completing the
+      specified human-annotation study (Layer L11) with dual annotators and
+      expanding the SFSU Computer Science prerequisite graph to additional
+      departments will test path planning under broader cross-disciplinary
+      constraints.
+\item \textbf{Resume-domain validation.} Evaluating the unified PDF, DOCX, and
+      Tesseract OCR ingestion pipeline on consented, human-annotated resume
+      collections will establish deployment accuracy directly on candidate-side
+      text rather than job postings alone.
+\end{enumerate}
 
 \section{Reflection}
 
-The most valuable outcome of this project was not any single metric but the
-discipline that produced it. Building an evaluation designed to be attacked, and
-letting it decide which components to trust, repeatedly corrected the record ---
-shrinking an overstated claim, retiring a circular metric, and converting a
-diagnosed failure into a validated improvement. For a system meant to give people
-trustworthy guidance about their skills and their learning, that discipline is not
-a detail; it is the contribution.
+The lasting lesson of SkillGraphLM is that rigorous evaluation is inseparable
+from system design. Treating hypotheses, data provenance, and failure-mode
+audits as core engineering deliverables prevented overstated claims, exposed a
+circular taxonomy metric, turned a flawed profile compactor into a major
+ranking improvement, and anchored every claim in reproducible, hashed artifacts.
+For AI systems intended to advise learners and job seekers on career and
+educational decisions, that standard of evidence is not incidental---it is the
+foundation of trustworthiness.

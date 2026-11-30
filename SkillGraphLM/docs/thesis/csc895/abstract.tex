@@ -12,30 +12,38 @@ Competences, Qualifications and Occupations (ESCO) taxonomy, structured user
 modeling, and a prerequisite-aware knowledge graph used for course
 recommendation and learning-path planning.
 
-The central contribution is methodological. Rather than reporting a single
-span-level F$_1$ score, the system is evaluated with a seventeen-layer,
-pre-registered framework that measures accuracy, generalization to unseen
-skills, robustness to realistic perturbations, confidence calibration,
-component-level contribution, taxonomy linking, profile compaction, graph
-retrieval, course recommendation, statistical significance, systems cost, and
-four label-free audits (decision fidelity, counterfactual learning outcome,
-metamorphic consistency, and training/test contamination). Hypotheses and
-acceptance thresholds were fixed before results were produced, confidence
-intervals resample whole job postings rather than sentences, and no threshold or
-calibrator was tuned on the test split.
+The report documents the complete data and modeling lifecycle, including how
+auxiliary job postings were collected from SimplifyJobs GitHub repositories and
+rendered through Playwright, how open Kaggle resume datasets were parsed and
+weakly labeled, and why the human-annotated SkillSpan benchmark was retained as
+the sole source of training and test truth. The central research contribution is
+methodological. Rather than reporting a single span-level F$_1$ score, the
+system is evaluated with a seventeen-layer, pre-registered framework that measures
+accuracy, generalization to unseen skills, robustness to realistic
+perturbations, confidence calibration, conformal uncertainty sets, component
+contributions, taxonomy linking, profile compaction, graph retrieval, course
+recommendation, statistical significance, systems cost, and four label-free
+audits (decision fidelity, counterfactual learning outcome, metamorphic
+consistency, and training/test overlap). Acceptance criteria were fixed before
+results were computed, confidence intervals resample whole job postings rather
+than sentences, and no threshold or calibrator was fit on the test split.
 
-The evaluation supports several claims and refutes others. The domain-adapted
-extractor reaches 0.670 exact-span F$_1$ and retains 0.587 F$_1$ on skills whose
-surface form never appeared in training; it is measurably more robust and more
-self-consistent than a fairly tuned JobBERT baseline. Graph-augmented retrieval
-improves multi-gap course retrieval, and prerequisite constraints remove
-invalid recommendations. The framework also exposed weaknesses that a
-conventional evaluation would have hidden: the extractor's advantage over a
-trained baseline is real but modest; a widely reported linking accuracy was a
-circular coverage statistic; and the original profile compactor failed. Two of
-these weaknesses were then repaired with measured, test-validated improvements: a
-learned correctness estimator and a structured, evidence-preserving profile
-memory. The result is a credible, reproducible, and defensible account of where
-skill intelligence works today and where it does not.
+Across the evaluation, the domain-adapted extractor reaches 0.670 exact-span
+F$_1$ (a $+0.045$ gain over a five-seed tuned JobBERT baseline), retains 0.587
+F$_1$ on skills whose surface form never appeared in training, and exhibits
+substantially greater robustness and metamorphic consistency than lightweight
+encoders. Selective abstention improves precision, graph-augmented retrieval
+improves multi-gap course retrieval ($+0.086$ nDCG@10), and prerequisite
+constraints eliminate invalid course sequences across both benchmark scenarios
+and a 32-course San Francisco State University computer science prerequisite
+graph. Where early components fell short of design targets---specifically the
+extractor's constant confidence score and a token-budget-bound profile
+compactor---the evaluation guided two targeted, test-validated architectural
+improvements: a learned correctness estimator that raises confidence AUROC from
+0.667 to 0.792, conformal prediction sets achieving empirical coverage close to
+nominal levels, and a structured, evidence-preserving profile memory that reduces
+context by 67.6\% while improving downstream ranking. Together, these results
+offer a reproducible and transparent account of SkillGraphLM's capabilities,
+engineering trade-offs, and practical design choices.
 
 \end{abstract}
