@@ -1,0 +1,115 @@
+\chapter{System Architecture and Methods}
+\label{ch:system}
+
+SkillGraphLM is a pipeline that reads unstructured employment text and produces
+structured, explainable skill intelligence. This chapter describes the stages in
+the order data flows through them; the knowledge graph and recommender are
+deliberately placed downstream of extraction, so that no downstream stage can
+alter the extraction output. Figure~\ref{fig:arch} shows the overall structure,
+and Table~\ref{tab:components} lists the components and the alternatives each was
+compared against in Chapter~\ref{ch:results}.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/architecture}
+\caption{The SkillGraphLM pipeline. Text enters at the left; the extraction
+anchor and its source-aware wrapper produce skill spans; the linker grounds them
+to ESCO; a structured profile and a skill-gap engine feed hybrid retrieval and a
+prerequisite-aware knowledge graph; the recommender and learning-path planner
+produce evidence-backed output. The graph and recommender never modify the
+extraction result.}
+\label{fig:arch}
+\end{figure}
+
+\section{Ingestion and extraction}
+
+Resumes and job postings are parsed to clean text while section structure
+(skills, experience, requirements) is preserved, because the same phrase is more
+likely to be a skill in a ``Skills'' section than in prose. A user may supply
+this text in three ways: as a typed description, as an uploaded PDF or Word
+resume, or as an uploaded image or scanned document, which is converted to text
+by optical character recognition before extraction. All three inputs are
+normalized to the same plain text, so the extractor sees a single, uniform
+representation regardless of upload format. The core of the
+system is the \emph{extraction anchor}: the Mistral-Small 24-billion-parameter
+instruction model, adapted with a low-rank QLoRA adapter~\cite{dettmers2023qlora}
+and trained on the SkillSpan~\cite{zhang2022skillspan} training split to emit
+hard- and soft-skill spans as structured output. The adapter adds 92.4 million
+trainable parameters, 0.38\% of the base model, so the domain adaptation is
+cheap relative to the base.
+
+\section{Source-aware safe wrapper}
+
+The anchor's spans pass through a \emph{safe wrapper}: a sequence of
+post-processing stages, each of which may add or adjust a candidate but is
+constrained so that it does not silently discard the anchor's correct
+predictions. The stages are a boundary refiner, a zero-shot
+GLiNER~\cite{zaratiana2024gliner} add-only source, a dictionary of verified
+aliases, a taxonomy linker, a learned span verifier, and a confidence
+calibrator. The wrapper is ``source-aware'' because each candidate carries the
+source that produced it and a confidence, which lets the verifier and the final
+policy reason about provenance. The design intent is non-regression: the wrapper
+should never make the base model worse, a property that Chapter~\ref{ch:results}
+measures directly through an \emph{anchor preservation rate}.
+
+\section{Taxonomy linking}
+
+Each surface mention is linked to its canonical concept in the ESCO taxonomy by a
+retrieval-based linker, with an explicit option to abstain (predict NIL) when no
+concept is a good match. Linking is evaluated against human-annotated
+ESCO-linked gold rather than against the dictionary the linker itself uses, so
+that reported accuracy is correctness, not coverage.
+
+\section{Structured profile and skill-gap engine}
+
+Linked skills are assembled into a structured user profile and a job or
+occupation profile. Every skill retains its canonical identifier, surface form,
+confidence, and a pointer to the evidence that supports it. A skill-gap engine
+compares a user's profile against a target occupation's required skills and
+produces a weighted gap vector --- which skills are missing, how important each
+is, and which are weakly supported. Keeping the evidence store intact, rather
+than summarizing it away, is a design choice whose necessity is demonstrated in
+Chapter~\ref{ch:results}.
+
+\section{Knowledge graph and recommendation}
+
+Courses, skills, and occupations form a knowledge graph whose edges record which
+courses teach which skills, which skills and courses are prerequisites of which
+others, and how skills relate. Every edge carries a source, evidence, and
+confidence. Course recommendation draws candidates from hybrid retrieval (sparse
+BM25, dense embeddings, and skill overlap) and from graph expansion, validates
+them against prerequisites, scores them by weighted gap coverage while penalizing
+redundancy, and plans a learning path whose courses are ordered so that each
+course's prerequisites are satisfied by the user's skills plus earlier courses.
+The final output is an evidence-backed recommendation: every claim in an
+explanation is checked against the graph and retrieval evidence that produced it.
+
+\begin{table}[t!]
+\centering
+\begin{tabular}{p{3.0cm} p{4.2cm} p{4.6cm}}
+\toprule
+\textbf{Component} & \textbf{Method} & \textbf{Compared against} \\
+\midrule
+Extraction anchor & Mistral-24B + QLoRA adapter & Fine-tuned JobBERT; zero-shot GLiNER; a token-lookup baseline \\
+Safe wrapper & Boundary / GLiNER / dictionary / taxonomy / verifier / calibration & The raw anchor; earlier unconstrained pipelines \\
+Linker & Retrieval over ESCO with NIL & Exact match; BM25; dense MiniLM; the shipped linker \\
+Profile & Structured evidence-preserving memory & Full history; free-form compactor \\
+Retrieval & Hybrid sparse + dense + skill + graph & BM25; dense; skill overlap; no-graph hybrid \\
+Recommender & Gap-coverage, prerequisite-aware planner & Random; lexical; semantic; gap-greedy; no-prerequisite ablation \\
+\bottomrule
+\end{tabular}
+\caption{SkillGraphLM components and the baselines or ablations each was
+evaluated against.}
+\label{tab:components}
+\end{table}
+
+\section{Implementation and cost}
+
+The extraction anchor runs in four-bit precision; at batch size one it uses a
+peak of 18.5 gigabytes of GPU memory and a 95th-percentile latency of
+16.7 seconds per document, measured on a shared server under heavy concurrent
+load, so these figures are an upper bound. The post-processing wrapper and the
+lightweight baselines run on CPU in one to two seconds per document. All
+experiment outputs are written as machine-readable records with the hash of every
+input file, so that each reported number is traceable to the artifact that
+produced it.

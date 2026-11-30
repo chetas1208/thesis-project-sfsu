@@ -1,0 +1,89 @@
+\chapter{Background and Related Work}
+\label{ch:background}
+
+This chapter situates SkillGraphLM among four bodies of work: skill extraction
+from labor-market text, entity linking to skill taxonomies, retrieval-augmented
+and graph-based recommendation, and the evaluation of language systems.
+
+\section{Skill extraction from job-market text}
+
+Extracting skills from resumes and job postings is an information-extraction
+problem over employment text, not generic named-entity recognition. The task was
+given a careful benchmark by the SkillSpan dataset~\cite{zhang2022skillspan},
+which annotates \emph{hard} (knowledge) and \emph{soft} (skill) spans in English
+job postings and frames extraction as span detection rather than sentence
+classification. SkillSpan remains the correct core benchmark because it evaluates
+span-level extraction with human annotation, and it is the dataset on which the
+present system is trained and evaluated.
+
+A persistent difficulty is that skills are written in many surface forms. One
+posting writes ``built REST APIs in Flask,'' another ``backend web
+development,'' and a third ``experience designing scalable service
+architectures''; all three are evidence of overlapping skills. This variability
+is why the field has moved from dictionary matching toward learned extraction.
+Two learned baselines are directly relevant here. GLiNER~\cite{zaratiana2024gliner}
+is a generalist bidirectional model for named-entity recognition that can be
+prompted zero-shot for arbitrary entity types, including skills. Skill-LLM~\cite{herandi2024skillllm}
+repurposes general-purpose LLMs for skill extraction and is the closest prior
+work by name and task; the present system is a distinct, independently trained
+artifact and does not reuse it. The extractor in this work is a
+24-billion-parameter instruction model adapted with QLoRA~\cite{dettmers2023qlora},
+which makes fine-tuning a model of this size feasible on a single consumer GPU by
+quantizing the base weights to four bits and training only low-rank adapters.
+
+\section{Grounding skills to a taxonomy}
+
+Extracted surface forms are only useful once normalized to a shared vocabulary.
+The European Skills, Competences, Qualifications and Occupations (ESCO) taxonomy~\cite{levrang2014esco} provides such a vocabulary: a multilingual hierarchy of skills and occupations
+with preferred and alternative labels and textual descriptions. Linking a skill
+mention to its canonical ESCO concept is an entity-linking problem, and a strong
+and well-established architecture for entity linking is two-stage: a candidate
+generator (often a bi-encoder retriever) followed by a cross-encoder reranker.
+This work evaluates the system's taxonomy linking against human-annotated
+ESCO-linked gold for job-market skill mentions, and compares it with retrieval
+baselines, so that any claimed linking accuracy reflects correctness against gold
+rather than mere coverage of the taxonomy.
+
+\section{Retrieval, graphs, and learning-path recommendation}
+
+Course recommendation that merely ranks by text similarity is insufficient,
+because a learner can only consume a recommendation whose prerequisites they
+already satisfy. This motivates prerequisite-aware recommendation and
+learning-path construction, in which a knowledge graph records which skills and
+courses unlock which others. Graph-based retrieval and reasoning over such
+structures is related to recent graph retrieval-augmented generation
+(GraphRAG)~\cite{edge2024graphrag}, which expands a query along graph structure
+rather than treating a corpus as a flat set of passages. A recurring question,
+and one this report takes seriously, is whether a graph earns its complexity:
+copying a course's taught-skill field into graph edges does not demonstrate
+relational reasoning, so the evaluation isolates the scenarios --- multi-hop
+prerequisites, alternative prerequisites, unlocking --- in which a graph could
+plausibly help.
+
+\section{User modeling and context compaction}
+
+A skill-intelligence system must carry a user's history into each recommendation
+without exceeding a context budget. Two ideas inform the profile component.
+Cache-augmented generation~\cite{huang2025cag} argues that for stable knowledge a
+precomputed, cached context can replace retrieval; contextual
+retrieval~\cite{anthropic2024contextualretrieval} argues the opposite for
+changing material, namely that retrieved chunks should be enriched with context
+before use. The present work applies the first idea to stable profile and
+taxonomy summaries and the second to changing job and course data, and --- as the
+evaluation shows --- treats aggressive free-form summarization of a user's
+profile as a design to be tested rather than assumed.
+
+\section{Evaluating language systems credibly}
+
+The methodological stance of this work is that evaluation is a first-class
+research object. Three concerns motivate the design of Chapter~\ref{ch:methodology}.
+First, entity overlap between training and test can inflate named-entity
+F$_1$, so seen-versus-unseen analysis is mandatory rather than optional. Second,
+clean-set performance can deteriorate sharply under realistic perturbations, so
+robustness must be measured directly. Third, calibration --- whether a model's
+confidence tracks its correctness --- is increasingly argued to belong alongside
+accuracy as a reporting criterion. Reproducibility of language pipelines further
+requires that prompts, data hashes, intermediate traces, and randomness controls
+be recorded as evaluation artifacts~\cite{dvcDocs}. These concerns are addressed
+not by adding more metrics but by a structured, pre-registered framework that
+each component must pass.

@@ -58,12 +58,24 @@ def to_profile(record):
 
 def main():
     parser = argparse.ArgumentParser(description="Extract a user's skills and competence levels from free text with an LLM.")
-    parser.add_argument("--text", help="the user's description; without it, every .txt in inputs/users_text/ is read")
+    # A user either types a description, OR uploads a resume (PDF/DOCX), OR uploads an image (OCR).
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--text", help="the user's description; without it, every .txt in inputs/users_text/ is read")
+    source.add_argument("--resume", help="a .pdf or .docx resume, used instead of --text")
+    source.add_argument("--image", help="an image of a resume (.png/.jpg/...), read by OCR, used instead of --text")
     parser.add_argument("--name", help="name for the output file when using --text (default: user)")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--overwrite", action="store_true", help="redo users that already have output")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    upload = args.resume or args.image
+    if upload:
+        from extract_resume_text import extract_text
+        args.text = extract_text(upload)
+        if not args.text.strip():
+            sys.exit(f"No text found in {upload}")
+        args.name = args.name or Path(upload).stem
 
     inputs = read_inputs(args.text, args.name, TEXT_DIR)
     if not inputs:

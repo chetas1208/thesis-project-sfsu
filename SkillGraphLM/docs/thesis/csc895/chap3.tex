@@ -1,0 +1,108 @@
+\chapter{Evaluation Methodology}
+\label{ch:methodology}
+
+The methodology is the primary contribution of this work. Its aim is not to make
+SkillGraphLM look impressive but to make its evaluation credible, reproducible,
+statistically defensible, and difficult to attack. This chapter states the
+principles, the seventeen evaluation layers, and the pre-registered hypotheses.
+
+\section{Principles}
+\label{sec:principles}
+
+Five principles govern every measurement.
+
+\begin{enumerate}
+\item \textbf{Pre-registration.} Each hypothesis and its acceptance threshold were
+      written down before the corresponding result was computed, so that a
+      threshold cannot be chosen after seeing the data.
+\item \textbf{No tuning on test.} Thresholds, calibrators, and fusion weights are
+      fit on the SkillSpan development split only. The test split is read once per
+      configuration, for reporting, and each test read is logged.
+\item \textbf{Clustered resampling.} Confidence intervals resample the
+      independent unit. For extraction that unit is the job posting (65 postings),
+      not the sentence, because sentences from one posting are correlated; for
+      retrieval and recommendation it is the scenario; for profile work it is the
+      profile. Headline metrics use 10{,}000 bootstrap resamples with a fixed
+      seed.
+\item \textbf{Traceability.} Every reported value is written as a record carrying
+      the hash of each input file. A number that cannot be reproduced from stored
+      artifacts is discarded.
+\item \textbf{Honest negatives.} A refuted hypothesis is reported as plainly as a
+      supported one. The evaluation is allowed to decide which components to keep.
+\end{enumerate}
+
+\section{The seventeen layers}
+
+Table~\ref{tab:layers} lists the evaluation layers. Layers L01--L12 form the core
+framework; layers L13--L17 are label-free or outcome-based audits added to test
+claims the core layers cannot reach. Each layer writes its own machine-readable
+results and contributes to the overall significance analysis in L10.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l p{8.2cm}}
+\toprule
+\textbf{Layer} & \textbf{What it measures} \\
+\midrule
+L01 Extraction & Exact, token, partial, and per-label F$_1$; boundary-error taxonomy \\
+L02 Generalization & F$_1$ on skills seen versus never seen in training \\
+L03 Robustness & F$_1$ change under 14 realistic input perturbations \\
+L04 Calibration & ECE, Brier, AURC, and selective precision by coverage \\
+L05 Wrapper & Per-stage contribution; anchor preservation; net gain \\
+L06 Linking & Top-1, recall@$k$, MRR, NIL F$_1$ against ESCO gold \\
+L07 Compaction & Token reduction versus retained decision quality \\
+L08 Graph retrieval & nDCG and recall for flat versus graph-augmented retrieval \\
+L09 Course recommendation & Precision, nDCG, gap coverage, prerequisite validity \\
+L10 Significance & Clustered bootstrap, randomization, multiplicity correction \\
+L11 Human evaluation & Annotation protocol and agreement (pending annotators) \\
+L12 Systems & Latency, memory, parameters, throughput, accuracy versus cost \\
+L13 Decision fidelity & Do extraction errors change the courses recommended? \\
+L14 Counterfactual outcome & Do recommended courses close gaps in simulation? \\
+L15 Metamorphic consistency & Is the extractor stable under meaning-preserving edits? \\
+L16 Contamination & Did the base model memorize the test text? \\
+L17 Review budget & What does reviewing low-confidence spans recover? \\
+\bottomrule
+\end{tabular}
+\caption{The seventeen evaluation layers of the SkillGraphLM framework.}
+\label{tab:layers}
+\end{table}
+
+\section{Pre-registered hypotheses}
+\label{sec:hypotheses}
+
+Twelve hypotheses were registered with numeric acceptance rules. The extraction
+and generalization hypotheses (H1, H3) concern whether the anchor beats a fairly
+tuned baseline by a stated margin and whether the unseen-skill gap is large. The
+reliability hypotheses (H4) concern whether calibrated abstention improves
+precision. The component hypotheses (H2, H5, H6, H7) concern whether the wrapper
+preserves anchor predictions, whether the graph helps multi-gap retrieval,
+whether prerequisite constraints reduce invalid recommendations, and whether
+compact profiles preserve decision quality. The audit hypotheses (H8--H12)
+concern decision fidelity, counterfactual outcome, metamorphic consistency,
+contamination, and the review budget. Each hypothesis resolves to one of
+\textsc{supported}, \textsc{not supported}, \textsc{inconclusive}, or
+\textsc{not testable}, emitted by the owning layer; the full rules are reproduced
+in Appendix~\ref{app:prereg}.
+
+\section{Datasets and the test-subset caveat}
+
+Extraction is evaluated on the SkillSpan test split. Of its 3{,}569 sentences,
+974 contain at least one gold skill span; most extraction metrics are reported on
+this 974-sentence subset, and a full-test figure over all 3{,}569 sentences,
+which includes skill-free sentences, is reported alongside it so that false
+positives on skill-free text are not hidden. Taxonomy linking is evaluated
+against human-annotated ESCO-linked gold for job-market skill mentions.
+Recommendation is evaluated on held-out scenarios with a fixed, hash-based
+development/test split. Reporting both the subset and the full-test extraction
+numbers, and separating linking correctness from coverage, are deliberate
+guards against the two most common ways a skill system overstates itself.
+
+\section{Significance and multiplicity}
+
+Paired comparisons on shared units use a clustered paired bootstrap and an
+approximate-randomization test. Because many comparisons are made, p-values are
+corrected within each declared hypothesis family using the Holm procedure, with a
+Benjamini--Hochberg correction across all comparisons as a secondary check. A
+difference whose corrected interval includes zero is not reported as an
+improvement, regardless of its point estimate.

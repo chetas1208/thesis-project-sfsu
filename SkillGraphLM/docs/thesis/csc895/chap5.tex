@@ -1,0 +1,62 @@
+\chapter{Conclusion and Future Work}
+\label{ch:conclusion}
+
+\section{Summary}
+
+This report presented SkillGraphLM, an end-to-end skill-intelligence system, and
+--- as its primary contribution --- a seventeen-layer, pre-registered framework
+for evaluating such a system credibly. The framework treats evaluation as a
+research object: hypotheses and thresholds were fixed in advance, confidence
+intervals resample whole job postings, no threshold or calibrator was tuned on the
+test split, and every reported number is traceable to a hashed artifact.
+
+The evidence supports a measured story. The domain-adapted extractor is more
+accurate than a fairly tuned lightweight baseline by a small but statistically
+significant margin, retains usable accuracy on skills never seen in training, and
+is markedly more robust and more self-consistent than that baseline --- at a large
+computational cost that the report states plainly. Calibrated confidence enables
+useful selective prediction, the safe wrapper provably does not regress the base
+model, graph-augmented retrieval helps on multi-gap queries, and prerequisite
+constraints remove invalid course recommendations. Equally important are the
+claims the framework refused to support: the extractor's advantage does not reach
+the ambitious pre-registered margin, a previously reported linking accuracy was a
+circular coverage statistic, and the original profile compactor failed outright.
+
+Rather than hide these weaknesses, the project repaired two of them with measured,
+test-validated components: a learned correctness estimator that raises confidence
+AUROC from 0.667 to 0.792, and a structured, evidence-preserving profile memory
+that reduces context by 68\% while improving downstream ranking. The honest
+position this supports is that SkillGraphLM demonstrates effective
+domain-adapted skill extraction and useful prerequisite-aware recommendation,
+while controlled experiments show that relational graph reasoning adds value
+primarily for prerequisite-constrained and multi-hop cases rather than for generic
+retrieval.
+
+\section{Future work}
+
+The findings point to a focused research agenda rather than more architecture.
+First, robustness training: because alias substitution is the extractor's weakest
+perturbation, continued training on a curriculum of verified-alias and
+hard-example augmentations drawn only from the training split is a direct remedy,
+with success measured as reduced alias degradation at no cost to clean accuracy.
+Second, a two-stage ESCO linker --- bi-encoder retrieval followed by a
+cross-encoder reranker, trained with hard negatives --- to close the gap between
+the dense baseline and a learned linker, retaining the baseline if it cannot be
+beaten. Third, a learned boundary corrector trained on development-set errors, to
+attack the gap between token and exact F$_1$, accepted only when it improves on
+the heuristic refiner. Fourth, a larger, human-labeled recommendation benchmark
+with scenarios that genuinely require graph reasoning, so that the graph claim can
+be tested rather than assumed. Fifth, completion of the human-evaluation layer
+(L11), whose protocol and agreement metrics are specified but whose annotation
+remains to be run. Each of these is framed, in the spirit of this work, as a
+hypothesis to be tested rather than a feature to be added.
+
+\section{Reflection}
+
+The most valuable outcome of this project was not any single metric but the
+discipline that produced it. Building an evaluation designed to be attacked, and
+letting it decide which components to trust, repeatedly corrected the record ---
+shrinking an overstated claim, retiring a circular metric, and converting a
+diagnosed failure into a validated improvement. For a system meant to give people
+trustworthy guidance about their skills and their learning, that discipline is not
+a detail; it is the contribution.

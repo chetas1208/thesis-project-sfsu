@@ -1,0 +1,41 @@
+% (Included by thesis.tex; do not latex by itself.)
+\begin{abstract}
+
+Connecting a person's skills to the labor market and to the courses that close
+their skill gaps requires three capabilities that are usually studied in
+isolation: extracting skills from free text, grounding those skills to a shared
+taxonomy, and recommending learning that is valid in prerequisite order. This
+report presents \emph{SkillGraphLM}, an end-to-end skill-intelligence system
+that combines a domain-adapted large language model for skill-span extraction, a
+source-aware post-processing wrapper, taxonomy linking to the European Skills,
+Competences, Qualifications and Occupations (ESCO) taxonomy, structured user
+modeling, and a prerequisite-aware knowledge graph used for course
+recommendation and learning-path planning.
+
+The central contribution is methodological. Rather than reporting a single
+span-level F$_1$ score, the system is evaluated with a seventeen-layer,
+pre-registered framework that measures accuracy, generalization to unseen
+skills, robustness to realistic perturbations, confidence calibration,
+component-level contribution, taxonomy linking, profile compaction, graph
+retrieval, course recommendation, statistical significance, systems cost, and
+four label-free audits (decision fidelity, counterfactual learning outcome,
+metamorphic consistency, and training/test contamination). Hypotheses and
+acceptance thresholds were fixed before results were produced, confidence
+intervals resample whole job postings rather than sentences, and no threshold or
+calibrator was tuned on the test split.
+
+The evaluation supports several claims and refutes others. The domain-adapted
+extractor reaches 0.670 exact-span F$_1$ and retains 0.587 F$_1$ on skills whose
+surface form never appeared in training; it is measurably more robust and more
+self-consistent than a fairly tuned JobBERT baseline. Graph-augmented retrieval
+improves multi-gap course retrieval, and prerequisite constraints remove
+invalid recommendations. The framework also exposed weaknesses that a
+conventional evaluation would have hidden: the extractor's advantage over a
+trained baseline is real but modest; a widely reported linking accuracy was a
+circular coverage statistic; and the original profile compactor failed. Two of
+these weaknesses were then repaired with measured, test-validated improvements: a
+learned correctness estimator and a structured, evidence-preserving profile
+memory. The result is a credible, reproducible, and defensible account of where
+skill intelligence works today and where it does not.
+
+\end{abstract}

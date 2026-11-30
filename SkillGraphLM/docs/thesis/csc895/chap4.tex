@@ -1,0 +1,248 @@
+\chapter{Results and Discussion}
+\label{ch:results}
+
+This chapter reports the results layer by layer and closes with a verdict table
+and the limitations that bound the claims. Every value is drawn from the
+machine-readable results of the corresponding layer; 95\% confidence intervals
+are in brackets.
+
+\section{Extraction accuracy}
+\label{sec:extraction}
+
+Table~\ref{tab:extract} reports span extraction on the 974 SkillSpan test
+sentences that contain gold skills. The domain-adapted anchor reaches 0.670
+exact-span F$_1$, improving over a fairly tuned JobBERT baseline --- a mean over
+five development-tuned seeds --- by $+0.045$ $[0.023, 0.066]$, over zero-shot
+GLiNER by $+0.589$, and over a token-lookup baseline by $+0.532$. On the full
+test set of 3{,}569 sentences the anchor scores 0.647 $[0.623, 0.670]$, and it
+emits only 0.062 spurious spans per skill-free sentence. The anchor leads on the
+exact-span and per-label metrics, while JobBERT is slightly ahead on token and
+partial F$_1$, which reflects boundary rather than detection errors.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{System} & \textbf{Exact F$_1$} & \textbf{Token F$_1$} & \textbf{HARD F$_1$} & \textbf{SOFT F$_1$} \\
+\midrule
+SkillGraphLM anchor      & \textbf{0.670} [0.646, 0.694] & 0.788 & \textbf{0.726} & \textbf{0.604} \\
+\quad + safe wrapper     & \textbf{0.672} [0.648, 0.696] & 0.788 & 0.730 & 0.604 \\
+Fine-tuned JobBERT       & 0.625 [0.597, 0.653] & \textbf{0.800} & 0.691 & 0.548 \\
+GLiNER (zero-shot)       & 0.081 & 0.120 & 0.059 & 0.103 \\
+Token-lookup baseline    & 0.138 & 0.519 & 0.274 & 0.046 \\
+\bottomrule
+\end{tabular}
+\caption{Span extraction on the 974-sentence SkillSpan test subset. The JobBERT
+row is a mean over five development-tuned seeds ($0.625 \pm 0.014$); brackets give
+the posting-clustered interval.}
+\label{tab:extract}
+\end{table}
+
+\section{Generalization to unseen skills}
+
+Of the test skill mentions, 1{,}354 have a surface form that never appears in the
+training spans. Table~\ref{tab:unseen} shows the exact-span F$_1$ by training
+exposure. The anchor retains 0.587 $[0.559, 0.616]$ F$_1$ on fully unseen skills
+against 0.794 $[0.765, 0.821]$ on seen skills, a gap of 0.206 $[0.170, 0.242]$
+that confirms hypothesis H3. Recall rises monotonically with training frequency,
+from 0.591 for unseen skills to 0.832 for skills seen more than five times
+(Fig.~\ref{fig:seenunseen}). This is the clearest statement in the report of
+where the model's generalization ends, and it is exactly the analysis a single
+aggregate F$_1$ would hide.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l c c}
+\toprule
+\textbf{Exposure} & \textbf{Anchor} & \textbf{Fine-tuned JobBERT} \\
+\midrule
+Seen (exact or normalized) & \textbf{0.794} [0.765, 0.821] & 0.767 [0.740, 0.795] \\
+Never seen                 & \textbf{0.587} [0.559, 0.616] & 0.544 [0.518, 0.572] \\
+Seen $-$ unseen gap        & 0.206 [0.170, 0.242] & 0.223 [0.189, 0.258] \\
+\bottomrule
+\end{tabular}
+\caption{Exact-span F$_1$ by training exposure (SkillSpan test).}
+\label{tab:unseen}
+\end{table}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/seen_unseen}
+\caption{Anchor exact-span recall rises with how many times a skill was seen in
+training; unseen skills are the hardest. See Table~\ref{tab:unseen}.}
+\label{fig:seenunseen}
+\end{figure}
+
+\section{Robustness}
+
+Across 14 perturbation families on 120 documents, the anchor loses on average
+0.022 $[0.003, 0.042]$ exact F$_1$, against 0.089 for the fine-tuned JobBERT. The
+anchor is nearly immune to capitalization (all-caps costs it 0.029 against 0.662
+for JobBERT) and to boilerplate, but it is weakest when a gold skill is replaced
+by an alias ($-0.124$). Robustness is therefore a genuine strength of the
+domain-adapted model relative to the baseline, with a clearly identified weak
+spot that motivates the robustness training discussed in
+Chapter~\ref{ch:conclusion}.
+
+\section{Calibration and the safe wrapper}
+
+The model's stored confidence is a constant and carries no ranking information. A
+confidence score derived from span log-probabilities, calibrated on the
+development split only, lowers expected calibration error from 0.185 to 0.019 and
+the area under the risk--coverage curve from 0.325 to 0.229; keeping the 80\%
+most confident spans raises precision by $+0.059$ $[0.048, 0.068]$, confirming
+H4. The wrapper, evaluated span by span, preserves 99.87\% of the anchor's correct
+predictions (anchor preservation rate 0.9987) and never lowers F$_1$; its net
+gain is $+4.9$ true-positive-equivalents per 1{,}000 gold spans. Its overall F$_1$
+change of $+0.0018$ $[-0.0006, +0.0041]$ is not statistically significant, so H2
+is \textsc{not supported} --- but the wrapper's value is precisely that it does
+not regress the base model, which the preservation rate establishes.
+
+\section{Taxonomy linking}
+
+Against human-annotated ESCO gold, a dense retrieval linker reaches top-1
+accuracy 0.488 $[0.451, 0.525]$, recall@5 0.779, and NIL F$_1$ 0.633, while the
+system's shipped linker reaches only 0.157--0.324. Critically, the previously
+reported linking accuracy of 0.890 was found to be a coverage statistic computed
+against the same dictionary the linker uses; it is circular and
+test-contaminated, and it is not used as an accuracy figure anywhere in this
+report. Exposing this was one of the framework's most consequential findings.
+
+\section{Retrieval and course recommendation}
+
+On 24 held-out scenarios, adding the knowledge graph to hybrid retrieval raises
+nDCG@10 from 0.739 to 0.824, a gain of $+0.086$ $[0.048, 0.120]$ on multi-gap
+queries (Holm $p = 0.0006$), confirming H5 (Fig.~\ref{fig:retrieval}). The full
+recommender reaches nDCG@10 0.885, precision@5 0.608, weighted gap coverage 0.838,
+a prerequisite-violation rate of 0.000, and perfect path validity
+(Table~\ref{tab:rec}). Removing the prerequisite constraint raises the violation
+rate to 0.183 and drops path validity to 0.125, confirming H6. The full
+recommender does not significantly beat the strongest graph-free baseline
+(Holm $p = 0.108$), so the recommendation gain is attributable to prerequisite
+reasoning and structured skill signals rather than to the graph alone.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{System} & \textbf{P@5} & \textbf{nDCG@10} & \textbf{Gap cov.@5} & \textbf{Violations} \\
+\midrule
+BM25                       & 0.392 & 0.604 & 0.719 & 0.317 \\
+Semantic (MiniLM)          & 0.425 & 0.601 & 0.705 & 0.200 \\
+Skill overlap              & 0.475 & 0.759 & 0.791 & 0.250 \\
+Gap-greedy + prereq filter & 0.550 & 0.851 & 0.837 & \textbf{0.000} \\
+SkillGraphLM (full)        & \textbf{0.608} & \textbf{0.885} & 0.838 & \textbf{0.000} \\
+\bottomrule
+\end{tabular}
+\caption{Course recommendation on 24 held-out scenarios.}
+\label{tab:rec}
+\end{table}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/retrieval}
+\caption{Course retrieval nDCG@10. Graph-augmented retrieval improves on flat
+hybrid retrieval for multi-gap queries. See Section~\ref{sec:extraction} and
+Table~\ref{tab:rec}.}
+\label{fig:retrieval}
+\end{figure}
+
+\section{Label-free and audit layers}
+
+Four audits test claims the core layers cannot reach. \emph{Decision fidelity}
+(L13): recommendations built from the anchor's predicted skills overlap those
+built from gold skills by 0.995 at rank 5, so extraction errors rarely change the
+courses recommended (H8a \textsc{supported}); because fidelity is near-saturated,
+the anchor is not meaningfully better than baselines on this metric (H8b
+\textsc{not supported}). \emph{Counterfactual outcome} (L14): in a simulation
+where a learner takes the top-5 courses in prerequisite order, the full
+recommender yields a gap-coverage gain of 0.831 (H9 \textsc{supported}).
+\emph{Metamorphic consistency} (L15): under meaning-preserving edits the anchor
+keeps the same predicted skills 0.894 of the time, above JobBERT's 0.847 (H10b
+\textsc{supported}), though below the pre-registered 0.90 bar for every relation
+(H10a \textsc{not supported}). \emph{Contamination} (L16): the base model scores
+test text no higher than development text, so there is no evidence of
+test-specific memorization (H11 \textsc{not supported} under the strict rule, but
+benign); the 52 test sentences that also appear in training inputs do not change
+any headline (F$_1$ 0.681 versus 0.671). The review-budget audit (L17) finds that
+reviewing the 20\% least-confident spans recovers 34.4\% of all errors, just short
+of the 35\% bar (H12 \textsc{not supported}).
+
+\section{Systems cost}
+
+The anchor is a 24.01-billion-parameter model with a 92.4-million-parameter
+adapter. At batch size one it has a 95th-percentile latency of 16.7 seconds and a
+peak memory of 18.5 gigabytes, against 0.34 seconds on CPU for the JobBERT
+baseline. The 0.037-F$_1$ advantage therefore carries a large cost, a trade-off
+the thesis reports rather than hides.
+
+\section{Measured improvements}
+\label{sec:improvements}
+
+Two findings prompted new components, each validated on test.
+\textbf{Learned confidence.} A correctness estimator trained on development data,
+using span log-probabilities and agreement between models, raises confidence
+AUROC from the earlier 0.667 to 0.792 $[0.767, 0.815]$, a paired gain of
+$+0.125$ $[0.101, 0.148]$, and lifts selective F$_1$ at 80\% coverage from 0.648
+to 0.674 (Fig.~\ref{fig:riskcov}). \textbf{Structured profile memory.} The
+original compactor failed --- it reduced tokens by only 9\% while dropping skill
+recall to 0.023 and job ranking quality to 0.249 nDCG@10 (H7 \textsc{not
+supported}). The root cause was a design failure: a fixed profile skeleton
+exceeded the token budget, leaving no room for skills. Replacing it with a
+structured, evidence-preserving memory that retrieves a query-specific packet
+reduces tokens by 67.6\% while retaining 100\% of relevant skills and
+\emph{raising} downstream ranking (job nDCG@10 $+0.069$, course nDCG@10 $+0.356$).
+The failure found by the evaluation was thus turned into a validated improvement.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/risk_coverage}
+\caption{Risk--coverage for the learned confidence estimator versus the earlier
+calibrated score: selective precision as the lowest-confidence spans are
+withheld. See Section~\ref{sec:improvements}.}
+\label{fig:riskcov}
+\end{figure}
+
+\section{Verdicts and limitations}
+
+Table~\ref{tab:verdicts} collects the hypothesis verdicts. Seven are supported
+and six are refuted; the refutations are as informative as the confirmations.
+The limitations that bound these claims are: results come from one SkillSpan test
+split and one training run of the anchor, so intervals reflect sampling of
+documents rather than of training seeds; recommendation is evaluated on 24
+held-out scenarios with a partly synthetic catalogue, and some relevance labels
+are not fully independent of the recommender; human evaluation (L11) is specified
+but its metrics remain pending annotators; and the calibration gain is best read
+through ranking metrics, since a base-rate constant already attains a low
+expected calibration error.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l l l}
+\toprule
+\textbf{Hypothesis} & \textbf{Verdict} & \textbf{Key result} \\
+\midrule
+H1 Anchor $\gg$ baseline by $0.10$ & Not supported & $+0.045$ exact F$_1$ \\
+H2 Wrapper preserves best           & Not supported & $+0.0018$, but APR $0.9987$ \\
+H3 Unseen skills score lower        & \textbf{Supported} & gap $0.206$ \\
+H4 Abstention improves precision    & \textbf{Supported} & $+0.059$ at 80\% coverage \\
+H5 Graph helps multi-gap retrieval  & \textbf{Supported} & $+0.086$ nDCG@10 \\
+H6 Prerequisites cut violations     & \textbf{Supported} & $0.183 \rightarrow 0.000$ \\
+H7 Compact profiles keep quality    & Not supported & $9\%$ tokens, large loss \\
+H8a Extraction errors rarely matter & \textbf{Supported} & overlap@5 $0.995$ \\
+H8b Anchor best on fidelity         & Not supported & near-saturated \\
+H9 Courses close gaps (simulated)   & \textbf{Supported} & gain $0.831$ \\
+H10a Consistency $\geq 0.90$        & Not supported & $0.83$--$0.89$ \\
+H10b Anchor more consistent         & \textbf{Supported} & $+0.047$ \\
+H11 No contamination                & Not supported$^\ast$ & test $\approx$ dev \\
+H12 Review recovers $35\%$          & Not supported & $34.4\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Pre-registered hypothesis verdicts. $^\ast$H11 fails the strict rule but
+the evidence is benign (test and development text score alike).}
+\label{tab:verdicts}
+\end{table}

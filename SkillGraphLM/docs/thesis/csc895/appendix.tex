@@ -1,0 +1,76 @@
+\begin{appendices}
+
+\chapter{Pre-registered Hypotheses and Acceptance Rules}
+\label{app:prereg}
+
+The hypotheses in Section~\ref{sec:hypotheses} were registered with the numeric
+acceptance rules below before the corresponding results were computed. Each
+resolves to \textsc{supported}, \textsc{not supported}, \textsc{inconclusive}, or
+\textsc{not testable}.
+
+\begin{itemize}
+\item \textbf{H1.} The anchor beats every baseline on exact-span F$_1$ by at least
+      $0.10$ with Holm-adjusted $p < 0.05$.
+\item \textbf{H2.} The safe wrapper's anchor-preservation rate exceeds that of the
+      earlier unconstrained pipelines (interval excludes zero) and its F$_1$ is
+      non-inferior to the anchor within a $-0.005$ margin.
+\item \textbf{H3.} Seen-skill minus unseen-skill exact F$_1$ is at least $0.05$
+      with the interval excluding zero.
+\item \textbf{H4.} Selective precision at 80\% and 50\% coverage exceeds precision
+      at full coverage (interval excludes zero), with a calibrator fit on
+      development data only.
+\item \textbf{H5.} On multi-gap queries, graph-augmented retrieval beats flat
+      hybrid retrieval on nDCG@10 with Holm $p < 0.05$.
+\item \textbf{H6.} Prerequisite-aware recommendation lowers the violation rate
+      (interval excludes zero) while keeping nDCG non-inferior within $-0.02$.
+\item \textbf{H7.} A compact profile reduces tokens by at least 50\% while keeping
+      ranking non-inferior within $-0.02$ and skill-gap Jaccard at least $0.90$.
+\item \textbf{H8a.} Recommendations from predicted skills overlap those from gold
+      skills at rank 5 with a lower bound of at least $0.70$.
+\item \textbf{H8b.} The anchor's decision fidelity exceeds that of the baselines
+      (Holm $p < 0.05$).
+\item \textbf{H9.} The full recommender's simulated gap-coverage gain exceeds that
+      of each simple baseline (Holm $p < 0.05$).
+\item \textbf{H10a.} Metamorphic consistency has a lower bound of at least $0.90$
+      for every relation.
+\item \textbf{H10b.} The anchor's mean consistency exceeds the baseline's with
+      $p < 0.05$.
+\item \textbf{H11.} No detectable base-model contamination: the test-versus-
+      paraphrase AUROC upper bound is below $0.60$, with a positive control
+      confirming the method has power.
+\item \textbf{H12.} Reviewing the 20\% least-confident spans recovers at least
+      35\% of all errors (lower bound).
+\end{itemize}
+
+\chapter{Reproducibility and Artifacts}
+\label{app:repro}
+
+Each evaluation layer writes a machine-readable record for every reported value.
+A record carries the metric, value, 95\% confidence interval and its method, the
+number of independent units, the data split, the direction of improvement, a
+status (measured, pending, or unavailable), and the SHA-256 hash of every input
+file used. The accompanying evaluation card records the Git commit, dataset
+hashes, model and adapter hashes, prediction hashes, prompts, random seeds,
+environment, and the exact command for each layer, so that every headline number
+can be traced to the artifact that produced it. Each read of the test labels for
+a final result is recorded in an append-only access log; no threshold, calibrator,
+or fusion weight was fit on the test split. Listing~\ref{lst:schema} shows the
+structure of a single result record.
+
+\begin{lstlisting}[language=Python,caption={Structure of one evaluation result record.},label={lst:schema}]
+{
+  "layer":      "L01_extraction",
+  "system":     "anchor",
+  "metric":     "exact_span_f1",
+  "value":      0.670,
+  "ci":         [0.646, 0.694],
+  "ci_method":  "posting-clustered bootstrap, 10000 resamples, seed 42",
+  "n_units":    65,            # independent units = job postings
+  "split":      "test[974 gold-bearing sentences]",
+  "direction":  "higher",
+  "status":     "measured",
+  "provenance": [{"path": "...", "sha256": "..."}]
+}
+\end{lstlisting}
+
+\end{appendices}
