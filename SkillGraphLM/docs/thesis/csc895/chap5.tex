@@ -47,15 +47,15 @@ The empirical measurements point directly to five focused research directions:
       exclusively from the SkillSpan training split offers a direct remedy,
       evaluated strictly on whether alias retention improves without eroding
       clean test accuracy.
-\item \textbf{Two-stage neural ESCO linking.} Building on the honest $0.488$
-      dense MiniLM baseline on Decorte gold, completing and validating
-      hard-negative bi-encoder retrieval paired with cross-encoder reranking
-      (retaining MiniLM whenever a candidate reranker does not deliver a
-      posting-clustered gain) can strengthen canonical skill grounding.
+\item \textbf{Neural ESCO linking and open-concept expansion.} Building on the
+      test-validated two-stage neural linker (\texttt{L4\_cross}, reaching $0.542$ top-1
+      accuracy and $0.646$ MRR@10 on Decorte gold), expanding taxonomy normalization to
+      handle multi-lingual skill cross-walks and dynamic out-of-taxonomy open-concept
+      grounding remains a promising avenue for broad labor-market coverage.
 \item \textbf{Learned boundary refinement.} Because token F$_1$ ($0.788$--$0.800$)
       exceeds exact-span F$_1$ ($0.625$--$0.670$) across systems, training a
       lightweight boundary corrector on cross-fitted development errors (with
-      raw anchor spans preserved as fallback whenever dev gain is uncertain)
+      raw anchor spans preserved as fallback under pre-registered non-regression rules)
       remains an attractive path to closing the exact-boundary gap.
 \item \textbf{Expanded real-curriculum and human evaluation.} Completing the
       specified human-annotation study (Layer L11) with dual annotators and

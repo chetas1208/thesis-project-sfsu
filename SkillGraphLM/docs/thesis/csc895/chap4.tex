@@ -208,16 +208,26 @@ spans (right) across 80\%, 90\%, and 95\% nominal coverage levels.}
 \section{ESCO taxonomy linking}
 
 Evaluated strictly against human-annotated ESCO gold on the Decorte TECH+HOUSE
-test benchmark (1{,}062 linkable and 638 \textsc{nil} mentions), a dense MiniLM
-retrieval linker reaches top-1 accuracy of \textbf{0.488} $[0.451, 0.525]$,
-Recall@5 of \textbf{0.779}, mean reciprocal rank (MRR) of \textbf{0.619}, and
-\textsc{nil} F$_1$ of \textbf{0.633}, compared with $0.157$--$0.324$ for the
-earlier repository linker. Equally important, the evaluation audit uncovered
-that an earlier $0.890$ linking figure was computed against the linker's own
-alias dictionary---measuring self-consistency rather than ground-truth
-disambiguation---and retired that circular metric from the thesis. Establishing
-this honest baseline also motivated ongoing two-stage bi-encoder and
-cross-encoder reranking work over ESCO v1.2.1.
+test benchmark (1{,}062 linkable and 638 \textsc{nil} mentions across 55 job postings),
+linking accuracy exhibits a steady progression across architectural stages.
+The exact-lookup baseline (\texttt{L0\_exact}) achieves only \textbf{0.161} $[0.132, 0.191]$
+top-1 accuracy and 0.162 MRR@10. The shipped repository heuristic cascade
+(\texttt{repo\_cascade}) reaches \textbf{0.324} $[0.287, 0.360]$ top-1 and 0.400 MRR@10.
+Transitioning to neural representation, the dense MiniLM retrieval baseline (\texttt{L1\_minilm})
+reaches top-1 accuracy of \textbf{0.488} $[0.451, 0.525]$, Recall@5 of \textbf{0.779},
+mean reciprocal rank (MRR@10) of \textbf{0.619} $[0.589, 0.649]$, and \textsc{nil} F$_1$ of \textbf{0.633} $[0.589, 0.673]$.
+
+Building upon this, an improved two-stage neural pipeline combining bi-encoder
+retrieval with cross-encoder reranking (\texttt{L4\_cross}, utilizing \texttt{BAAI/bge-reranker-base}
+with score fusion weight $\alpha = 40$) achieves the strongest grounding performance:
+top-1 accuracy reaches \textbf{0.542} $[0.503, 0.582]$ and MRR@10 reaches \textbf{0.646} $[0.615, 0.679]$,
+with Recall@5 of \textbf{0.786} and Recall@10 of \textbf{0.868}. The paired improvement of the
+cross-encoder pipeline over the dense MiniLM baseline is $+0.055$ $[0.021, 0.085]$ ($p_{\text{raw}} = 0.0028$,
+Holm-adjusted $p = 0.0084 < 0.05$ over 10{,}000 posting-clustered bootstrap resamples).
+Equally important, the evaluation audit uncovered that an earlier $0.890$ linking figure was
+computed against the linker's own alias dictionary---measuring self-consistency rather than ground-truth
+disambiguation---and retired that circular metric from the thesis in favor of these verified
+human-annotated benchmarks.
 
 \section{Retrieval, recommendation, and the real course graph}
 \label{sec:retrieval}

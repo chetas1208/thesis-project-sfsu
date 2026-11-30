@@ -34,7 +34,7 @@ thesis:
 \item \textbf{End-to-end artifact traceability.} Every numeric cell emits a
       structured JSON/CSV record carrying its exact value, confidence interval,
       sample unit count, split identifier, and SHA-256 hashes of all input
-      predictions and ground-truth files.
+      predictions and ground-truth files, following reproducibility guidelines for empirical machine learning~\cite{pineau2021improving}.
 \item \textbf{Descriptive, transparent reporting.} Measurements that reveal
       narrower margins, saturation effects, or architectural bottlenecks are
       reported plainly alongside confirmed strengths, and are used directly to
@@ -59,7 +59,7 @@ efficiency.
 L01 Extraction & Exact-span, token, partial, and HARD/SOFT F$_1$; boundary taxonomy \\
 L02 Generalization & Exact F$_1$ stratified by seen exact, seen alias, and unseen skills \\
 L03 Robustness & Mean F$_1$ shift across 14 realistic formatting/alias perturbations \\
-L04 Calibration & ECE, Brier score, AURC, AUROC, selective precision, conformal sets \\
+L04 Calibration & ECE, Brier score~\cite{brier1950verification}, AURC, AUROC, selective precision, conformal sets \\
 L05 Wrapper & Stage-by-stage delta, anchor preservation rate (APR), net TP gain \\
 L06 Linking & Top-1, Recall@5/10, MRR, and NIL F$_1$ on Decorte ESCO gold \\
 L07 Compaction & Token reduction vs.\ skill/role/gap recall and downstream nDCG@10 \\
@@ -99,8 +99,8 @@ one another:
 \item \textbf{Statistical inference and cost profiling (L10--L12).} L10 pairs
       all system comparisons on shared postings using clustered bootstrap and
       10{,}000-shuffle approximate randomization, applying Holm step-down
-      correction within each hypothesis family and Benjamini--Hochberg FDR as a
-      secondary check. L11 specifies the human-annotation rubric (pending
+      correction within each hypothesis family~\cite{holm1979simple} and Benjamini--Hochberg FDR as a
+      secondary check~\cite{benjamini1995controlling}, following statistical testing protocols in natural language processing~\cite{dror2018hitchhiker}. L11 specifies the human-annotation rubric (pending
       annotator execution), and L12 measures isolated GPU and CPU resource
       footprints.
 \item \textbf{Label-free audits (L13--L17).} Because gold span labels do not

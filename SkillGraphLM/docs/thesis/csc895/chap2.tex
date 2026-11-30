@@ -42,7 +42,7 @@ before any model sees the text:
       \texttt{.jpg}, and related raster formats via \texttt{--image}) as well
       as image-only PDFs that yield empty digital text layers are routed
       through local offline optical character recognition built on Tesseract
-      5.5.5, \texttt{pytesseract}, and \texttt{pdf2image}/\texttt{poppler}.
+      5.5.5~\cite{smith2007overview}, \texttt{pytesseract}, and \texttt{pdf2image}/\texttt{poppler}.
 \end{enumerate}
 
 Preserving section boundaries during ingestion is deliberate: the same phrase
@@ -54,7 +54,7 @@ and evaluation behave identically regardless of input format.
 \section{Extraction anchor}
 
 The core extraction component is the \emph{extraction anchor}: the
-24.01-billion-parameter Mistral-Small instruction model adapted with a
+24.01-billion-parameter Mistral-Small instruction model~\cite{jiang2023mistral}, based on the autoregressive Transformer architecture~\cite{vaswani2017attention} and adapted with a
 four-bit NormalFloat QLoRA adapter~\cite{dettmers2023qlora}. Trained solely on
 the human-annotated SkillSpan training split~\cite{zhang2022skillspan}, the
 adapter introduces 92.4 million trainable parameters---only 0.38\% of the base
@@ -87,7 +87,7 @@ combine signals without discarding reliable anchor detections:
 \item \textbf{Confidence calibration and conformal uncertainty.} Replaces the
       anchor's constant raw score with a calibrated span-level correctness
       probability and, in the improved reliability layer, a gradient-boosted
-      correctness estimator combining span log-probabilities with cross-model
+      correctness estimator~\cite{chen2016xgboost} combining span log-probabilities with cross-model
       agreement (JobBERT and GLiNER). On top of calibrated probabilities, split
       conformal prediction produces calibrated decision sets (\texttt{\{0\}},
       \texttt{\{1\}}, or abstention \texttt{\{0, 1\}}) with finite-sample
@@ -156,7 +156,7 @@ courses such as \texttt{CSC 600}, \texttt{CSC 621}, and \texttt{CSC 671}.
 Course recommendation proceeds in three steps:
 \begin{enumerate}
 \item \textbf{Hybrid + graph retrieval.} Candidate courses are retrieved by
-      fusing sparse BM25 scores, dense MiniLM embeddings, skill-overlap scoring,
+      fusing sparse BM25 scores~\cite{robertson2009probabilistic}, dense MiniLM embeddings~\cite{wang2020minilm}, skill-overlap scoring,
       and multi-hop graph expansion over missing skill prerequisites.
 \item \textbf{Prerequisite validation and path planning.} Candidates whose
       prerequisites are unmet by the user's current held skills (or by earlier
@@ -176,7 +176,7 @@ Course recommendation proceeds in three steps:
 \toprule
 \textbf{Component} & \textbf{Method} & \textbf{Compared against} \\
 \midrule
-Extraction anchor & Mistral-24B + QLoRA (4-bit) & Tuned JobBERT (5 seeds); tuned BERT-base; GLiNER; token lookup \\
+Extraction anchor & Mistral-24B + QLoRA (4-bit) & Tuned JobBERT (5 seeds); tuned BERT-base~\cite{devlin2019bert}; GLiNER; token lookup \\
 Safe wrapper & 6-stage provenance-aware filter & Raw anchor; unconstrained post-processing \\
 Confidence \& sets & GBT correctness estimator + conformal sets & Raw constant score; Platt log-prob calibration \\
 ESCO linker & Dense MiniLM + NIL abstention & Exact alias match; BM25; shipped repo linker \\

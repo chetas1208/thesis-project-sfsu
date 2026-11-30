@@ -35,7 +35,10 @@ corpus of unlabeled employment text. Third, \emph{open resume datasets} retrieve
 from Kaggle provide an exploratory source covering the deployment side of the
 pipeline. While both auxiliary corpora were constructed, cleaned, and weakly
 annotated to test expansion possibilities, the SkillSpan gold corpus remained
-the sole basis for training and evaluating reported extraction models. The
+the sole basis for training and evaluating reported extraction models. This
+conservative data discipline reflects established principles in labor-market
+data engineering~\cite{tamburri2020dataops}, where noisy unsupervised pipelines can degrade downstream
+measurement. The
 empirical reasons for that boundary are detailed in Sections~\ref{sec:silver}
 and~\ref{sec:pretrain}.
 
@@ -44,7 +47,8 @@ and~\ref{sec:pretrain}.
 \subsection{Sources}
 
 The job collection pipeline begins not at a commercial job board---where
-aggressive rate limiting and proprietary terms complicate automated access---but
+aggressive rate limiting and proprietary terms complicate automated
+access~\cite{diouf2019web}---but
 at community-maintained GitHub repositories that curate active early-career
 openings. Specifically, the scraper targets five public markdown lists: the
 SimplifyJobs \texttt{New-Grad-Positions} and \texttt{Summer2026-Internships}
@@ -77,7 +81,7 @@ ATS portals are JavaScript-rendered single-page applications in which the full
 job description is frequently absent from the initial HTML response or hidden
 behind interactive ``Show more,'' ``Description,'' or ``Qualifications''
 accordions and tabs. The extractor therefore operates an asynchronous Playwright
-Chromium browser manager configured with realistic viewport dimensions and
+Chromium browser manager~\cite{playwright2024docs} configured with realistic viewport dimensions and
 user-agent headers.
 
 For each listing, the pipeline opens a page, allows dynamic scripts to settle,
@@ -142,6 +146,9 @@ limitations that shaped downstream choices:
 \section{Resume data from open datasets}
 
 The deployment target of SkillGraphLM includes resumes alongside job postings.
+Resume information extraction has long been investigated in natural language
+processing~\cite{yu2005resume}, with recent surveys~\cite{zu2019resume} documenting the transition from
+cascaded heuristic segmenters to modern neural entity architectures.
 To explore open resume supervision without exposing private candidate files, the
 experimental harness integrates an automated downloader for two public Kaggle
 resume datasets (\texttt{rayyankauchali0/resume-dataset} and
