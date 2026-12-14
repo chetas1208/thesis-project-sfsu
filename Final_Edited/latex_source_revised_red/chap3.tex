@@ -1,0 +1,178 @@
+\chapter{Evaluation Methodology}
+\label{ch:methodology}
+
+The evaluation methodology is the primary research contribution of this work. Its
+goal is not to present a single flattering headline metric, but to make every
+claim about SkillGraphLM transparent, reproducible, statistically defensible,
+and resistant to hidden leakage or circular reasoning. This chapter states the
+five governing principles, details the seventeen evaluation layers, explains the
+clustered statistical testing protocol, and summarizes the pre-registered
+research questions and benchmarks.
+
+\section{Governing principles}
+\label{sec:principles}
+
+Five non-negotiable rules govern every experiment and metric reported in this
+thesis:
+
+\begin{enumerate}
+\item \textbf{Pre-registration.} Research questions, evaluation metrics, and
+      target acceptance criteria were documented in advance of final test runs
+      (the one exploratory criterion, H12, is labelled as such),
+      preventing post-hoc selection of favorable thresholds or baselines.
+\item \textbf{Strict development/test separation.} Hyperparameters, GLiNER
+      prompts and thresholds, calibrators, conformal quantiles, and fusion
+      weights are fit exclusively on development splits. The test split is read
+      only once per frozen configuration, and every test read is recorded in an
+      append-only log (\texttt{test\_access\_log.jsonl}).
+\item \textbf{Clustered resampling at the independent unit.} Sentences within a
+      single job posting share domain vocabulary, formatting, and annotation
+      style, making sentence-level independence assumptions overly optimistic.
+      Confidence intervals therefore resample the true independent unit: the
+      65 job postings for SkillSpan extraction, individual scenarios for retrieval
+      and recommendation, and individual user histories for profile memory
+      (10{,}000 bootstrap resamples with fixed seed 42).
+\item \textbf{End-to-end artifact traceability.} Every numeric cell emits a
+      structured JSON/CSV record carrying its exact value, confidence interval,
+      sample unit count, split identifier, and SHA-256 hashes of all input
+      predictions and ground-truth files, following reproducibility guidelines for empirical machine learning~\cite{pineau2021improving}.
+\item \textbf{Descriptive, transparent reporting.} Measurements that reveal
+      narrower margins, saturation effects, or architectural bottlenecks are
+      reported plainly alongside confirmed strengths, and are used directly to
+      drive targeted system improvements.
+\end{enumerate}
+
+\section{The seventeen evaluation layers}
+
+Table~\ref{tab:layers} organizes the seventeen evaluation layers. Layers L01--L12
+measure supervised accuracy, generalization, component contributions, and
+systems cost; Layers L13--L17 introduce label-free and outcome-based audits that
+probe downstream impact, stability, memorization, and human-in-the-loop review
+efficiency.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l p{8.4cm}}
+\toprule
+\textbf{Layer} & \textbf{Scope and primary metrics} \\
+\midrule
+L01 Extraction & Exact-span, token, partial, and HARD/SOFT F$_1$; boundary taxonomy \\
+L02 Generalization & Exact F$_1$ stratified by seen exact, seen alias, and unseen skills \\
+L03 Robustness & Mean F$_1$ shift across 14 realistic formatting/alias perturbations \\
+L04 Calibration & ECE, Brier score~\cite{brier1950verification}, AURC, AUROC, selective precision, conformal sets \\
+L05 Wrapper & Stage-by-stage delta, anchor preservation rate (APR), net TP gain \\
+L06 Linking & Top-1, Recall@5/10, MRR, and NIL F$_1$ on Decorte ESCO gold \\
+L07 Compaction & Token reduction vs.\ skill/role/gap recall and downstream nDCG@10 \\
+L08 Graph retrieval & nDCG@10 and Recall@10 comparing flat vs.\ graph-augmented retrieval \\
+L09 Course rec. & P@5, nDCG@10, gap coverage@5, prerequisite violation rate, validity \\
+L10 Significance & Posting-clustered bootstrap, approx.\ randomization, Holm/BH correction \\
+L11 Human eval & Dual-annotator protocol and Krippendorff's $\alpha$ specification \\
+L12 Systems & Parameter count, peak VRAM, p50/p95 latency, throughput (sent/s) \\
+L13 Decision fidelity & Rank-5 recommendation overlap between predicted and gold skills \\
+L14 Counterfactual & Simulated gap-coverage gain after taking top-5 ordered courses \\
+L15 Metamorphic & Prediction invariance across 4 meaning-preserving input edits \\
+L16 Contamination & Test vs.\ paraphrase/dev loss parity and train--test overlap check \\
+L17 Review budget & Error-recovery fraction when reviewing the lowest-confidence 20\% \\
+\bottomrule
+\end{tabular}
+\caption{The seventeen evaluation layers of the SkillGraphLM framework.}
+\label{tab:layers}
+\end{table}
+
+To prevent cherry-picking across layers, each layer writes its outputs through a
+shared verification schema. Grouping the layers highlights how they reinforce
+one another:
+\begin{itemize}
+\item \textbf{Core extraction and reliability (L01--L05).} Rather than relying
+      on exact-span F$_1$ alone, L01 separates boundary precision from token
+      recall; L02 isolates unseen-skill generalization using a strict
+      train/dev-only vocabulary split (\textsc{SkillSpan-U}); L03 injects 14
+      controlled perturbations across 120 stratified documents; L04 evaluates
+      both point-probability calibration and finite-sample conformal prediction
+      sets; and L05 audits every wrapper stage for anchor preservation.
+\item \textbf{Grounding, memory, and graph planning (L06--L09).} L06 prevents
+      circular dictionary evaluation by scoring against human-annotated ESCO
+      gold with \textsc{nil} mentions; L07 evaluates longitudinal 120-profile
+      histories including held, aspired, and retracted skills; and L08--L09
+      isolate multi-gap retrieval and prerequisite sequence validity across both
+      24 controlled scenarios and the 32-course SFSU CS catalog.
+\item \textbf{Statistical inference and cost profiling (L10--L12).} L10 pairs
+      all system comparisons on shared postings using clustered bootstrap and
+      10{,}000-shuffle approximate randomization, applying Holm step-down
+      correction within each hypothesis family~\cite{holm1979simple} and Benjamini--Hochberg FDR as a
+      secondary check~\cite{benjamini1995controlling}, following statistical testing protocols in natural language processing~\cite{dror2018hitchhiker}. L11 specifies the human-annotation rubric (pending
+      annotator execution), and L12 measures isolated GPU and CPU resource
+      footprints.
+\item \textbf{Label-free audits (L13--L17).} Because gold span labels do not
+      reveal whether an extraction error actually alters a downstream course
+      recommendation, L13 checks rank-5 recommendation fidelity and L14
+      simulates counterfactual learning gains. L15 applies four metamorphic
+      relations (clause reordering, synonym context, punctuation/formatting, and
+      trailing-word removal) across 600 sentences, L16 checks for test-split
+      memorization, and L17 quantifies how effectively confidence scores focus
+      human review effort.
+\end{itemize}
+
+{\color{red}%
+\paragraph{Placement of LaYa Within the Evaluation Framework.}
+LaYa belongs with Layer~L04 (Calibration): ECE, Brier, AURC, AUROC, selective
+precision, and conformal sets already characterize confidence behavior, and LaYa
+can add a contextual validity signal. Historical L04 results stay with the
+documented estimator/conformal setups (not a LaYa ablation without a matching
+artifact). Related only: L05 (complements wrapper reliability), L17 (may order
+review when fused scores are consumed), L12 (possible overhead, not separately
+timed). Extraction, correctness estimation, contextual validity, ranking, and
+uncertainty-aware decisions remain distinct tasks.
+}
+\section{Pre-registered research criteria}
+\label{sec:hypotheses}
+
+Fourteen concrete evaluation questions (H1--H12, with sub-questions H8a/b and
+H10a/b) were registered, H1--H11 before the corresponding evaluation layers
+produced results and H12 as an exploratory criterion. Each defines a
+quantitative target; Table~\ref{tab:findings} reports whether it was met
+alongside what the measurement shows about the component:
+\begin{itemize}
+\item \textbf{Extraction and generalization (H1, H3).} H1 benchmarks whether
+      the 24B anchor surpasses a fairly tuned encoder baseline by a large
+      (+0.10) exact-span F$_1$ margin, establishing the accuracy--cost
+      trade-off; H3 quantifies the expected generalization drop between seen and
+      unseen skill surface forms.
+\item \textbf{Wrapper and reliability (H2, H4).} H2 tests whether the safe
+      wrapper preserves base anchor predictions without regression; H4 measures
+      precision gains from confidence-based selective abstention at 80\% and
+      50\% coverage.
+\item \textbf{Graph, prerequisites, and memory (H5, H6, H7).} H5 isolates
+      multi-gap retrieval gains from graph expansion over flat hybrid search;
+      H6 verifies that prerequisite constraints eliminate invalid course
+      sequences without degrading nDCG; H7 tests whether compact user profiles
+      reduce context size by at least 50\% while maintaining ranking and gap
+      fidelity---a criterion that directly motivated replacing the initial
+      skeleton compactor with structured profile memory.
+\item \textbf{Audits (H8a--H12).} H8a/b measure downstream decision fidelity
+      under extraction noise; H9 measures counterfactual gap closure from
+      ordered plans; H10a/b evaluate metamorphic invariance relative to a 0.90
+      stability target and relative to JobBERT; H11 audits test-split
+      memorization parity; and H12 measures error recovery under a 20\% human
+      review budget.
+\end{itemize}
+The exact numeric thresholds for each criterion are listed in
+Appendix~\ref{app:prereg}.
+
+\section{Datasets and dual-population reporting}
+
+SkillSpan's test split contains 3{,}569 sentences, of which 974 contain at least
+one annotated gold skill span and 2{,}595 are skill-free. Reporting only on the
+974 gold-bearing subset can conceal false positives emitted on skill-free
+sentences, whereas reporting only on 3{,}569 sentences can dilute boundary
+diagnostics. SkillGraphLM therefore reports \emph{both} populations side by
+side, together with the spurious-span rate on skill-free sentences. Likewise,
+to ensure fair baseline comparison, BERT-base and JobBERT are evaluated across
+five development-tuned seeds (rather than a single lucky checkpoint), and
+GLiNER is evaluated both zero-shot (A2) and with development-tuned prompt and
+threshold selection (A2b). Benchmarking both tuned and zero-shot configurations
+prevents misleading comparisons caused by untuned baseline defaults. All
+development tuning choices, early-stopping criteria, and seed-variance figures
+are logged alongside the final test tables so readers can inspect both average
+behavior and run-to-run dispersion.

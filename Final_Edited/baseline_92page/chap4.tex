@@ -1,0 +1,471 @@
+\chapter{Results and Discussion}
+\label{ch:results}
+
+This chapter reports the empirical results across all seventeen evaluation
+layers, the targeted architectural improvements, and the real university course
+graph evaluation. Every numeric entry comes directly from the machine-readable
+output records of its corresponding layer; 95\% confidence intervals clustered at
+the independent sampling unit appear in brackets. Rather than reducing the
+system to binary labels, the results are presented descriptively to highlight
+both where SkillGraphLM demonstrates clear capabilities and where empirical
+measurements define engineering trade-offs and design ceilings.
+
+\section{Extraction accuracy and baseline fairness}
+\label{sec:extraction}
+
+Table~\ref{tab:extract} reports span extraction performance on the 974
+gold-bearing sentences of the SkillSpan test split. The domain-adapted
+Mistral-24B anchor reaches \textbf{0.670} exact-span F$_1$ ($[0.646, 0.694]$),
+improving over the fairly tuned five-seed JobBERT baseline ($0.625 \pm 0.014$)
+by $+0.045$ $[0.023, 0.066]$, over tuned BERT-base ($0.605 \pm 0.007$) by
+$+0.065$ $[0.043, 0.086]$, over development-tuned GLiNER ($0.316$) by $+0.354$,
+over zero-shot GLiNER ($0.081$) by $+0.589$, and over the token-lookup baseline
+($0.138$) by $+0.532$. Evaluating over the complete 3{,}569-sentence test split
+yields the same ordering: the anchor scores \textbf{0.647} $[0.623, 0.670]$
+compared with $0.597$ for five-seed JobBERT (paired difference $+0.050$
+$[0.029, 0.072]$) and $0.575$ for five-seed BERT-base, while emitting only
+0.062 spurious spans per skill-free sentence.
+
+Two structural observations stand out from Table~\ref{tab:extract}. First,
+because the earlier JobBERT figure ($0.633$) came from a single
+development-selected checkpoint, averaging across five development-tuned seeds
+moves the honest anchor-versus-JobBERT gap slightly upward from $+0.037$ to
+$+0.045$. While this $+0.045$ margin is narrower than the ambitious $+0.10$
+target specified in pre-registration (so that target was not met), it is
+statistically consistent across
+both the 974-sentence and 3{,}569-sentence test populations. Second, the anchor's
+lead concentrates in exact-span boundaries, \texttt{HARD} F$_1$ ($0.726$ vs.\
+$0.691$), and especially \texttt{SOFT} F$_1$ ($0.604$ vs.\ $0.548$), whereas
+JobBERT remains slightly ahead on token-level F$_1$ ($0.800$ vs.\ $0.788$).
+This divergence indicates that generative extraction excels at whole-phrase
+recognition of softer competencies while residual exact-match errors stem mainly
+from slight span-boundary offsets.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+\textbf{System} & \textbf{Exact F$_1$} & \textbf{Full 3{,}569 F$_1$} & \textbf{Token F$_1$} & \textbf{HARD F$_1$} & \textbf{SOFT F$_1$} \\
+\midrule
+SkillGraphLM anchor      & \textbf{0.670} [0.646, 0.694] & \textbf{0.647} & 0.788 & \textbf{0.726} & \textbf{0.604} \\
+\quad + safe wrapper     & \textbf{0.672} [0.648, 0.696] & ---            & 0.788 & \textbf{0.730} & \textbf{0.604} \\
+Fine-tuned JobBERT (A1)  & 0.625 [0.597, 0.653] & 0.597          & \textbf{0.800} & 0.691 & 0.548 \\
+Fine-tuned BERT-base (A0)& 0.605 [0.575, 0.635] & 0.575          & 0.780 & 0.671 & 0.529 \\
+GLiNER dev-tuned (A2b)   & 0.316 [0.280, 0.352] & 0.267          & 0.389 & ---   & ---   \\
+GLiNER zero-shot (A2)    & 0.081                & 0.076          & 0.120 & 0.059 & 0.103 \\
+Token-lookup baseline    & 0.138                & ---            & 0.519 & 0.274 & 0.046 \\
+\bottomrule
+\end{tabular}
+\caption{Span extraction on the 974-sentence gold-bearing SkillSpan subset and
+the full 3{,}569-sentence test split. JobBERT and BERT-base rows report means
+over five development-tuned seeds; brackets give posting-clustered 95\%
+intervals.}
+\label{tab:extract}
+\end{table}
+
+\section{Generalization to unseen skills}
+
+Aggregate test F$_1$ blends familiar vocabulary with novel skill phrases. Under
+Layer L02, 1{,}354 test skill mentions have a surface form that never appeared in
+SkillSpan training spans. Table~\ref{tab:unseen} shows that the anchor achieves
+0.794 $[0.765, 0.821]$ exact F$_1$ on seen skills versus 0.587 $[0.559, 0.616]$
+on unseen skills---a clear generalization gap of 0.206 $[0.170, 0.242]$.
+Exact-span recall increases monotonically with training frequency: from 0.591 on
+unseen skills, to 0.702 for skills seen once, 0.774 for skills seen two to
+five times, and 0.832 for skills seen more than five times
+(Figure~\ref{fig:seenunseen}).
+
+A re-audited vocabulary stratification (\textsc{SkillSpan-U}, separating 780
+exact-seen, 123 canonical-alias, and 1{,}362 unseen-skill mentions against the
+five-seed baselines) confirms the same pattern: the anchor leads tuned JobBERT
+on unseen skills ($0.589$ vs.\ $0.529$, a $+0.060$ $[0.036, 0.085]$ advantage)
+and shows a smaller seen-versus-unseen drop ($0.214$ vs.\ $0.251$ for JobBERT
+and $0.265$ for BERT-base). Thus, while exposure frequency remains a strong
+driver of recall for every model, the 24B instruction-tuned anchor generalizes
+substantially better to previously unseen skill expressions than encoder
+baselines.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Exposure stratum} & \textbf{Anchor} & \textbf{JobBERT (5 seeds)} & \textbf{BERT-base (5 seeds)} \\
+\midrule
+Seen (exact surface)      & \textbf{0.804} [0.773, 0.834] & 0.780 [0.755, 0.805] & 0.771 [0.739, 0.801] \\
+Seen canonical, new alias & \textbf{0.743} [0.660, 0.813] & 0.695 [0.627, 0.755] & 0.643 [0.560, 0.718] \\
+Never seen (unseen skill) & \textbf{0.589} [0.555, 0.624] & 0.529 [0.498, 0.560] & 0.506 [0.475, 0.537] \\
+Seen $-$ unseen gap       & 0.214 [0.178, 0.251] & 0.251 [0.216, 0.287] & 0.265 [0.224, 0.305] \\
+\bottomrule
+\end{tabular}
+\caption{Exact-span F$_1$ on \textsc{SkillSpan-U} stratified by training
+exposure (974-sentence test subset).}
+\label{tab:unseen}
+\end{table}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/seen_unseen}
+\caption{Anchor exact-span recall stratified by training occurrence count on the
+SkillSpan test split. Recall rises monotonically from 0.591 on unseen skills to
+0.832 on frequently seen skills.}
+\label{fig:seenunseen}
+\end{figure}
+
+\section{Perturbation robustness}
+
+Deployment job postings and resumes rarely match clean benchmark formatting.
+Across 14 controlled perturbation families applied to 120 stratified test
+documents (Layer L03), the anchor loses on average only \textbf{0.022}
+$[0.003, 0.042]$ exact F$_1$, compared with $0.089$ for fine-tuned JobBERT.
+The contrast is sharpest on structural and orthographic shifts:
+\begin{itemize}
+\item \textbf{All-uppercase formatting (\texttt{case\_upper}).} Anchor F$_1$
+      shifts by $-0.029$ ($0.726 \rightarrow 0.697$), whereas JobBERT drops by
+      $-0.662$ ($0.690 \rightarrow 0.028$, Holm $p = 0.0014$).
+\item \textbf{Title-case formatting (\texttt{case\_title}).} Anchor shifts by
+      $-0.020$, compared with $-0.154$ for JobBERT (Holm $p = 0.0024$).
+\item \textbf{Boilerplate text injection (\texttt{boilerplate}).} Anchor shifts
+      by $-0.029$, compared with $-0.097$ for JobBERT (Holm $p = 0.0060$).
+\item \textbf{Alias substitution (\texttt{alias\_sub}).} When a gold skill is
+      replaced by an ESCO alias, anchor F$_1$ drops by $-0.124$ ($0.893
+      \rightarrow 0.769$), isolating lexical alias variation as the extractor's
+      primary remaining robustness frontier.
+\end{itemize}
+
+\section{Calibration, conformal uncertainty, and the safe wrapper}
+\label{sec:calibration}
+
+Raw generative extractors emit uniform confidence placeholders that carry no
+ranking signal. Deriving span log-probability scores and calibrating them on the
+development split reduces expected calibration error (ECE) from $0.185$ to
+$0.019$ and the area under the risk--coverage curve (AURC) from $0.325$ to
+$0.229$; retaining the top 80\% most confident spans improves precision by
+$+0.059$ $[0.048, 0.068]$.
+
+Building on that baseline, the improved \emph{learned correctness estimator}
+(a depth-2 gradient-boosted model fit on development data combining span
+log-probabilities with cross-model agreement from JobBERT and GLiNER) lifts
+test AUROC from $0.667$ $[0.638, 0.696]$ to \textbf{0.792} $[0.767, 0.815]$---a
+paired gain of $+0.125$ $[0.101, 0.148]$. As shown in Figure~\ref{fig:riskcov},
+selective precision rises smoothly across every coverage tier ($0.675$, $0.700$,
+$0.722$, $0.762$, $0.806$, and $0.861$ at 100\%, 95\%, 90\%, 80\%, 70\%, and
+50\% coverage), lifting selective F$_1$ at 80\% coverage from $0.648$ to
+$0.674$. Feature ablation shows that model agreement alone achieves $0.749$ dev
+OOF AUROC (and removing it costs $0.093$), confirming the value of combining
+anchor confidence with lightweight cross-model consensus.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/risk_coverage}
+\caption{Risk--coverage curve comparing the learned correctness estimator against
+the earlier log-probability Platt score on the SkillSpan test split.}
+\label{fig:riskcov}
+\end{figure}
+
+To provide formal uncertainty sets alongside point scores, split conformal
+prediction calibrated on development postings was evaluated across 80\%, 90\%,
+and 95\% nominal coverage levels (Table~\ref{tab:conformal} and
+Figure~\ref{fig:conformal}). Under marginal conformal calibration, empirical test
+coverage tracks nominal targets closely: $0.790$ $[0.771, 0.809]$ at 80\%,
+$0.892$ $[0.873, 0.908]$ at 90\%, and $0.951$ $[0.940, 0.962]$ at 95\%, with
+zero empty prediction sets and accepted-span precision reaching $0.876$ at the
+95\% target (and $0.907$ under class-conditional calibration). Meanwhile, the
+six-stage \emph{safe wrapper} (Layer L05) achieves an anchor preservation rate
+of \textbf{0.9987}, zero soft-recall loss, and a net yield of $+4.9$
+true-positive equivalents per 1{,}000 gold spans ($+0.0018$ $[-0.0006, +0.0041]$
+exact F$_1$), proving empirically that post-processing preserves base-model
+quality without silent regression.
+
+At the confidence-evaluation and decision layer, an auxiliary Laya
+typed-decision model is integrated alongside the learned correctness estimator
+to evaluate candidate spans in sentence context via single-pass boolean
+validity queries; its decision probability is combined with the calibrated
+estimator score in log-odds space to boost confidence separation for final
+accept/abstain decision-making, without altering the benchmark numbers above.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+\textbf{Conformal variant} & \textbf{Nominal} & \textbf{Test coverage [95\% CI]} & \textbf{Mean set size} & \textbf{Abstention} & \textbf{Accept prec.} \\
+\midrule
+Marginal          & 0.80 & 0.790 [0.771, 0.809] & 1.08 & 8.3\%  & 0.786 \\
+Marginal          & 0.90 & 0.892 [0.873, 0.908] & 1.37 & 37.4\% & 0.829 \\
+Marginal          & 0.95 & 0.951 [0.940, 0.962] & 1.61 & 60.9\% & 0.876 \\
+Class-conditional & 0.80 & 0.780 [0.761, 0.797] & 1.17 & 16.7\% & 0.850 \\
+Class-conditional & 0.90 & 0.907 [0.894, 0.920] & 1.50 & 49.9\% & 0.889 \\
+Class-conditional & 0.95 & 0.958 [0.948, 0.967] & 1.70 & 70.3\% & 0.907 \\
+\bottomrule
+\end{tabular}
+\caption{Split conformal prediction coverage, abstention rate, and precision on
+accepted (non-abstained) spans on the SkillSpan test split.}
+\label{tab:conformal}
+\end{table}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/conformal_coverage}
+\caption{Conformal uncertainty calibration (left) and precision on accepted
+spans (right) across 80\%, 90\%, and 95\% nominal coverage levels.}
+\label{fig:conformal}
+\end{figure}
+
+\paragraph{Relationship Between LaYa and Confidence-Based Decisions.}
+AURC tracks selective risk versus retained coverage: better ranking of correct
+over incorrect candidates lowers AURC under a fixed protocol. AUROC measures
+discrimination between correct and incorrect candidates across thresholds.
+When LaYa's contextual probability is fused with the statistical score, fused
+confidence can change ordering and downstream decisions that consume it, so
+AURC/AUROC remain relevant architecture descriptors. The reported ECE
+($0.185$ to $0.019$), AURC ($0.325$ to $0.229$), and AUROC ($0.667$ to $0.792$)
+stay with their documented configurations and are not reassigned as LaYa-only
+effects; no new ablation is added.
+
+\section{ESCO taxonomy linking}
+
+Evaluated strictly against human-annotated ESCO gold on the Decorte TECH+HOUSE
+test benchmark (1{,}062 linkable and 638 \textsc{nil} mentions across 55 job postings),
+linking accuracy exhibits a steady progression across architectural stages.
+The exact-lookup baseline (\texttt{L0\_exact}) achieves only \textbf{0.161} $[0.132, 0.191]$
+top-1 accuracy and 0.162 MRR@10. The shipped repository heuristic cascade
+(\texttt{repo\_cascade}) reaches \textbf{0.324} $[0.287, 0.360]$ top-1 and 0.400 MRR@10.
+Transitioning to neural representation, the dense MiniLM retrieval baseline (\texttt{L1\_minilm})
+reaches top-1 accuracy of \textbf{0.488} $[0.451, 0.525]$, Recall@5 of \textbf{0.779},
+mean reciprocal rank (MRR@10) of \textbf{0.619} $[0.589, 0.649]$, and \textsc{nil} F$_1$ of \textbf{0.633} $[0.589, 0.673]$.
+
+Building upon this, an improved two-stage neural pipeline combining bi-encoder
+retrieval with cross-encoder reranking (\texttt{L4\_cross}, utilizing \texttt{BAAI/bge-reranker-base}
+with score fusion weight $\alpha = 40$) achieves the strongest grounding performance:
+top-1 accuracy reaches \textbf{0.542} $[0.503, 0.582]$ and MRR@10 reaches \textbf{0.646} $[0.615, 0.679]$,
+with Recall@5 of \textbf{0.786} and Recall@10 of \textbf{0.868}. The paired improvement of the
+cross-encoder pipeline over the dense MiniLM baseline is $+0.055$ $[0.021, 0.085]$ ($p_{\text{raw}} = 0.0028$,
+Holm-adjusted $p = 0.0084 < 0.05$ over 10{,}000 posting-clustered bootstrap resamples).
+Equally important, the evaluation audit uncovered that an earlier $0.890$ linking figure was
+computed against the linker's own alias dictionary---measuring self-consistency rather than ground-truth
+disambiguation---and retired that circular metric from the thesis in favor of these verified
+human-annotated benchmarks.
+
+\section{Retrieval, recommendation, and the real course graph}
+\label{sec:retrieval}
+
+Across 24 controlled held-out scenarios (Layers L08 and L09), augmenting hybrid
+(BM25 + dense) course retrieval with knowledge-graph expansion raises multi-gap
+nDCG@10 from $0.739$ to \textbf{0.824}---a statistically significant gain of
+$+0.086$ $[0.048, 0.120]$ (Holm $p = 0.0006$, Figure~\ref{fig:retrieval}), with
+multi-hop graph retrieval reaching $0.879$ on multi-hop subsets. In full
+recommendation (Table~\ref{tab:rec}), SkillGraphLM achieves \textbf{0.885}
+nDCG@10, \textbf{0.608} P@5, \textbf{0.838} weighted gap coverage@5, zero
+prerequisite violations, and 1.000 path validity. Removing prerequisite
+constraints causes violations to climb to $0.183$ and drops path validity to
+$0.125$. Comparing SkillGraphLM against the strongest graph-free prerequisite
+baseline ($0.851$ nDCG@10, $0.550$ P@5, Holm $p = 0.108$) clarifies that
+recommendation gains come jointly from prerequisite constraint enforcement and
+structured skill-gap scoring, while graph expansion specifically benefits
+multi-gap retrieval queries.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{System} & \textbf{P@5} & \textbf{nDCG@10} & \textbf{Gap cov.@5} & \textbf{Violations} \\
+\midrule
+BM25                       & 0.392 & 0.604 & 0.719 & 0.317 \\
+Semantic (MiniLM)          & 0.425 & 0.601 & 0.705 & 0.200 \\
+Skill overlap              & 0.475 & 0.759 & 0.791 & 0.250 \\
+Gap-greedy + prereq filter & 0.550 & 0.851 & 0.837 & \textbf{0.000} \\
+SkillGraphLM (full)        & \textbf{0.608} & \textbf{0.885} & \textbf{0.838} & \textbf{0.000} \\
+\bottomrule
+\end{tabular}
+\caption{Course recommendation performance across 24 held-out scenarios.}
+\label{tab:rec}
+\end{table}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/retrieval}
+\caption{Course retrieval nDCG@10 comparing flat retrieval methods against
+graph-augmented retrieval on multi-gap queries (Section~\ref{sec:retrieval}).}
+\label{fig:retrieval}
+\end{figure}
+
+To verify planning behavior outside synthetic course catalogs, the planner was
+also evaluated on the real 32-course San Francisco State University Computer
+Science prerequisite DAG (397 skills, 455 edges, maximum depth 5) across 8
+multi-step transition scenarios (Table~\ref{tab:sfsu_path}). On these deeper
+prerequisite chains, flat overlap and greedy baselines both produce 0.625--0.875
+violations per five-course slate, low sequence validity ($0.375$), and minimal
+target gap coverage ($0.031$). Filtering prerequisites removes violations but
+remains myopic ($0.031$ gap coverage@5), whereas SkillGraphLM's prerequisite path
+planner schedules gateway prerequisites first and reaches \textbf{0.167} gap
+coverage@5 with \textbf{0.000} violations and \textbf{1.000} sequence validity.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Planner} & \textbf{Gap cov.@5} & \textbf{Violations@5} & \textbf{Sequence validity} \\
+\midrule
+Flat skill overlap          & 0.031 & 0.875 & 0.375 \\
+Greedy skill gap            & 0.031 & 0.625 & 0.375 \\
+Greedy + prereq filter      & 0.031 & \textbf{0.000} & \textbf{1.000} \\
+SkillGraphLM path planner   & \textbf{0.167} & \textbf{0.000} & \textbf{1.000} \\
+\bottomrule
+\end{tabular}
+\caption{Path planning over the real 32-course SFSU CS prerequisite graph (8
+multi-hop transition scenarios).}
+\label{tab:sfsu_path}
+\end{table}
+
+\section{Structured profile memory}
+\label{sec:memory}
+
+Layer L07 initially revealed that a fixed ~140-token prompt skeleton exhausted
+the 0.5$\times$ compression budget before admitting user skill records,
+reducing context by only 9\% while dropping skill recall to $0.023$ and job
+ranking to $0.249$ nDCG@10. Replacing that compactor with the structured,
+evidence-preserving profile memory across 120 longitudinal user histories
+resolved the bottleneck completely: all three preservation gates reached
+\textbf{1.000} (held-skill, target-role, and active-gap recall), context size
+dropped by \textbf{67.6\%} $[65.0\%, 70.1\%]$ (65.4\% on job packets and 69.8\%
+on target packets), and downstream ranking improved substantially---raising job
+nDCG@10 from $0.915$ to \textbf{0.983} ($+0.069$ $[0.048, 0.092]$) and course
+nDCG@10 from $0.567$ to \textbf{0.923} ($+0.356$ $[0.287, 0.427]$).
+
+\section{Label-free audits and systems cost}
+
+Four label-free audits probe behavior beyond ground-truth F$_1$:
+\begin{itemize}
+\item \textbf{Decision fidelity (L13).} Recommendations computed from anchor
+      predictions match those from gold spans with \textbf{0.995} overlap at
+      rank 5. A recommender given no skills already reproduces $0.944$ of the
+      gold top five, and the margin over fair JobBERT ($+0.002$) is not
+      significant, so the measure is close to saturation.
+\item \textbf{Counterfactual learning outcome (L14).} Simulating completion of
+      the top-5 prerequisite-ordered courses yields a gap-coverage gain of
+      \textbf{0.831}, $+0.199$ $[0.090, 0.318]$ above skill-overlap ranking and
+      on par with greedy selection behind a prerequisite filter ($0.830$).
+\item \textbf{Metamorphic consistency (L15).} Across 600 sentences and four
+      meaning-preserving edits, the anchor achieves a mean consistency of
+      \textbf{0.894} ($0.894$, $0.900$, $0.907$, and $0.865$ across MR1--MR4),
+      significantly outperforming five-seed JobBERT ($0.847$) by $+0.047$
+      $[+0.029, +0.065]$ ($p = 0.0002$) while remaining below the 0.90 stability
+      target.
+\item \textbf{Overlap, memorization, and review budget (L16--L17).} For the
+      base model, the Min-K\% statistic separates test sentences from
+      paraphrases only weakly (AUROC $0.579$), but the zlib-normalised statistic
+      ($0.624$) crosses the pre-registered $0.60$ bound and raises the registered
+      contamination flag. Unseen development text scores at the same level
+      ($0.629$), which points to a paraphrase fluency effect rather than
+      test-specific memorization, although the audit cannot rule the latter out.
+      Auditing the 52 test sentences present in training inputs shifts headline
+      exact F$_1$ minimally ($0.681$ vs.\ $0.671$ on the non-overlapping
+      complement). Reviewing the 20\% lowest-confidence spans recovers
+      \textbf{34.4\%} of all extraction errors, just short of the exploratory
+      35\% target.
+\end{itemize}
+
+Table~\ref{tab:cost} places extraction quality beside measured systems cost.
+Delivering the $+0.045$ exact-span F$_1$ advantage and superior robustness over
+JobBERT requires 24.01B parameters, 18.48 GB peak VRAM, and 5.75 s median
+per-document latency (16.66 s p95) on GPU, whereas JobBERT runs in 17.2 ms on
+GPU (0.34 s on CPU) inside 0.93 GB VRAM at over 1{,}100 sentences per second.
+Publishing both columns side by side allows practitioners to match model scale
+to latency and budget constraints.
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l r r r r r}
+\toprule
+\textbf{System} & \textbf{Params} & \textbf{VRAM (GB)} & \textbf{p50 lat.} & \textbf{Throughput} & \textbf{Exact F$_1$} \\
+\midrule
+Mistral-24B anchor & 24.01B & 18.48 & 5{,}755 ms & 0.14 sent/s  & \textbf{0.670} \\
+JobBERT (A1)       & 108.3M & 0.93  & 17.2 ms    & 1{,}129 sent/s & 0.625 \\
+BERT-base (A0)     & 108.3M & 0.93  & 17.7 ms    & 1{,}069 sent/s & 0.605 \\
+GLiNER (A2b)       & 195.2M & 2.32  & 33.5 ms    & 374 sent/s   & 0.316 \\
+\bottomrule
+\end{tabular}
+\caption{Measured systems cost (GPU, batch size 1 latency / batch 64 throughput)
+versus test exact-span F$_1$ (974 sentences).}
+\label{tab:cost}
+\end{table}
+
+\paragraph{Operational Runtime Profiling for Resumes and Job Postings.}
+Operational observations during the project defense indicated resume-analysis
+runtimes of approximately 10--20 minutes and job-posting analysis runtimes of
+approximately 5--10 minutes (defense-reported operational observations, not
+controlled averages; categories kept separate). Table~\ref{tab:cost} records
+isolated batch-size-1 GPU anchor latency; full-document analysis may span many
+units plus wrapper, reliability, linking, profile, match, recommend, and graph
+stages, so end-to-end time need not equal one anchor call. Retained combined
+resume-plus-job traces \texttt{291c3f17d13f}, \texttt{5c4610519f57}, and
+\texttt{7452fcda888a} sum to about $235$\,s, $266$\,s, and $432$\,s of stage
+time (anchor-dominated; not split into resume-only/job-only wall-clock). The
+retained profiling logs capture selected processing stages but do not
+separately quantify the complete warm-up and cool-down phases. Consequently,
+these stage-level measurements should not be interpreted as a complete
+decomposition of end-to-end wall-clock latency. Unrecorded warm-up may include
+checkpoint/tokenizer/adapter load, CUDA allocation, first-kernel cost,
+auxiliary/taxonomy load, and worker wait; cool-down may include synchronization,
+serialization, writes, and cleanup (untimed here). Trace-confirmed bottleneck:
+sequential 24B extraction over units; plausible untimed factors include
+segmentation, invocation overhead, VRAM pressure, shared-GPU contention, and
+auxiliary stages when run.
+
+\section{Summary of empirical findings and limitations}
+
+Table~\ref{tab:findings} synthesizes the pre-registered evaluation criteria,
+whether each target was met, and the empirical picture they establish. Overall, the findings support a clear,
+balanced engineering narrative: SkillGraphLM excels at robust, unseen-capable
+extraction, calibrated confidence and conformal abstention, evidence-preserving
+profile memory, multi-gap graph retrieval, and zero-violation prerequisite path
+planning, while quantifying exact computational trade-offs and highlighting
+remaining opportunities in alias robustness and human evaluation.
+
+Four methodological boundaries bound these conclusions: extraction results
+reflect one SkillSpan test split and one QLoRA anchor training run (confidence
+intervals quantify document sampling rather than training-seed variance); the
+24 recommendation scenarios use a partly synthetic course graph complemented by
+the 8-scenario real SFSU CS DAG; the human-evaluation layer (L11) has a complete
+protocol whose dual-annotator labeling remains pending; and the learned
+correctness estimator achieves its ranking gain primarily via cross-model
+agreement, requiring a lightweight encoder alongside the anchor at inference
+time. Documenting these scope boundaries alongside the positive capability gains
+ensures that downstream practitioners can adopt each component---from the
+five-seed encoder baselines up through the 24B anchor, conformal abstention
+gate, structured profile memory, and SFSU prerequisite path planner---with clear
+expectations about its operating regime and resource footprint.
+
+\begin{table}[t!]
+\centering
+\scriptsize
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} >{\centering\arraybackslash}p{1.1cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+\textbf{Evaluation Question} & \textbf{Target met} & \textbf{Empirical Status} & \textbf{Measured Result \& Engineering Insight} \\
+\midrule
+H1 Anchor vs.\ baseline margin & No & Statistically superior ($+0.045$) & Target $+0.10$; beats 5-seed JobBERT by $+0.045$ $[0.023, 0.066]$ and BERT-base by $+0.065$, defining the 24B cost--quality trade-off \\
+H2 Safe wrapper preservation & No & Non-inferiority holds & APR $0.9987$ equals both legacy pipelines (target: higher); F$_1$ $+0.0018$ within the $-0.005$ margin \\
+H3 Unseen-skill gap & Yes & Confirmed ($0.206$ gap) & Seen $0.794$ vs.\ unseen $0.587$ (SkillSpan-U gap $0.214$); beats JobBERT by $+0.060$ on unseen skills \\
+H4 Selective abstention & Yes & Confirmed ($+0.059$ prec.) & 80\% coverage lifts precision $+0.059$; learned GBT raises AUROC $0.667 \rightarrow 0.792$ \\
+H5 Graph multi-gap retrieval & Yes & Confirmed ($+0.086$ nDCG) & Hybrid + graph reaches $0.824$ vs.\ $0.739$ flat (Holm $p = 0.0006$) \\
+H6 Prerequisite constraints & Yes & Confirmed ($0$ violations) & Eliminates violations ($0.183 \rightarrow 0.000$) and lifts path validity ($0.125 \rightarrow 1.000$); confirmed on SFSU DAG \\
+H7 Profile memory efficiency & No & Redesigned afterwards & Registered compactor missed token, job-ranking and gap criteria; the later structured memory cuts tokens $67.6\%$ and raises job ($+0.069$) and course ($+0.356$) nDCG@10 \\
+H8a Downstream fidelity & Yes & Confirmed ($0.995$ overlap) & Overlap@5 $0.995$ against gold-skill recommendations; an empty profile already reaches $0.944$ \\
+H8b Fidelity differentiation & No & Saturated vs.\ JobBERT & Anchor exceeds fair JobBERT by only $+0.002$ $[-0.003, 0.007]$ \\
+H9 Counterfactual gain & Yes & Confirmed ($+0.199$) & Simulated gain@5 $0.831$ vs.\ $0.632$ for skill overlap; greedy with a prerequisite filter reaches $0.830$ \\
+H10a Consistency target & No & Below threshold & Lower bounds $0.832$--$0.885$ vs.\ target $0.90$; mean $0.894$ \\
+H10b Consistency vs.\ baseline & Yes & Confirmed ($+0.047$) & Anchor ($0.894$) significantly exceeds tuned JobBERT ($0.847$, $p = 0.0002$) \\
+H11 Memorization audit & No & Flag on one statistic & Min-K\% AUROC $0.579$ is under the $0.60$ bound; zlib $0.624$ is over it, as is unseen dev text ($0.629$) \\
+H12 Review budget yield (exploratory) & No & Just short ($34.4\%$) & Inspecting the 20\% lowest-confidence spans captures $34.4\%$ of errors (target $35\%$) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of evaluation findings across the SkillGraphLM framework.
+``Target met'' applies the decision rule recorded in
+Appendix~\ref{app:prereg}: seven of the fourteen criteria were met.}
+\label{tab:findings}
+\end{table}

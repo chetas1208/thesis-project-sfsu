@@ -1,0 +1,234 @@
+\chapter{System Architecture and Methods}
+\label{ch:system}
+
+SkillGraphLM is a modular pipeline that reads unstructured employment and
+educational text and turns it into grounded, explainable skill intelligence.
+This chapter presents each architectural stage in the order data flows through
+the system. A core architectural principle is \emph{downstream isolation}: the
+taxonomy linker, user profile store, knowledge graph, and course recommender sit
+strictly downstream of skill extraction, so no downstream heuristic or graph
+expansion can silently alter or overwrite raw extraction outputs.
+Figure~\ref{fig:arch} illustrates the complete pipeline, and
+Table~\ref{tab:components} summarizes each component alongside the baselines and
+ablations evaluated in Chapter~\ref{ch:results}.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/architecture}
+\caption{The SkillGraphLM pipeline. Text enters at the left from plain text,
+parsed documents, or OCR; the extraction anchor and its source-aware wrapper
+produce calibrated skill spans; the ESCO linker grounds them to canonical
+identifiers; a structured profile and skill-gap engine feed hybrid retrieval
+and a prerequisite-aware knowledge graph; and the path planner produces
+prerequisite-valid recommendations.}
+\label{fig:arch}
+\end{figure}
+
+\section{Unified multi-format document ingestion}
+
+Real users supply career documents in heterogeneous formats. SkillGraphLM
+standardizes three distinct entry paths through a shared ingestion layer
+(\texttt{extract\_resume\_text.py} and \texttt{llm\_extract\_user\_text.py})
+before any model sees the text:
+\begin{enumerate}
+\item \textbf{Direct plain text.} Typed summaries, pasted job postings, or raw
+      course syllabi enter directly as normalized UTF-8 strings.
+\item \textbf{Digital PDF and Word documents.} Uploaded \texttt{.pdf} and
+      \texttt{.docx} resumes (integrated via the \texttt{--resume} interface)
+      are parsed deterministically using \texttt{pdfplumber} and
+      \texttt{python-docx}, preserving line breaks and section structure such as
+      ``Skills,'' ``Experience,'' and ``Requirements.''
+\item \textbf{Images and scanned PDFs.} Uploaded image files (\texttt{.png},
+      \texttt{.jpg}, and related raster formats via \texttt{--image}) as well
+      as image-only PDFs that yield empty digital text layers are routed
+      through local offline optical character recognition built on Tesseract
+      5.5.5~\cite{smith2007overview}, \texttt{pytesseract}, and \texttt{pdf2image}/\texttt{poppler}.
+\end{enumerate}
+
+Preserving section boundaries during ingestion is deliberate: the same phrase
+is far more informative when located under a ``Technical Skills'' heading than
+when buried in company boilerplate. Normalizing all three modalities into one
+canonical plain-text stream guarantees that downstream extraction, calibration,
+and evaluation behave identically regardless of input format.
+
+\section{Extraction anchor}
+
+The core extraction component is the \emph{extraction anchor}: the
+24.01-billion-parameter Mistral-Small instruction model~\cite{jiang2023mistral}, based on the autoregressive Transformer architecture~\cite{vaswani2017attention} and adapted with a
+four-bit NormalFloat QLoRA adapter~\cite{dettmers2023qlora}. Trained solely on
+the human-annotated SkillSpan training split~\cite{zhang2022skillspan}, the
+adapter introduces 92.4 million trainable parameters---only 0.38\% of the base
+model---to emit structured \texttt{HARD} (knowledge) and \texttt{SOFT} (skill)
+spans aligned with character offsets in the source sentence. Operating in
+4-bit precision enables fine-tuning and single-GPU inference within 24 GB VRAM
+cards, while keeping the base model weights frozen preserves general
+instruction-following fluency and robustness to unfamiliar surface phrasing.
+
+\section{Source-aware safe wrapper and reliability layers}
+
+Because generative extractors can occasionally miss obvious dictionary aliases,
+produce slightly shifted span boundaries, or emit uninformative uniform
+confidence values, anchor predictions pass through a six-stage \emph{safe
+wrapper}. Each candidate inside the wrapper carries explicit provenance metadata
+(its producing source and confidence score), allowing downstream stages to
+combine signals without discarding reliable anchor detections:
+\begin{enumerate}
+\item \textbf{Boundary refiner.} Adjusts leading/trailing punctuation and
+      determiner boundaries conservatively using deterministic rules.
+\item \textbf{GLiNER add-only augmentation.} Adds high-confidence skill spans
+      from a zero-shot GLiNER~\cite{zaratiana2024gliner} pass only where they do
+      not conflict with existing anchor spans.
+\item \textbf{Verified alias dictionary.} Matches curated technical aliases
+      while blocking noisy generic overlaps.
+\item \textbf{Taxonomy match scoring.} Signals whether a candidate aligns with
+      canonical ESCO skill terminology.
+\item \textbf{Learned span verifier.} Filters low-evidence auxiliary candidates
+      using features fit strictly on the development split.
+\item \textbf{Confidence calibration and conformal uncertainty.} Replaces the
+      anchor's constant raw score with a calibrated span-level correctness
+      probability and, in the improved reliability layer, a gradient-boosted
+      correctness estimator~\cite{chen2016xgboost} combining span log-probabilities with cross-model
+      agreement (JobBERT and GLiNER). On top of calibrated probabilities, split
+      conformal prediction produces calibrated decision sets (\texttt{\{0\}},
+      \texttt{\{1\}}, or abstention \texttt{\{0, 1\}}) with finite-sample
+      marginal coverage guarantees, complemented at the decision and evaluation
+      layer by an auxiliary Laya typed-decision scorer that reinforces span
+      confidence from contextual validity checks.
+\end{enumerate}
+
+The defining invariant of the wrapper is \emph{non-regression}: rather than
+aggressively rewriting or pruning the anchor's predictions, it is explicitly
+audited through the anchor preservation rate (APR) to verify that base-model
+recall is preserved.
+
+\paragraph{LaYa: Contextual Confidence and Decision Support.}
+LaYa (\texttt{convaiinnovations/laya}) is a non-autoregressive structured
+decision model used as an auxiliary contextual-validity
+signal.\footnote{\texttt{https://huggingface.co/convaiinnovations/laya};
+\texttt{https://laya.convaiinnovations.com/} (local \texttt{laya\_confidence.py}).}
+It scores a typed question against a supplied state in one bidirectional pass
+(Boolean \texttt{noul} truth probability) and is distinct from Meta's LLaMA
+generators. Complementing the log-prob/agreement correctness estimator, it asks
+whether the sentence supports a candidate (via
+\texttt{build\_decision\_state}/\texttt{build\_decision\_question}). Neural
+\texttt{noul} yields $p_L$ when weights load; otherwise
+\texttt{decision\_heuristic} applies. Fusion
+$p_{\mathrm{fused}}=\sigma((1-\alpha)\mathrm{logit}(p_c)+\alpha\mathrm{logit}(p_L))$
+uses $\alpha=0.20$, adjusting confidence without replacing the anchor, JobBERT,
+GLiNER, GBT estimator, or conformal sets.
+
+\section{ESCO taxonomy linking}
+
+Surface mentions must be mapped to canonical concepts before skills from
+resumes, job postings, and course syllabi can be compared. SkillGraphLM links
+extracted mentions against ESCO v1.2.1~\cite{levrang2014esco} (13{,}939 English
+skills, together with preferred labels, alternative labels, and concept
+descriptions). Crucially, the linker supports explicit \textsc{nil} abstention
+when a mention falls outside the taxonomy rather than forcing an arbitrary
+nearest neighbor.
+
+To prevent circular evaluation, linking is benchmarked on human-annotated
+Decorte TECH+HOUSE job-market mentions (1{,}062 linkable mentions and 638
+\textsc{nil} mentions) rather than against the linker's own alias dictionary.
+Both the shipped repository linker and retrieval-based dense MiniLM baselines
+are compared, alongside ongoing two-stage bi-encoder retrieval and
+cross-encoder reranking improvements.
+
+\section{Structured profile memory and skill-gap engine}
+
+Once a user's skills are extracted and linked, they must persist across
+interactions alongside target occupations, evidence pointers, and conversational
+updates (including newly acquired, aspired, or explicitly retracted skills).
+Early iterations used a prompt-style text compactor with a fixed ~140-token
+skeleton; evaluation on Layer L07 diagnosed that this skeleton exhausted the
+0.5$\times$ token budget before admitting skill entries, causing severe skill
+recall loss.
+
+In response, SkillGraphLM replaces free-form compaction with an
+\emph{evidence-preserving structured profile memory}. Instead of compressing
+everything into one generic prose block, the store maintains typed records
+separating \emph{held} skills from \emph{aspired} or \emph{retracted} mentions,
+preserving canonical ESCO IDs, confidence scores, and evidence pointers. For
+each downstream query (job matching or course planning), the engine assembles a
+compact, query-relevant context packet, cutting token volume by roughly two
+thirds while preserving 100\% of relevant held skills, target roles, and active
+skill gaps. Comparing the structured user profile against a target role's
+required ESCO vector then yields a weighted skill-gap vector prioritizing
+missing and weakly evidenced competencies.
+
+\section{Prerequisite knowledge graph and path planner}
+
+To connect skill gaps to actionable learning, SkillGraphLM constructs a
+directed knowledge graph linking courses, skills, occupations, and prerequisite
+dependencies. Every edge records its provenance source, supporting evidence,
+and confidence. Alongside synthetic stress-test graphs used for controlled
+ablation studies, the system builds a real curriculum graph from 32 San
+Francisco State University Computer Science courses (\texttt{CSC 101} through
+graduate electives). This real graph contains 397 unique skills and 455
+directed edges, forms a cycle-free directed acyclic graph (DAG) with a maximum
+prerequisite depth of five and a mean depth of 2.125, and surfaces realistic
+gateway courses such as \texttt{CSC 101} (18 downstream dependencies),
+\texttt{CSC 215} (17), and \texttt{CSC 220} (15), alongside depth-5 capstone
+courses such as \texttt{CSC 600}, \texttt{CSC 621}, and \texttt{CSC 671}.
+
+Course recommendation proceeds in three steps:
+\begin{enumerate}
+\item \textbf{Hybrid + graph retrieval.} Candidate courses are retrieved by
+      fusing sparse BM25 scores~\cite{robertson2009probabilistic}, dense MiniLM embeddings~\cite{wang2020minilm}, skill-overlap scoring,
+      and multi-hop graph expansion over missing skill prerequisites.
+\item \textbf{Prerequisite validation and path planning.} Candidates whose
+      prerequisites are unmet by the user's current held skills (or by earlier
+      courses in a multi-step plan) are filtered or ordered into a valid
+      topological learning sequence. Courses are scored by weighted gap
+      coverage minus a redundancy penalty for skills already held or covered.
+\item \textbf{Grounded explanation.} Every natural-language explanation citing
+      taught skills or prerequisite unlocks is verified against the underlying
+      graph edges and retrieval trace so no ungrounded curriculum claim is
+      emitted.
+\end{enumerate}
+
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{p{3.1cm} p{4.3cm} p{4.6cm}}
+\toprule
+\textbf{Component} & \textbf{Method} & \textbf{Compared against} \\
+\midrule
+Extraction anchor & Mistral-24B + QLoRA (4-bit) & Tuned JobBERT (5 seeds); tuned BERT-base~\cite{devlin2019bert}; GLiNER; token lookup \\
+Safe wrapper & 6-stage provenance-aware filter & Raw anchor; unconstrained post-processing \\
+Confidence \& sets & GBT correctness estimator + conformal sets & Raw constant score; Platt log-prob calibration \\
+ESCO linker & Dense MiniLM + NIL abstention & Exact alias match; BM25; shipped repo linker \\
+Profile memory & Structured evidence-preserving packet & Full uncompacted history; skeleton compactor \\
+Course retrieval & Hybrid (BM25 + dense + skill) + graph & BM25; dense; skill overlap; flat hybrid \\
+Path planner & Gap-coverage + prerequisite DAG planner & Flat overlap; gap-greedy; no-prerequisite ablation \\
+\bottomrule
+\end{tabular}
+\caption{SkillGraphLM architectural components and the baselines or ablations
+used in Chapter~\ref{ch:results}.}
+\label{tab:components}
+\end{table}
+
+\section{Implementation and operational footprint}
+
+All experiments and serving components run on shared Linux GPU workstation
+hardware (two 24 GB NVIDIA RTX 3090 GPUs) under explicit process-level
+guardrails. At batch size 1, the 4-bit Mistral-24B anchor requires 18.5 GB peak
+GPU memory and exhibits a median latency of 5.75 s (16.7 s at the 95th
+percentile) under shared-server load, whereas the 108M-parameter JobBERT
+encoder requires 0.93 GB VRAM and 17 ms median latency on GPU (or 0.34 s on
+CPU). Post-processing, linking, profile assembly, and graph planning execute on
+CPU in 1--2 seconds per request. Every evaluation script logs SHA-256 input
+hashes, git commit identifiers, random seeds, and exact CLI invocations alongside
+machine-readable JSON/CSV artifacts so any table or figure in this report can be
+audited back to disk.
+
+In practice, separating the offline GPU extraction stage from the fast CPU
+downstream stages gives SkillGraphLM clean deployment flexibility: high-throughput
+batch ingestion of postings or archived resumes can run asynchronously on GPU
+under server-guardrail memory caps, while interactive user profile updates,
+ESCO lookup, gap computation, and prerequisite path planning execute with
+sub-second CPU responsiveness. In addition, isolating the extraction anchor behind
+a narrow JSONL prediction interface makes it straightforward to swap in
+alternative encoders---such as five-seed JobBERT in high-throughput settings---without
+modifying a single line of the taxonomy linker, profile store, or course
+recommender.

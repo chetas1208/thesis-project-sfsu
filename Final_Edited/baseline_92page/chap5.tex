@@ -1,0 +1,93 @@
+\chapter{Conclusion and Future Work}
+\label{ch:conclusion}
+
+\section{Summary}
+
+This report presented SkillGraphLM, an end-to-end skill-intelligence system, and
+--- as its primary research contribution --- a seventeen-layer, pre-registered
+evaluation framework for auditing such a system with statistical rigor. Every
+stage of the project was documented from raw data acquisition onward, covering
+how job postings were scraped from SimplifyJobs GitHub listings via Playwright
+and deduplicated, how open Kaggle resume datasets were parsed and tokenized, why
+unvalidated silver labels and small-scale continued pretraining were set aside,
+and how plain text, PDF/Word resumes, and OCR-processed images flow into one
+canonical pipeline.
+
+Across seventeen layers, the evidence establishes a clear and honest picture.
+The 24-billion-parameter QLoRA extractor outperforms fairly tuned five-seed
+JobBERT and BERT-base encoders by statistically significant margins ($+0.045$
+and $+0.065$ exact-span F$_1$), generalizes more strongly to unseen skills
+($0.589$ vs.\ $0.529$), and maintains high robustness under uppercase,
+title-case, and boilerplate perturbations---while clearly quantifying the VRAM
+and latency cost of a 24B model relative to 108M-parameter encoders. Calibrated
+confidence and split conformal prediction enable reliable selective abstention,
+the source-aware safe wrapper preserves 99.87\% of anchor predictions without
+regression, ESCO evaluation against Decorte gold replaces a circular dictionary
+check with a clean baseline, graph expansion aids multi-gap course retrieval
+($+0.086$ nDCG@10), and prerequisite constraints eliminate invalid course
+sequences across both controlled benchmarks and a real 32-course San Francisco
+State University computer science prerequisite graph.
+
+Crucially, where the evaluation exposed architectural weaknesses---an
+uninformative raw confidence signal and a token-budget-exhausted profile
+compactor---it guided two validated repairs: a learned correctness estimator
+that raises confidence AUROC from $0.667$ to $0.792$, and an evidence-preserving
+structured profile memory that reduces context size by $67.6\%$ while raising
+downstream job and course ranking quality ($+0.069$ and $+0.356$ nDCG@10).
+Together, these results show how pre-registered, leakage-aware evaluation turns
+diagnostics directly into measurable engineering progress.
+
+\section{Future work}
+
+The empirical measurements point directly to five focused research directions:
+\begin{enumerate}
+\item \textbf{Alias-targeted robustness training.} Because alias substitution
+      produced the extractor's largest perturbation drop ($-0.124$), continued
+      QLoRA fine-tuning on verified alias and hard-example mixtures drawn
+      exclusively from the SkillSpan training split offers a direct remedy,
+      evaluated strictly on whether alias retention improves without eroding
+      clean test accuracy.
+\item \textbf{Neural ESCO linking and open-concept expansion.} Building on the
+      test-validated two-stage neural linker (\texttt{L4\_cross}, reaching $0.542$ top-1
+      accuracy and $0.646$ MRR@10 on Decorte gold), expanding taxonomy normalization to
+      handle multi-lingual skill cross-walks and dynamic out-of-taxonomy open-concept
+      grounding remains a promising avenue for broad labor-market coverage.
+\item \textbf{Learned boundary refinement.} Because token F$_1$ ($0.788$--$0.800$)
+      exceeds exact-span F$_1$ ($0.625$--$0.670$) across systems, training a
+      lightweight boundary corrector on cross-fitted development errors (with
+      raw anchor spans preserved as fallback under pre-registered non-regression rules)
+      remains an attractive path to closing the exact-boundary gap.
+\item \textbf{Expanded real-curriculum and human evaluation.} Completing the
+      specified human-annotation study (Layer L11) with dual annotators and
+      expanding the SFSU Computer Science prerequisite graph to additional
+      departments will test path planning under broader cross-disciplinary
+      constraints.
+\item \textbf{Resume-domain validation.} Evaluating the unified PDF, DOCX, and
+      Tesseract OCR ingestion pipeline on consented, human-annotated resume
+      collections will establish deployment accuracy directly on candidate-side
+      text rather than job postings alone.
+\end{enumerate}
+
+\paragraph{Future Runtime Optimization.}
+Dedicated workers, higher-memory accelerators (e.g., A100/H100-class), higher
+bandwidth, multi-worker serving, data-parallel units, and careful tensor
+parallelism could ease shared 24\,GB-class contention; capacity gains need not
+imply proportional single-request speedups. Software proposals include resident
+models, dynamic batching, compatible serving such as
+vLLM,\footnote{\texttt{https://docs.vllm.ai/en/stable/} (QLoRA/structured-output/log-prob checks).}
+result reuse, shorter span-preserving outputs, conditional escalation, and
+parallel auxiliaries. Distillation or lighter extractors require re-validation
+under the existing framework. Future logs should separate arrival, queue wait,
+warm-up, inference, auxiliaries, linking, recommendation, finalization, and
+completion (cold/warm; resume/job/combined). No unmeasured latency target is set.
+
+\section{Reflection}
+
+The lasting lesson of SkillGraphLM is that rigorous evaluation is inseparable
+from system design. Treating hypotheses, data provenance, and failure-mode
+audits as core engineering deliverables prevented overstated claims, exposed a
+circular taxonomy metric, turned a flawed profile compactor into a major
+ranking improvement, and anchored every claim in reproducible, hashed artifacts.
+For AI systems intended to advise learners and job seekers on career and
+educational decisions, that standard of evidence is not incidental---it is the
+foundation of trustworthiness.

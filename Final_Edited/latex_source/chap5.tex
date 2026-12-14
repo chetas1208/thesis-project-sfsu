@@ -1,0 +1,157 @@
+\chapter{Conclusion and Future Work}
+\label{ch:conclusion}
+
+\section{Summary}
+
+This report presented SkillGraphLM, an end-to-end skill-intelligence system, and
+--- as its primary research contribution --- a seventeen-layer, pre-registered
+evaluation framework for auditing such a system with statistical rigor. Every
+stage of the project was documented from raw data acquisition onward, covering
+how job postings were scraped from SimplifyJobs GitHub listings via Playwright
+and deduplicated, how open Kaggle resume datasets were parsed and tokenized, why
+unvalidated silver labels and small-scale continued pretraining were set aside,
+and how plain text, PDF/Word resumes, and OCR-processed images flow into one
+canonical pipeline.
+
+Across seventeen layers, the evidence establishes a clear and honest picture.
+The 24-billion-parameter QLoRA extractor outperforms fairly tuned five-seed
+JobBERT and BERT-base encoders by statistically significant margins ($+0.045$
+and $+0.065$ exact-span F$_1$), generalizes more strongly to unseen skills
+($0.589$ vs.\ $0.529$), and maintains high robustness under uppercase,
+title-case, and boilerplate perturbations---while clearly quantifying the VRAM
+and latency cost of a 24B model relative to 108M-parameter encoders. Calibrated
+confidence and split conformal prediction enable reliable selective abstention,
+the source-aware safe wrapper preserves 99.87\% of anchor predictions without
+regression, ESCO evaluation against Decorte gold replaces a circular dictionary
+check with a clean baseline, graph expansion aids multi-gap course retrieval
+($+0.086$ nDCG@10), and prerequisite constraints eliminate invalid course
+sequences across both controlled benchmarks and a real 32-course San Francisco
+State University computer science prerequisite graph.
+
+Crucially, where the evaluation exposed architectural weaknesses---an
+uninformative raw confidence signal and a token-budget-exhausted profile
+compactor---it guided two validated repairs: a learned correctness estimator
+that raises confidence AUROC from $0.667$ to $0.792$, and an evidence-preserving
+structured profile memory that reduces context size by $67.6\%$ while raising
+downstream job and course ranking quality ($+0.069$ and $+0.356$ nDCG@10).
+Together, these results show how pre-registered, leakage-aware evaluation turns
+diagnostics directly into measurable engineering progress.
+
+\section{Future work}
+
+The empirical measurements point directly to five focused research directions:
+\begin{enumerate}
+\item \textbf{Alias-targeted robustness training.} Because alias substitution
+      produced the extractor's largest perturbation drop ($-0.124$), continued
+      QLoRA fine-tuning on verified alias and hard-example mixtures drawn
+      exclusively from the SkillSpan training split offers a direct remedy,
+      evaluated strictly on whether alias retention improves without eroding
+      clean test accuracy.
+\item \textbf{Neural ESCO linking and open-concept expansion.} Building on the
+      test-validated two-stage neural linker (\texttt{L4\_cross}, reaching $0.542$ top-1
+      accuracy and $0.646$ MRR@10 on Decorte gold), expanding taxonomy normalization to
+      handle multi-lingual skill cross-walks and dynamic out-of-taxonomy open-concept
+      grounding remains a promising avenue for broad labor-market coverage.
+\item \textbf{Learned boundary refinement.} Because token F$_1$ ($0.788$--$0.800$)
+      exceeds exact-span F$_1$ ($0.625$--$0.670$) across systems, training a
+      lightweight boundary corrector on cross-fitted development errors (with
+      raw anchor spans preserved as fallback under pre-registered non-regression rules)
+      remains an attractive path to closing the exact-boundary gap.
+\item \textbf{Expanded real-curriculum and human evaluation.} Completing the
+      specified human-annotation study (Layer L11) with dual annotators and
+      expanding the SFSU Computer Science prerequisite graph to additional
+      departments will test path planning under broader cross-disciplinary
+      constraints.
+\item \textbf{Resume-domain validation.} Evaluating the unified PDF, DOCX, and
+      Tesseract OCR ingestion pipeline on consented, human-annotated resume
+      collections will establish deployment accuracy directly on candidate-side
+      text rather than job postings alone.
+\end{enumerate}
+
+\subsection{Hardware and Computational Optimization}
+\label{sec:future_hw}
+
+Shared 24\,GB GPU infrastructure constrains memory, bandwidth, and scheduling
+for the 24B extraction anchor. A dedicated inference worker that keeps the
+model and adapter resident would reduce unrelated contention. Higher-memory
+accelerators such as NVIDIA A100/H100 80\,GB
+configurations\footnote{\texttt{https://www.nvidia.com/en-us/data-center/a100/};
+\texttt{https://www.nvidia.com/en-us/data-center/h100/}.}
+increase capacity for batches and attention caches; higher bandwidth can help
+when decoding is memory-bound. Extra memory improves capacity and concurrency
+options but does not guarantee proportional single-request latency reduction.
+Where multiple GPUs exist, data-parallel processing of independent document
+units can raise throughput; tensor parallelism is a different strategy whose
+value depends on model fit and interconnect cost. Separating extraction from
+lightweight auxiliary work may reduce contention if communication overhead does
+not erase the gain. Hardware changes should be judged on both end-to-end
+latency and throughput.
+
+\subsection{Inference Pipeline Optimization}
+\label{sec:future_inference}
+
+Software optimization should preserve extraction behavior while cutting
+avoidable overhead. Persistent serving keeps reusable resources resident.
+Batching compatible extraction units can improve utilization subject to length,
+memory, and structured-output constraints. Efficient KV-cache management
+matters because cache growth limits concurrency; frameworks such as vLLM and
+PagedAttention target these
+pressures.\footnote{Kwon, W., et al. ``Efficient Memory Management for Large
+Language Model Serving with PagedAttention.'' SOSP, 2023.
+\texttt{https://arxiv.org/abs/2309.06180};
+\texttt{https://docs.vllm.ai/en/stable/}.}
+Any migration must preserve Mistral/QLoRA compatibility, structured offsets,
+and token log-probabilities required by confidence estimation. Result reuse
+needs content and configuration identifiers. Shorter structured outputs may
+reduce decoding if span, category, and reliability metadata remain intact.
+Independent auxiliaries, including contextual scoring, may be batched or
+parallelized when the interface allows. An uncertainty-aware cascade that
+reserves 24B generation for hard cases is a future investigation, not a
+deployed policy.
+
+\subsection{Training-Level Optimization and Model Distillation}
+\label{sec:future_distill}
+
+Training efficiency is not inference efficiency: reducing epochs or LoRA rank
+does not remove 24B forward-pass cost. A more direct path is a smaller
+task-specific extractor, including knowledge distillation from the Mistral
+anchor to a compact
+student.\footnote{Hinton, G., Vinyals, O., and Dean, J. ``Distilling the
+Knowledge in a Neural Network.'' 2015.
+\texttt{https://arxiv.org/abs/1503.02531}.}
+Gold labels should remain the primary correctness source. A possible objective
+is
+\begin{equation}
+\mathcal{L}=\mathcal{L}_{\mathrm{gold}}+\lambda\mathcal{L}_{\mathrm{distill}},
+\end{equation}
+with $\lambda$ unspecified here. A lightweight encoder for routine inputs with
+selective escalation to the generative anchor is another direction suggested by
+the JobBERT cost/accuracy contrast. Hard aliases, fragmented resume phrases,
+and confidence--context disagreements are natural training focuses. Any compact
+or cascaded replacement must be revalidated on exact-span F$_1$, unseen-skill
+performance, robustness, ECE, AURC, AUROC, and systems cost.
+
+\subsection{Future Runtime Instrumentation}
+\label{sec:future_instrumentation}
+
+Future profiling should record request arrival to response completion and
+separate queue wait, warm-up, preprocessing, prefill, decoding, wrapper,
+auxiliaries, contextual scoring, linking, profile/gap/recommendation stages,
+and finalization. Cold-start versus warm-start, and resume-only versus
+job-only versus combined workloads, should be identified, with format, length,
+unit count, model/batch/hardware configuration retained. GPU timings must
+respect asynchronous execution. Latency and throughput should be reported
+separately. Instrumentation should first target the measured anchor bottleneck,
+then additional overheads as they become measurable, giving subsequent students
+a concrete optimization evidence base without revising present findings.
+
+\section{Reflection}
+
+The lasting lesson of SkillGraphLM is that rigorous evaluation is inseparable
+from system design. Treating hypotheses, data provenance, and failure-mode
+audits as core engineering deliverables prevented overstated claims, exposed a
+circular taxonomy metric, turned a flawed profile compactor into a major
+ranking improvement, and anchored every claim in reproducible, hashed artifacts.
+For AI systems intended to advise learners and job seekers on career and
+educational decisions, that standard of evidence is not incidental---it is the
+foundation of trustworthiness.

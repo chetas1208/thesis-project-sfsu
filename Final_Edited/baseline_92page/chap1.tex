@@ -1,0 +1,170 @@
+\chapter{Background and Related Work}
+\label{ch:background}
+
+This chapter situates SkillGraphLM among four bodies of work: skill extraction
+from labor-market text, entity linking to skill taxonomies, retrieval-augmented
+and graph-based recommendation, and the rigorous evaluation of language systems.
+Together, these areas define the design space and the methodological bar that the
+remainder of this report builds upon.
+
+\section{Skill extraction from job-market text}
+
+Extracting skills from resumes and job postings is a specialized information
+extraction problem over employment text rather than generic named-entity
+recognition (NER). Unlike person, organization, or location entities---which are
+usually short proper nouns with clear capitalization cues---skills appear as
+noun phrases, verb phrases, tool names, methodological practices, and behavioral
+competencies embedded inside dense bullet points and multi-clause
+sentences~\cite{li2022survey}.
+The task was given a careful benchmark by the SkillSpan dataset~\cite{zhang2022skillspan},
+which annotates \emph{hard} (knowledge) and \emph{soft} (skill) spans in English
+job postings and frames extraction as span detection rather than coarse
+sentence classification or extreme multi-label categorization~\cite{bhola2020retrieving}. Earlier
+efforts also explored learned representations specifically for soft-skill matching in recruitment text~\cite{sayfullina2018learning}. SkillSpan remains the central benchmark for this work
+because it evaluates exact span boundaries with human annotation across both
+explicit technical requirements and softer workplace competencies, and because it
+preserves document-level grouping by job posting.
+
+A persistent challenge in employment text is surface-form variability. One
+posting writes ``built REST APIs in Flask,'' another writes ``backend web
+development,'' and a third writes ``experience designing scalable service
+architectures''; all three convey overlapping competencies while sharing almost
+no exact tokens. Furthermore, the boundary of a skill span matters downstream:
+extracting ``Python'' inside ``Python data visualization with matplotlib''
+changes whether a downstream matcher recognizes a single composite skill or two
+distinct tools. Because of this variability and boundary sensitivity, the field
+has moved away from pure dictionary lookup toward learned sequence labeling and
+generative structured extraction~\cite{lample2016neural, li2020unified}.
+
+Two learned baselines are directly relevant to this work. First,
+domain-pretrained encoder models such as JobBERT~\cite{zhang2023escoxlm}, initialized from
+employment-domain masked language modeling and fine-tuned for token-level BIO
+tagging, offer fast, low-memory extraction when labeled training spans are
+available. Second, GLiNER~\cite{zaratiana2024gliner} is a generalist
+bidirectional encoder for named-entity recognition that accepts arbitrary
+entity-type prompts and can therefore be applied zero-shot or lightly tuned for
+hard and soft skill spans. On the generative side, Skill-LLM~\cite{herandi2024skillllm}
+repurposes general-purpose instruction-tuned large language models (such as LLaMA~\cite{touvron2023llama} and instruction-following models~\cite{wei2022finetuned}) for skill
+extraction and is the closest prior work by name and task; the present system is
+a distinct, independently trained artifact and does not reuse its checkpoints or
+code. To adapt a 24-billion-parameter instruction model without exceeding
+single-GPU memory limits, SkillGraphLM builds on parameter-efficient adapter methods~\cite{houlsby2019parameter} via QLoRA~\cite{dettmers2023qlora},
+quantizing the frozen base weights to four-bit NormalFloat precision while
+training low-rank adapter matrices~\cite{hu2022lora} on the attention and feed-forward projections.
+
+\section{Grounding skills to a taxonomy}
+
+Extracted surface mentions become actionable across resumes, job postings, and
+course syllabi only once they are normalized to a shared vocabulary. Without
+normalization, a resume listing ``k8s,'' a job asking for ``Kubernetes container
+orchestration,'' and a syllabus teaching ``containerized microservice deployment''
+remain disconnected strings. The European Skills, Competences, Qualifications
+and Occupations (ESCO) taxonomy~\cite{levrang2014esco} provides a standardized,
+multilingual hierarchy of over thirteen thousand skills and occupations, complete
+with preferred labels, alternative labels, scope notes, and broader/narrower
+relations, aligning with broader initiatives in skill taxonomy development and validation~\cite{green2022development}.
+
+Mapping a contextual skill mention to its canonical ESCO concept---or
+abstaining with a \textsc{nil} prediction when no taxonomy entry fits---is a
+classical entity-linking problem~\cite{wu2020scalable, logeswaran2019zeroshot}. Established neural entity linkers adopt a
+two-stage retrieve-and-rerank architecture: a bi-encoder embeds both the
+contextual mention and every taxonomy concept into a shared vector
+space~\cite{reimers2019sentencebert} to
+retrieve top-$k$ candidates at low latency, and a cross-encoder jointly scores
+the mention context against each candidate's preferred label, aliases, and
+description. Crucially, linking must be evaluated against human-annotated
+ESCO-linked gold mentions~\cite{decorte2022design, decorte2023extreme} (including out-of-taxonomy \textsc{nil} cases) rather
+than against the linker's own alias table, so that reported accuracy reflects
+true semantic disambiguation rather than circular dictionary coverage.
+
+\section{Retrieval, graphs, and learning-path recommendation}
+
+Course recommendation in an educational or upskilling setting differs
+fundamentally from generic document retrieval. In educational data mining and
+e-learning, course recommender systems~\cite{aher2013combination} and
+ontology-driven recommendation frameworks~\cite{george2019review} have long
+struggled to balance subject relevance with curriculum coherence.
+Relevance to a user's missing
+skills is necessary, yet a recommended course is unusable if the learner lacks
+its prerequisites. A learner missing ``distributed systems'' cannot jump
+directly into a graduate systems seminar without first satisfying foundational
+programming, data structures, and operating-systems requirements. This
+constraint motivates prerequisite-aware recommendation and learning-path
+planning~\cite{pan2017prerequisite, liang2018investigating}, where a knowledge graph encodes directed relationships among skills,
+courses, occupations, and prerequisite dependencies.
+
+Graph-augmented retrieval and reasoning over such structures connects to recent
+GraphRAG methods~\cite{edge2024graphrag} and broader knowledge graph
+research~\cite{bordes2013translating, ji2022survey}, which expand queries along structured
+entity relationships rather than treating a corpus as a flat collection of text
+passages as in standard retrieval-augmented generation (RAG)~\cite{lewis2020retrieval} or dense
+passage retrieval~\cite{karpukhin2020dense}. At the same time, introducing a knowledge graph carries an obligation
+to verify that the graph earns its complexity. If a benchmark only tests single-skill
+keyword matching, copying course skill lists into graph edges cannot isolate
+relational value over flat sparse or dense retrieval. A principled evaluation
+must therefore test multi-gap queries, prerequisite-unlocking sequences, and
+real university course catalogs where multi-hop dependency chains actually
+arise.
+
+\section{User modeling and context compaction}
+
+A longitudinal skill-intelligence assistant must maintain a user's evolving
+history---verified skills, confidence provenance, retracted claims, and target
+roles---across multi-turn interactions without overflowing model context
+budgets or diluting retrieval precision. Two complementary paradigms inform the
+design of SkillGraphLM's profile memory. Cache-augmented
+generation~\cite{huang2025cag} demonstrates that for relatively stable reference
+knowledge, precomputing and caching structured summaries reduces repeated
+retrieval overhead. Conversely, contextual
+retrieval~\cite{anthropic2024contextualretrieval} shows that for dynamic or
+changing corpora such as active job openings and course descriptions, enriching
+chunks with situational context improves retrieval accuracy.
+
+In SkillGraphLM, stable user-profile records and taxonomy summaries are held in
+an evidence-preserving structured store, while changing job and course
+candidates are retrieved dynamically per query. Rather than assuming that
+free-form text summarization or fixed-skeleton prompt compression preserves
+critical state, the system treats profile compaction as an empirical design
+question: any compression scheme must retain held skills, target roles, and
+active gaps while avoiding false retention of retracted or merely aspired
+skills.
+
+\section{Evaluating language systems credibly}
+
+The methodological stance of this work is that evaluation is a first-class
+research artifact rather than an afterthought. Four recurring pitfalls motivate
+the seventeen-layer evaluation design in Chapter~\ref{ch:methodology}:
+
+\begin{enumerate}
+\item \textbf{Entity leakage.} Job-market benchmarks frequently repeat common
+      skills across training and test splits; aggregate F$_1$ can mask a steep
+      drop on skills whose surface form never appeared in training.
+\item \textbf{Formatting and alias fragility.} Clean benchmark sentences differ
+      from real postings with uppercase headers, boilerplate disclaimers, and
+      synonymous skill names; perturbation stress tests and adversarial robustness evaluations~\cite{ribeiro2020beyond, morris2020textattack, jin2020bert} are essential to measure
+      deployment stability.
+\item \textbf{Confidence and uncertainty.} Raw generative outputs rarely carry
+      meaningful probability calibration~\cite{platt1999probabilistic, niculescumizil2005predicting, guo2017calibration}; selective abstention and conformal
+      prediction sets~\cite{vovk2005algorithmic, romano2020classification, angelopoulos2023conformal} provide statistically grounded uncertainty signals.
+\item \textbf{Artifact traceability and unit-level inference.} Sentences within
+      a single job posting are correlated, so confidence intervals must cluster
+      at the posting level~\cite{efron1993bootstrap}, and every reported number must trace back to hashed
+      inputs, frozen development-tuned configurations, and logged test
+      reads~\cite{dvcDocs}.
+\end{enumerate}
+
+By combining domain-adapted extraction, taxonomy normalization, structured
+memory, prerequisite graph planning, and a pre-registered multi-layer evaluation
+framework, SkillGraphLM establishes an end-to-end foundation whose claims can
+be audited at every stage.
+
+Across these four research threads, a consistent theme emerges: progress in
+applied skill intelligence depends less on proposing increasingly elaborate
+prompt templates than on aligning model behavior with downstream structure.
+Exact boundary detection matters only insofar as it feeds accurate taxonomy
+normalization; confidence calibration matters because downstream advisors must
+know when to abstain or ask a human to review a span; and graph reasoning matters
+only in domains where multi-hop prerequisites and unlocking sequences
+differentiate valid curricula from unordered keyword matches. The chapters that
+follow trace how each of these pieces was designed, built from real data, and
+measured under strict separation of development and held-out test splits.

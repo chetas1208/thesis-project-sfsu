@@ -65,3 +65,7 @@ SkillLLM_v2/Extract_jobDesc/=[0-9]*
 
 # Public datasets downloaded for the evaluation program (licensed separately; never committed).
 SkillLLM_v2_stage2/data/external
+
+# Local HF model cache (large, regenerable)
+SkillGraphLM/hf_cache/
+hf_cache/

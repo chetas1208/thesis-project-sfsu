@@ -1,0 +1,107 @@
+%% thesis.tex  -- SkillGraphLM CSC 895 Culminating Experience Report
+%% Built on the SFSU CS Department MS Thesis LaTeX template (sfsuthesis.cls).
+%% Compile:  pdflatex thesis ; biber thesis ; pdflatex thesis ; pdflatex thesis
+
+\documentclass{sfsuthesis}
+
+\usepackage[backend=bibtex,style=numeric]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{rotating}
+\usepackage{booktabs}
+\usepackage{array}
+
+% double spacing (template default); comment out for single spacing
+\def\dsp{\def\baselinestretch{2.0}\large\normalsize}
+\dsp
+
+\usepackage{indentfirst}
+\usepackage{appendix}
+
+% Navigation only: clickable TOC/LoF/LoT without changing link appearance.
+\usepackage[hidelinks,hypertexnames=false,linktoc=all]{hyperref}
+\setsecnumdepth{subsection}
+\settocdepth{subsection}
+
+% code / listing support (from template)
+\usepackage{comment}
+\usepackage{color}
+\usepackage{listings}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{codecyan}{rgb}{0.0,0.2,1.0}
+\lstdefinestyle{mystyle}{
+    commentstyle=\textcolor{codegreen},
+    keywordstyle=\color{codecyan},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false, breaklines=true, captionpos=b, keepspaces=true,
+    numbers=left, numbersep=2pt, firstnumber=auto, numberblanklines=false,
+    showspaces=false, showstringspaces=false, showtabs=false, tabsize=2}
+\lstset{style=mystyle}
+
+\addtolength{\abovecaptionskip}{\baselineskip}
+
+\bibliography{references}
+\graphicspath{ {./figures/} }
+
+\begin{document}
+
+% ---- Front Matter declarations ----
+\title{SkillGraphLM: Robust Skill Intelligence and Prerequisite-Aware Learning-Path Recommendation}
+\author{Chetas Parekh}
+\degreesemester{December} % CONFIRM term of conferral with the department
+\degreeyear{2026}
+\degree{Master of Science}
+% Committee fields below are placeholders to be confirmed with the department
+% before the signed approval page is produced.
+\chair{[Committee Chair]}
+\chairdegree{Ph.D.}
+\chairrank{Professor}
+\memberthree{[Committee Member]}
+\memberthreedegree{Ph.D.}
+\memberthreerank{Professor}
+\memberfour{[Committee Member]}
+\memberfourdegree{Ph.D.}
+\memberfourrank{Professor}
+\numberofmembers{3}
+\field{Computer Science}
+
+\maketitle
+\copyrightpage
+% The \approvalpage is included for the draft; the signed page replaces it in
+% the final departmental submission.
+%\approvalpage
+
+\include{abstract}
+
+\begin{frontmatter}
+\include{acknowledgments}
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\listoffigures
+\clearpage
+\end{frontmatter}
+
+\include{introduction}
+
+\pagestyle{headings}
+
+\include{chap1}
+\include{chapdata}
+\include{chap2}
+\include{chap3}
+\include{chap4}
+\include{chap5}
+
+\printbibliography
+
+\include{appendix}
+
+\end{document}

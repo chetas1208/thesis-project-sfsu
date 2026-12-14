@@ -1,0 +1,146 @@
+% (Included by thesis.tex; do not latex by itself.)
+\begin{introduction}
+\phantomsection
+\addcontentsline{toc}{chapter}{\protect\textcolor{red}{\introductionname}}
+
+The distance between what a person can do and what a job or a course asks for is,
+at bottom, a problem about \emph{skills}. A resume states skills implicitly,
+through projects and experience; a job posting states them as requirements and
+preferences; a course states them as learning outcomes and prerequisites. If a
+system could read all three reliably, name the skills in a common vocabulary, and
+reason about which courses close a person's gaps in a valid order, it could turn
+unstructured employment and academic text into concrete, explainable guidance.
+That is the goal of this work.
+
+The engineering path to such a system is familiar: ingest and normalize
+documents (typed text, resumes in PDF or Word formats, and uploaded images
+converted via optical character recognition), extract skill mentions, ground them
+in a taxonomy, construct structured user and job profiles, retrieve matching
+courses, and plan a prerequisite-valid learning path. The research value,
+however, lives in two hard questions embedded inside that pipeline---how to
+extract and normalize skills reliably, and how to connect people to valid
+learning paths---and, crucially, in a third question that applied machine
+learning systems often overlook: \emph{how do we establish, with statistical
+and methodological rigor, which parts of the system genuinely work?} This report
+is organized around all three questions.
+
+\section*{Thought process and project evolution}
+
+The project began as a conventional skill-extraction prototype. A
+24-billion-parameter instruction-tuned language model (Mistral-Small),
+domain-adapted with a low-rank QLoRA adapter, was trained on SkillSpan to tag
+hard and soft skill spans, and a headline exact-span F$_1$ score on the test
+split was computed. Early iterations paired that number with basic latency
+figures and treated the system as complete. The turning point of the work was
+recognizing that a single aggregate F$_1$ score cannot answer the questions that
+matter in real deployment: whether the extractor generalizes to skills never
+encountered in training, whether it remains stable under the messy formatting,
+capitalization, and aliases of real postings, whether its confidence scores
+meaningfully separate right from wrong predictions, or whether the downstream
+taxonomy linker, profile compactor, knowledge graph, and recommender provide real
+incremental value over simpler baselines.
+
+Just as importantly, an uncritical evaluation can inadvertently flatter itself.
+Surface-form overlap between training and test splits inflates named-entity
+F$_1$; a taxonomy linking metric computed against the linker's own dictionary
+measures coverage rather than correctness; and course-recommendation relevance
+labels derived from the same rules used by the ranker produce circular results.
+Data collection posed parallel questions: whether scraping live early-career
+job postings or ingesting open resume datasets could supply reliable supervision,
+and whether continued domain-adaptive pretraining on collected text was worth
+its computational cost.
+
+The decision that shaped the remainder of the project was to treat both data
+curation and evaluation as primary engineering artifacts. Every dataset,
+heuristic, and auxiliary corpus was audited for leakage, signal quality, and
+statistical detectability before entering the final pipeline. Every research
+question and acceptance criterion, apart from one labelled exploratory, was
+specified before the corresponding evaluation was run.
+Confidence intervals were constructed by resampling whole job postings rather
+than individual sentences, because sentences drawn from the same posting are
+correlated. Development data alone was used to tune thresholds, fusion weights,
+and calibrators, and every read of the test split was recorded in an append-only
+access log. This discipline steadily sharpened the system: it replaced a
+circular linking check with human-annotated ESCO evaluation, separated genuine
+multi-hop graph gains from flat-retrieval baselines, quantified the cost--quality
+trade-off against fairly tuned encoder baselines, and exposed specific
+bottlenecks in confidence estimation and profile compaction that were then
+repaired with new, test-validated modules.
+
+\section*{Research questions}
+
+This report addresses four research questions that span extraction, reliability,
+downstream reasoning, and evaluation methodology:
+
+\begin{itemize}
+\item \textbf{RQ1 (Extraction and trade-offs).} How accurately does a
+      domain-adapted 24-billion-parameter language model extract hard and soft
+      skill spans compared with fairly tuned lightweight encoder baselines and
+      zero-shot alternatives, and what is the computational cost of that gain?
+\item \textbf{RQ2 (Generalization and reliability).} How does extraction
+      performance change on skills never seen during training and under
+      realistic text perturbations, and can learned confidence estimation and
+      conformal prediction sets turn uninformative raw model outputs into
+      reliable abstention and uncertainty signals?
+\item \textbf{RQ3 (Downstream grounding, memory, and planning).} How do the
+      source-aware post-processing wrapper, ESCO taxonomy linker, structured
+      user profile memory, knowledge graph retrieval, and prerequisite-aware
+      course recommender behave under controlled ablations and on real
+      university course prerequisite data?
+\item \textbf{RQ4 (Credibility and reproducibility).} How can the full data
+      collection, preprocessing, modeling, and evaluation pipeline be engineered
+      and audited so that every finding---both positive capabilities and
+      measured architectural limits---is reproducible and traceable to
+      hashed artifacts?
+\end{itemize}
+
+\section*{Contributions}
+
+\begin{enumerate}
+\item \textbf{End-to-end SkillGraphLM system.} An open, modular skill
+      intelligence pipeline supporting plain text, PDF/Word resumes, and OCR
+      image uploads; QLoRA skill-span extraction; a source-aware non-regressive
+      post-processing wrapper; ESCO taxonomy grounding; structured user modeling;
+      and prerequisite-aware learning-path planning over a real course graph.
+\item \textbf{Documented auxiliary data and feasibility engineering.} A full,
+      transparent account of the auxiliary job-scraping pipeline (from
+      SimplifyJobs GitHub tables through Playwright browser automation and
+      deduplication), open resume dataset ingestion, weak keyword labeling, and
+      the quantitative feasibility analysis that guided keeping SkillSpan gold as
+      the sole benchmark truth.
+\item \textbf{Seventeen-layer pre-registered evaluation framework.} A cohesive
+      evaluation architecture covering span accuracy, unseen-skill
+      generalization, 14-family perturbation robustness, calibration and conformal
+      uncertainty, component ablations, taxonomy linking, profile compaction,
+      graph retrieval, course recommendation, clustered statistical testing,
+      systems profiling, and four label-free audits.
+\item \textbf{Descriptive empirical findings and validated repairs.} Detailed
+      measurements establishing the extractor's strength on robustness and
+      unseen skills alongside its latency cost, plus two test-validated
+      architectural innovations built directly from empirical diagnostics: a
+      learned correctness estimator (raising confidence AUROC from 0.667 to
+      0.792) and an evidence-preserving structured profile memory (achieving
+      67.6\% token reduction with higher downstream ranking quality).
+\end{enumerate}
+
+The remainder of this report is organized as follows.
+Chapter~\ref{ch:background} reviews the relevant background and related work in
+skill extraction, taxonomy grounding, graph-augmented recommendation, user
+modeling, and rigorous system evaluation.
+Chapter~\ref{ch:data} documents the data collection and preprocessing pipelines
+end to end, detailing both the job-posting and open resume workflows as well as
+the exploratory paths that were analyzed and set aside.
+Chapter~\ref{ch:system} describes the SkillGraphLM system architecture, unified
+document ingestion, extraction anchor, safe wrapper, ESCO linker, structured
+profile memory, and prerequisite knowledge graph.
+Chapter~\ref{ch:methodology} presents the seventeen-layer evaluation methodology,
+clustered statistical protocol, and pre-registered evaluation criteria.
+Chapter~\ref{ch:results} reports and discusses the empirical results across all
+layers, the validated improvements, the real course-graph evaluation, and the
+key engineering takeaways.
+Chapter~\ref{ch:conclusion} concludes the report and outlines focused directions
+for future work. Throughout, every reported table, figure, and comparison is
+linked to stored evaluation artifacts so readers can verify both the strengths
+and the measured boundaries of each component.
+
+\end{introduction}
